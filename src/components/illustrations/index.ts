@@ -1,6 +1,6 @@
 /**
  * Muna's original illustrated cast and decorations.
- * Use ONLY on: login hero, dashboard greeting, empty states, the "patient
+ * Use ONLY on: the public landing page, login hero, dashboard greeting, empty states, the "patient
  * registered" moment, the forbidden page and the session-timeout warning.
  * Keep work screens (forms, tables, queue, lab, pharmacy) free of illustrations.
  */
@@ -10,8 +10,10 @@ export { CharacterFrame } from './CharacterFrame';
 export type { CharacterProps } from './CharacterFrame';
 export { ConfettiBurst } from './ConfettiBurst';
 export { Doctor } from './Doctor';
+export { FolderPile } from './FolderPile';
 export type { DoctorPose } from './Doctor';
 export { LabTechnician } from './LabTechnician';
+export { Lantern } from './Lantern';
 export { MotherWithBaby } from './MotherWithBaby';
 export { Nurse } from './Nurse';
 export type { NursePose } from './Nurse';

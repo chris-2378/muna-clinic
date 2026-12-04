@@ -242,5 +242,223 @@
     "ageYears": "{count, plural, one {# an} other {# ans}}",
     "ageYearsEstimated": "~{count, plural, one {# an} other {# ans}} (est.)",
     "ageMonths": "{count, plural, other {# mois}}"
+  },
+  "landing": {
+    "meta": {
+      "title": "Muna · Gestion des patients de la Polyclinique Santé Plus, Bamenda",
+      "description": "Le système de gestion des patients bilingue conçu pour la Polyclinique Santé Plus, Bamenda."
+    },
+    "nav": {
+      "label": "Sections de la page",
+      "skip": "Aller au contenu",
+      "problem": "Le problème",
+      "howItWorks": "Fonctionnement",
+      "features": "Fonctionnalités",
+      "bamenda": "Conçu pour Bamenda",
+      "security": "Sécurité",
+      "roadmap": "Feuille de route",
+      "home": "Muna, retour en haut"
+    },
+    "cta": {
+      "staffLogin": "Connexion du personnel",
+      "goToDashboard": "Aller au tableau de bord",
+      "seeHow": "Voir le fonctionnement"
+    },
+    "hero": {
+      "headline": "Chaque patient. Chaque dossier. Jamais perdu.",
+      "subline": "Le système de gestion des patients bilingue conçu pour la Polyclinique Santé Plus, Bamenda."
+    },
+    "problem": {
+      "eyebrow": "Le problème",
+      "title": "Pourquoi l’ancien système a échoué.",
+      "intro": "Santé Plus a déjà essayé un système de gestion des patients. Voici les problèmes que Muna doit résoudre.",
+      "waiting": {
+        "title": "Deux heures d’attente",
+        "text": "Les patients attendaient jusqu’à deux heures pendant que les agents cherchaient leur dossier."
+      },
+      "lab": {
+        "title": "Résultats perdus",
+        "text": "Des résultats de laboratoire étaient perdus, car ils n’étaient pas liés au dossier du patient."
+      },
+      "pharmacy": {
+        "title": "Des boîtes, pas des comprimés",
+        "text": "Le module de pharmacie comptait des boîtes, alors que la pharmacie délivre des comprimés."
+      },
+      "billing": {
+        "title": "Facturation en panne",
+        "text": "La facturation est tombée en panne trois fois, et les frais ont été doublés pendant deux jours."
+      },
+      "paper": {
+        "title": "Papier jamais saisi",
+        "text": "Les formulaires papier utilisés pendant les coupures de courant n’étaient jamais saisis."
+      }
+    },
+    "journey": {
+      "eyebrow": "Fonctionnement",
+      "title": "Une visite, de l’arrivée à la dernière étape.",
+      "arrive": {
+        "title": "Arrivée",
+        "text": "Le patient se présente à l’accueil."
+      },
+      "register": {
+        "title": "Recherche ou enregistrement",
+        "text": "Retrouvé par nom, téléphone ou carte QR ; un nouveau patient reçoit un identifiant Muna."
+      },
+      "queue": {
+        "title": "File avec priorité",
+        "text": "Les patients urgents passent en premier."
+      },
+      "vitals": {
+        "title": "Constantes par l’infirmier",
+        "text": "Les constantes sont enregistrées dans la visite."
+      },
+      "consult": {
+        "title": "Consultation",
+        "text": "Notes, ordonnances et demandes d’examens dans un seul dossier."
+      },
+      "lab": {
+        "title": "Résultat joint",
+        "text": "Le résultat est joint à la visite."
+      },
+      "pharmacy": {
+        "title": "Délivrance",
+        "text": "Délivré au comprimé ; le stock se met à jour."
+      },
+      "close": {
+        "title": "Visite clôturée",
+        "text": "Toute la visite reste dans le dossier du patient."
+      }
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Ce que fait la première version.",
+      "login": {
+        "title": "Connexion sécurisée et journal d’accès",
+        "text": "Chaque rôle voit ses propres pages, et chaque consultation de dossier est enregistrée."
+      },
+      "registration": {
+        "title": "Enregistrement, recherche et carte QR",
+        "text": "Retrouver un patient en quelques secondes au lieu de chercher un dossier."
+      },
+      "queue": {
+        "title": "File avec priorité",
+        "text": "Chacun voit qui est le suivant, et les urgences passent en premier."
+      },
+      "consultation": {
+        "title": "Dossier de consultation",
+        "text": "Constantes, notes et ordonnances au même endroit."
+      },
+      "lab": {
+        "title": "Des résultats jamais perdus",
+        "text": "Chaque résultat est joint à la visite à laquelle il appartient."
+      },
+      "pharmacy": {
+        "title": "Pharmacie au comprimé",
+        "text": "Réception à la boîte, délivrance au comprimé, alertes de réapprovisionnement."
+      },
+      "paper": {
+        "title": "Rattrapage papier",
+        "text": "Les formulaires écrits pendant une coupure sont saisis plus tard avec leur heure réelle."
+      },
+      "language": {
+        "title": "Anglais et français",
+        "text": "Chaque écran dans les deux langues, à changer à tout moment."
+      }
+    },
+    "bamenda": {
+      "eyebrow": "Conçu pour Bamenda",
+      "title": "Pensé pour les conditions réelles.",
+      "power": {
+        "title": "Coupures de courant",
+        "text": "On continue sur papier, puis on rattrape avec les heures d’origine."
+      },
+      "tablets": {
+        "title": "Tablettes partagées",
+        "text": "Déconnexion automatique après 30 minutes d’inactivité."
+      },
+      "languages": {
+        "title": "Deux langues",
+        "text": "Anglais et français sur chaque écran."
+      },
+      "busy": {
+        "title": "Jours chargés",
+        "text": "Une file avec priorité fait passer les patients les plus urgents en premier."
+      }
+    },
+    "roles": {
+      "eyebrow": "Pour chaque rôle",
+      "title": "Un seul système pour toute l’équipe.",
+      "receptionist": "Retrouve ou enregistre un patient en quelques secondes et imprime la carte QR.",
+      "nurse": "Voit qui attend et enregistre les constantes une seule fois.",
+      "doctor": "A l’historique, les résultats et les ordonnances au même endroit.",
+      "lab_tech": "Travaille à partir d’une liste claire et joint chaque résultat à la bonne visite.",
+      "pharmacist": "Délivre au comprimé et est averti avant la rupture de stock.",
+      "admin": "Gère les comptes du personnel et voit qui a ouvert quel dossier."
+    },
+    "security": {
+      "eyebrow": "Sécurité et confidentialité",
+      "title": "Des données patients traitées avec soin.",
+      "access": {
+        "title": "Accès selon le rôle",
+        "text": "Chaque rôle n’ouvre que ce dont son travail a besoin."
+      },
+      "log": {
+        "title": "Chaque consultation enregistrée",
+        "text": "Consulter, créer, modifier ou imprimer un dossier patient est inscrit dans un journal d’accès."
+      },
+      "transit": {
+        "title": "Chiffrement en transit",
+        "text": "Les données circulent par des connexions HTTPS chiffrées."
+      },
+      "law": {
+        "title": "La loi camerounaise sur les données",
+        "text": "Conçu en tenant compte de la loi n° 2024/017 sur la protection des données à caractère personnel."
+      },
+      "note": "Muna est un projet étudiant. Il n’a pas été certifié ni audité pour sa conformité légale."
+    },
+    "roadmap": {
+      "eyebrow": "Feuille de route",
+      "title": "Après la première version.",
+      "now": {
+        "title": "Aujourd’hui : le MVP",
+        "text": "Connexion, enregistrement, file d’attente, consultation, laboratoire, pharmacie et rattrapage papier."
+      },
+      "billing": {
+        "title": "Facturation par mobile money",
+        "text": "Paiements avec MTN MoMo et Orange Money."
+      },
+      "maternity": {
+        "title": "Maternité",
+        "text": "Suivi des mères pendant la grossesse et l’accouchement."
+      },
+      "sms": {
+        "title": "Rappels par SMS",
+        "text": "Rappels par SMS pour les visites de suivi."
+      },
+      "reports": {
+        "title": "Rapports au district",
+        "text": "Rapports pour le district de santé."
+      },
+      "offline": {
+        "title": "Mode hors ligne complet",
+        "text": "Continuer à travailler sans aucune connexion."
+      },
+      "later": "Plus tard"
+    },
+    "team": {
+      "eyebrow": "L’équipe",
+      "title": "Réalisé par l’équipe Agility",
+      "scrumMaster": "Scrum Master et sécurité",
+      "developer": "Développeur",
+      "analystTester": "Analyste et testeur"
+    },
+    "finalCta": {
+      "title": "Prêt à voir Muna en action ?",
+      "text": "Le personnel se connecte avec le compte créé par l’administrateur de la clinique."
+    },
+    "footer": {
+      "clinic": "Muna · Polyclinique Santé Plus, Bamenda",
+      "project": "Un projet étudiant pour le cours Software Processes & Agile Practice."
+    }
   }
 }

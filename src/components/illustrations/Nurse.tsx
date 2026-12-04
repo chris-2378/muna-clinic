@@ -3,8 +3,11 @@ import type { CharacterProps } from './CharacterFrame';
 import { FOREST, INK, LIME, MINT, OUTLINE, SKIN, WHITE } from './palette';
 import { Fold, Hand, Head, Lean, Legs, Limb, NameBadge, Neck, Torso } from './parts';
 
-/** stethoscope = walking briskly, stethoscope round the neck; coffee = a calm coffee break (empty queue). */
-export type NursePose = 'stethoscope' | 'coffee';
+/**
+ * stethoscope = walking briskly, stethoscope round the neck; coffee = a calm coffee break (empty queue);
+ * form = reading a paper form held in both hands (power-cut scene on the landing page).
+ */
+export type NursePose = 'stethoscope' | 'coffee' | 'form';
 
 const SKIN_TONE = SKIN.ebony;
 
@@ -30,9 +33,9 @@ function Scrubs() {
 export function Nurse({ pose = 'stethoscope', ...frame }: CharacterProps & { pose?: NursePose }) {
   return (
     <CharacterFrame {...frame}>
-      <Legs pose={pose === 'coffee' ? 'relaxed' : 'stride'} color={FOREST} />
+      <Legs pose={pose === 'stethoscope' ? 'stride' : 'relaxed'} color={FOREST} />
 
-      <Lean angle={pose === 'coffee' ? -3 : 4}>
+      <Lean angle={pose === 'stethoscope' ? 4 : -3}>
         <Neck skin={SKIN_TONE} />
         <Scrubs />
 
@@ -43,6 +46,22 @@ export function Nurse({ pose = 'stethoscope', ...frame }: CharacterProps & { pos
             <Hand x={52} y={174} skin={SKIN_TONE} />
             <Limb d="M124 112 Q140 148 150 172" color={FOREST} />
             <Hand x={152} y={176} skin={SKIN_TONE} />
+          </>
+        )}
+
+        {pose === 'form' && (
+          <>
+            <Head skin={SKIN_TONE} hair="braids" turn={1} tilt={10} expression="smile" brows="soft" />
+            <Limb d="M76 112 Q62 146 82 160" color={FOREST} />
+            <Limb d="M124 112 Q140 146 124 158" color={FOREST} />
+            {/* The paper form, tilted towards her */}
+            <g transform="rotate(-8 104 150)">
+              <rect x={78} y={124} width={50} height={60} rx={3} fill={WHITE} {...OUTLINE} strokeWidth={3} />
+              <path d="M86 136 h32 M86 146 h26 M86 156 h30 M86 166 h18" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+              <path d="M110 170 l5 5 l9 -11" fill="none" stroke={FOREST} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            <Hand x={82} y={162} skin={SKIN_TONE} />
+            <Hand x={124} y={158} skin={SKIN_TONE} />
           </>
         )}
 

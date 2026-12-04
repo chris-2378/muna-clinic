@@ -4,12 +4,17 @@ export const LOGIN_PATH = "/login";
 export const HOME_PATH = "/dashboard";
 
 /**
- * Routes reachable without a session. Everything else requires sign-in
+ * Routes reachable without a session (plus the landing page "/", exact
+ * match). Everything else requires sign-in
  * (allow-list, so new routes are protected by default).
  */
 const PUBLIC_PATHS = [LOGIN_PATH, "/auth"] as const;
 
+/** The public landing page (SRS v1.1). Exact match only: "/" must not open every route. */
+export const LANDING_PATH = "/";
+
 export function isPublicPath(pathname: string): boolean {
+  if (pathname === LANDING_PATH) return true;
   return PUBLIC_PATHS.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );

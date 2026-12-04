@@ -50,6 +50,13 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* In-page links (landing page sections) glide, unless motion is reduced */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-sand);
     color: var(--color-ink);
