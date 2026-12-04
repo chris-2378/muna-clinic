@@ -10,6 +10,7 @@ import {
   ScrollText,
   UserCog,
   UserPlus,
+  UserRound,
   Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -29,5 +30,6 @@ export const NAV_ICONS: Record<NavKey, LucideIcon> = {
   staffAccounts: UserCog,
   accessLog: ScrollText,
   billing: Receipt,
+  profile: UserRound,
 };
 

@@ -47,7 +47,20 @@
     "downtime": "Saisie des fiches papier",
     "staffAccounts": "Comptes du personnel",
     "accessLog": "Journal d’accès",
-    "billing": "Facturation"
+    "billing": "Facturation",
+    "profile": "Mon profil",
+    "more": "Plus",
+    "tabBar": "Pages principales",
+    "tabs": {
+      "dashboard": "Accueil",
+      "patients": "Patients",
+      "registerPatient": "Inscrire",
+      "queue": "File",
+      "lab": "Labo",
+      "pharmacy": "Pharmacie",
+      "billing": "Caisse",
+      "profile": "Profil"
+    }
   },
   "shell": {
     "skipToContent": "Aller au contenu principal",
@@ -58,7 +71,9 @@
     "loggedInAs": "Connecté(e) en tant que {name}",
     "logout": "Se déconnecter",
     "loggingOut": "Déconnexion…",
-    "languageSaveFailed": "Votre choix de langue n’a pas pu être enregistré dans votre profil. Il s’applique uniquement sur cet appareil."
+    "languageSaveFailed": "Votre choix de langue n’a pas pu être enregistré dans votre profil. Il s’applique uniquement sur cet appareil.",
+    "account": "Mon compte",
+    "openProfile": "Ouvrir mon profil"
   },
   "idle": {
     "title": "Êtes-vous toujours là ?",
@@ -88,7 +103,8 @@
       "headline": "Chaque patient. Chaque dossier. Jamais perdu.",
       "stickerBilingual": "Bilingue EN/FR",
       "stickerPowerCuts": "Fonctionne malgré les coupures",
-      "stickerMadeFor": "Conçu pour Santé Plus"
+      "stickerMadeFor": "Conçu pour Santé Plus",
+      "backHome": "Site de Santé Plus"
     },
     "unavailable": "La connexion n’est pas encore disponible. Réessayez plus tard ou contactez l’administrateur.",
     "signedOut": "Vous avez été déconnecté(e).",
@@ -107,6 +123,157 @@
     "descriptions": {
       "patients": "Recherche par nom, téléphone ou identifiant Muna.",
       "registerPatient": "Nouveau patient avec un identifiant Muna et une carte QR."
+    },
+    "greeting": {
+      "morning": "Bonjour, {name}",
+      "afternoon": "Bon après-midi, {name}",
+      "evening": "Bonsoir, {name}"
+    },
+    "intro": {
+      "receptionist": "Trouvez ou enregistrez les patients, imprimez leurs cartes et faites avancer la salle d'attente.",
+      "nurse": "Voyez qui attend, prenez les signes vitaux et faites passer les urgences en premier.",
+      "doctor": "L'historique, les résultats et les ordonnances de vos patients, au même endroit.",
+      "lab_tech": "Votre liste de travail, vos prélèvements et résultats, liés à chaque visite.",
+      "pharmacist": "Délivrez à l'unité, réceptionnez le stock et agissez sur les alertes avant la rupture.",
+      "admin": "Les comptes du personnel, le journal des accès et les catalogues de la clinique.",
+      "cashier": "Factures, paiements et total du jour."
+    },
+    "completeProfile": "Complétez votre profil",
+    "profileComplete": "Votre profil est complet",
+    "profileProgress": "{done}/{total}",
+    "profileProgressLabel": "Profil complété",
+    "quick": {
+      "title": "Actions rapides"
+    },
+    "stats": {
+      "title": "Les patients en un coup d'œil",
+      "total": "Patients enregistrés",
+      "today": "Enregistrés aujourd'hui"
+    },
+    "recent": {
+      "title": "Derniers enregistrements",
+      "viewAll": "Trouver un patient"
+    },
+    "work": {
+      "title": "Votre travail : {role}",
+      "intro": "Tout ce que votre rôle fait dans Muna. Les éléments « Bientôt disponible » s'ouvrent à la sortie de chaque module.",
+      "ready": "Disponible",
+      "soon": "Bientôt disponible"
+    },
+    "practice": {
+      "title": "Bonnes pratiques",
+      "logged": "Chaque dossier patient que vous ouvrez est inscrit dans le journal des accès.",
+      "idle": "Sur les tablettes partagées, vous êtes déconnecté après {minutes} minutes d'inactivité."
+    },
+    "tasks": {
+      "findPatient": {
+        "title": "Trouver un patient",
+        "text": "Par nom, téléphone ou identifiant Muna."
+      },
+      "registerPatient": {
+        "title": "Enregistrer un patient",
+        "text": "Nouvel identifiant Muna et carte QR, avec contrôle des doublons."
+      },
+      "printCard": {
+        "title": "Imprimer une carte QR",
+        "text": "Ouvrez le dossier du patient et imprimez la carte."
+      },
+      "addToQueue": {
+        "title": "Ajouter à la file du jour",
+        "text": "Attribuer un numéro et une priorité."
+      },
+      "paperCatchUp": {
+        "title": "Saisie des fiches papier",
+        "text": "Saisir les fiches d'une coupure avec leur heure réelle."
+      },
+      "seeQueue": {
+        "title": "File du jour",
+        "text": "Patients en attente, priorités en tête."
+      },
+      "recordVitals": {
+        "title": "Saisir les signes vitaux",
+        "text": "Température, tension, pouls, respiration, poids, SpO2."
+      },
+      "markPriority": {
+        "title": "Indiquer une priorité",
+        "text": "Urgence, grossesse, 65 ans et plus ou enfant de moins de 5 ans."
+      },
+      "callNext": {
+        "title": "Appeler le patient suivant",
+        "text": "Le bon patient, selon la priorité et l'attente."
+      },
+      "patientHistory": {
+        "title": "Historique du patient",
+        "text": "Ouvrir un dossier : identité et visites précédentes."
+      },
+      "consultation": {
+        "title": "Consultation",
+        "text": "Symptômes, diagnostic (CIM-10) et notes."
+      },
+      "labRequests": {
+        "title": "Demander des examens",
+        "text": "Normal ou urgent, directement au laboratoire."
+      },
+      "prescribe": {
+        "title": "Rédiger une ordonnance",
+        "text": "Depuis la liste des médicaments, en unités de base."
+      },
+      "labWorklist": {
+        "title": "Liste de travail du labo",
+        "text": "Examens demandés et prélevés, urgences en tête."
+      },
+      "sampleTaken": {
+        "title": "Marquer le prélèvement",
+        "text": "Garder la liste de travail à jour."
+      },
+      "enterResults": {
+        "title": "Saisir les résultats",
+        "text": "Valeurs signalées hors des normes."
+      },
+      "attachFiles": {
+        "title": "Joindre un fichier",
+        "text": "Photo ou PDF du résultat, jusqu'à 5 Mo."
+      },
+      "pendingPrescriptions": {
+        "title": "Ordonnances en attente",
+        "text": "Délivrer à l'unité, lot le plus ancien d'abord (FEFO)."
+      },
+      "drugLibrary": {
+        "title": "Liste des médicaments",
+        "text": "Stock, lots et dates de péremption en un coup d'œil."
+      },
+      "receiveStock": {
+        "title": "Réceptionner du stock",
+        "text": "Saisir les boîtes ; Muna convertit en unités."
+      },
+      "stockAlerts": {
+        "title": "Alertes de stock",
+        "text": "Stock bas, péremption proche, périmé, rupture."
+      },
+      "staffAccounts": {
+        "title": "Comptes du personnel",
+        "text": "Créer des comptes, attribuer les rôles, désactiver les départs."
+      },
+      "accessLog": {
+        "title": "Journal des accès",
+        "text": "Qui a ouvert quel dossier, et quand."
+      },
+      "catalogues": {
+        "title": "Catalogues",
+        "text": "Listes des médicaments, examens et CIM-10."
+      },
+      "invoices": {
+        "title": "Factures et paiements",
+        "text": "Espèces, MTN MoMo ou Orange Money."
+      },
+      "dailyTotal": {
+        "title": "Total du jour",
+        "text": "Les encaissements du jour par mode de paiement."
+      },
+      "myProfile": {
+        "title": "Mon profil",
+        "text": "Photo, coordonnées et informations professionnelles."
+      }
     }
   },
   "forbidden": {
@@ -487,6 +654,78 @@
       "city": "Bamenda, Cameroun",
       "tagline": "Des dossiers patients protégés par Muna.",
       "staff": "Espace du personnel"
+    }
+  },
+  "profile": {
+    "eyebrow": "Mon profil",
+    "updatedAt": "Dernière mise à jour {date}",
+    "photo": {
+      "title": "Photo de profil",
+      "add": "Ajouter une photo",
+      "change": "Changer la photo",
+      "remove": "Supprimer la photo",
+      "hint": "JPG, PNG ou WebP, jusqu'à 5 Mo. Elle est recadrée en carré.",
+      "saved": "Photo enregistrée.",
+      "removed": "Photo supprimée.",
+      "errors": {
+        "wrong_type": "Choisissez une image JPG, PNG ou WebP.",
+        "file_too_big": "Cette image dépasse 5 Mo.",
+        "invalid_image": "Cette image est illisible. Essayez-en une autre.",
+        "too_large": "Cette image est trop lourde. Essayez-en une autre.",
+        "forbidden": "Vous n'avez pas l'autorisation de faire cela.",
+        "unknown": "Une erreur s'est produite. Veuillez réessayer.",
+        "network": "Pas de connexion. Vérifiez le réseau et réessayez."
+      }
+    },
+    "form": {
+      "title": "Mes informations",
+      "sectionContact": "Coordonnées",
+      "sectionProfessional": "Informations professionnelles",
+      "sectionEmergency": "Personne à prévenir",
+      "submit": "Enregistrer mes informations",
+      "saved": "Vos informations sont enregistrées.",
+      "errorValidation": "Certaines informations ne sont pas valides. Vérifiez les champs signalés."
+    },
+    "fields": {
+      "phone": "Numéro de téléphone",
+      "title": "Titre ou spécialité",
+      "registrationNumber": "Numéro d'inscription à l'ordre",
+      "emergencyContactName": "Nom de la personne",
+      "emergencyContactPhone": "Téléphone de la personne"
+    },
+    "hints": {
+      "title": "Par exemple : Médecin généraliste, Infirmier major.",
+      "registrationNumber": "Votre numéro auprès de l'ordre ou du conseil professionnel.",
+      "emergency": "La personne que la clinique doit appeler s'il vous arrive quelque chose au travail."
+    },
+    "validation": {
+      "phoneInvalid": "Saisissez un numéro camerounais : 9 chiffres commençant par 6 ou 2.",
+      "titleLength": "Utilisez de 2 à 60 caractères.",
+      "titleInvalid": "Utilisez uniquement des lettres, des chiffres et une ponctuation simple.",
+      "registrationLength": "Utilisez de 3 à 30 caractères.",
+      "registrationInvalid": "Utilisez uniquement des lettres, chiffres, espaces, / . et -.",
+      "contactNameLength": "Utilisez de 3 à 100 caractères.",
+      "contactNameInvalid": "Utilisez uniquement des lettres, espaces, traits d'union et apostrophes.",
+      "contactPhoneInvalid": "Saisissez un numéro camerounais : 9 chiffres commençant par 6 ou 2.",
+      "contactIncomplete": "Indiquez le nom et le téléphone de la personne, ou aucun des deux."
+    },
+    "account": {
+      "title": "Compte",
+      "email": "E-mail",
+      "role": "Rôle",
+      "status": "Statut",
+      "active": "Actif",
+      "session": "Déconnexion automatique",
+      "sessionValue": "Après {minutes} minutes d'inactivité",
+      "managedByAdmin": "Votre nom, votre e-mail et votre rôle sont gérés par l'administrateur de la clinique. Contactez-le en cas d'erreur."
+    },
+    "language": {
+      "title": "Langue",
+      "text": "Muna s'ouvre dans cette langue à chaque connexion."
+    },
+    "signOut": {
+      "title": "Se déconnecter",
+      "text": "Déconnectez-vous toujours avant de passer une tablette partagée à un collègue."
     }
   }
 }

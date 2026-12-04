@@ -47,7 +47,20 @@
     "downtime": "Paper catch-up",
     "staffAccounts": "Staff accounts",
     "accessLog": "Access log",
-    "billing": "Billing"
+    "billing": "Billing",
+    "profile": "My profile",
+    "more": "More",
+    "tabBar": "Main pages",
+    "tabs": {
+      "dashboard": "Home",
+      "patients": "Patients",
+      "registerPatient": "Register",
+      "queue": "Queue",
+      "lab": "Lab",
+      "pharmacy": "Pharmacy",
+      "billing": "Billing",
+      "profile": "Profile"
+    }
   },
   "shell": {
     "skipToContent": "Skip to main content",
@@ -58,7 +71,9 @@
     "loggedInAs": "Logged in as {name}",
     "logout": "Log out",
     "loggingOut": "Logging out…",
-    "languageSaveFailed": "Your language choice could not be saved to your profile. It applies on this device only."
+    "languageSaveFailed": "Your language choice could not be saved to your profile. It applies on this device only.",
+    "account": "My account",
+    "openProfile": "Open my profile"
   },
   "idle": {
     "title": "Are you still there?",
@@ -88,7 +103,8 @@
       "headline": "Every patient. Every record. Never lost.",
       "stickerBilingual": "Bilingual EN/FR",
       "stickerPowerCuts": "Works through power cuts",
-      "stickerMadeFor": "Made for Santé Plus"
+      "stickerMadeFor": "Made for Santé Plus",
+      "backHome": "Santé Plus website"
     },
     "unavailable": "Sign-in is not available yet. Please try again later or contact the administrator.",
     "signedOut": "You have been logged out.",
@@ -107,6 +123,157 @@
     "descriptions": {
       "patients": "Search by name, phone or Muna ID.",
       "registerPatient": "New patient with a Muna ID and QR card."
+    },
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "intro": {
+      "receptionist": "Find or register patients, print their cards and keep the waiting hall moving.",
+      "nurse": "See who is waiting, take vital signs and make sure urgent patients go first.",
+      "doctor": "Your patients' history, results and prescriptions, all in one place.",
+      "lab_tech": "Your worklist, samples and results, linked to every patient's visit.",
+      "pharmacist": "Dispense by the unit, receive stock and act on alerts before stock runs out.",
+      "admin": "Staff accounts, the access log and the clinic's catalogues.",
+      "cashier": "Invoices, payments and the day's total."
+    },
+    "completeProfile": "Complete your profile",
+    "profileComplete": "Your profile is complete",
+    "profileProgress": "{done}/{total}",
+    "profileProgressLabel": "Profile completed",
+    "quick": {
+      "title": "Quick actions"
+    },
+    "stats": {
+      "title": "Patients at a glance",
+      "total": "Patients on record",
+      "today": "Registered today"
+    },
+    "recent": {
+      "title": "Newest registrations",
+      "viewAll": "Find a patient"
+    },
+    "work": {
+      "title": "Your work as {role}",
+      "intro": "Everything your role does in Muna. Items marked \"Coming soon\" open as each module is released.",
+      "ready": "Available",
+      "soon": "Coming soon"
+    },
+    "practice": {
+      "title": "Good practice",
+      "logged": "Every patient record you open is recorded in the access log.",
+      "idle": "On shared tablets you are logged out after {minutes} minutes without activity."
+    },
+    "tasks": {
+      "findPatient": {
+        "title": "Find a patient",
+        "text": "By name, phone or Muna ID."
+      },
+      "registerPatient": {
+        "title": "Register a patient",
+        "text": "New Muna ID and QR card, with a duplicate check."
+      },
+      "printCard": {
+        "title": "Print a QR card",
+        "text": "Open the patient's record and print the card."
+      },
+      "addToQueue": {
+        "title": "Add to today's queue",
+        "text": "Give a queue number and set a priority."
+      },
+      "paperCatchUp": {
+        "title": "Paper catch-up",
+        "text": "Enter paper forms from a power cut with their real time."
+      },
+      "seeQueue": {
+        "title": "Today's queue",
+        "text": "Waiting patients, priority on top."
+      },
+      "recordVitals": {
+        "title": "Record vital signs",
+        "text": "Temperature, BP, pulse, breathing, weight, SpO2."
+      },
+      "markPriority": {
+        "title": "Mark priority",
+        "text": "Emergency, pregnant, 65+ or child under 5."
+      },
+      "callNext": {
+        "title": "Call next patient",
+        "text": "The right patient, by priority and waiting time."
+      },
+      "patientHistory": {
+        "title": "Patient history",
+        "text": "Open a record: demographics and past visits."
+      },
+      "consultation": {
+        "title": "Consultation",
+        "text": "Symptoms, diagnosis (ICD-10) and notes."
+      },
+      "labRequests": {
+        "title": "Request lab tests",
+        "text": "Normal or urgent, straight to the lab worklist."
+      },
+      "prescribe": {
+        "title": "Write a prescription",
+        "text": "From the drug library, in base units."
+      },
+      "labWorklist": {
+        "title": "Lab worklist",
+        "text": "Requested and sampled tests, urgent first."
+      },
+      "sampleTaken": {
+        "title": "Mark sample taken",
+        "text": "Keep the worklist up to date."
+      },
+      "enterResults": {
+        "title": "Enter results",
+        "text": "Values flagged when outside the normal range."
+      },
+      "attachFiles": {
+        "title": "Attach a file",
+        "text": "Photo or PDF of the printout, up to 5 MB."
+      },
+      "pendingPrescriptions": {
+        "title": "Pending prescriptions",
+        "text": "Dispense by the unit, oldest batch first (FEFO)."
+      },
+      "drugLibrary": {
+        "title": "Drug library",
+        "text": "Stock, batches and expiry dates at a glance."
+      },
+      "receiveStock": {
+        "title": "Receive stock",
+        "text": "Enter boxes; Muna converts to units."
+      },
+      "stockAlerts": {
+        "title": "Stock alerts",
+        "text": "Low, expiring, expired and out of stock."
+      },
+      "staffAccounts": {
+        "title": "Staff accounts",
+        "text": "Create accounts, assign roles, deactivate leavers."
+      },
+      "accessLog": {
+        "title": "Access log",
+        "text": "Who opened which record, and when."
+      },
+      "catalogues": {
+        "title": "Catalogues",
+        "text": "Drug, lab test and ICD-10 lists."
+      },
+      "invoices": {
+        "title": "Invoices and payments",
+        "text": "Cash, MTN MoMo or Orange Money."
+      },
+      "dailyTotal": {
+        "title": "Daily total",
+        "text": "Today's takings by payment method."
+      },
+      "myProfile": {
+        "title": "My profile",
+        "text": "Photo, contact and professional details."
+      }
     }
   },
   "forbidden": {
@@ -487,6 +654,78 @@
       "city": "Bamenda, Cameroon",
       "tagline": "Patient records kept safe by Muna.",
       "staff": "Staff area"
+    }
+  },
+  "profile": {
+    "eyebrow": "My profile",
+    "updatedAt": "Last updated {date}",
+    "photo": {
+      "title": "Profile photo",
+      "add": "Add a photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "hint": "JPG, PNG or WebP, up to 5 MB. It is cropped to a square.",
+      "saved": "Photo saved.",
+      "removed": "Photo removed.",
+      "errors": {
+        "wrong_type": "Choose a JPG, PNG or WebP image.",
+        "file_too_big": "This image is larger than 5 MB.",
+        "invalid_image": "This image could not be read. Try another one.",
+        "too_large": "This image is too large. Try another one.",
+        "forbidden": "You do not have permission to do this.",
+        "unknown": "Something went wrong. Please try again.",
+        "network": "No connection. Check the network and try again."
+      }
+    },
+    "form": {
+      "title": "My details",
+      "sectionContact": "Contact",
+      "sectionProfessional": "Professional",
+      "sectionEmergency": "Emergency contact",
+      "submit": "Save my details",
+      "saved": "Your details are saved.",
+      "errorValidation": "Some details are not valid. Check the highlighted fields."
+    },
+    "fields": {
+      "phone": "Phone number",
+      "title": "Title or specialty",
+      "registrationNumber": "Professional registration number",
+      "emergencyContactName": "Contact name",
+      "emergencyContactPhone": "Contact phone"
+    },
+    "hints": {
+      "title": "For example: General practitioner, Head nurse.",
+      "registrationNumber": "Your number with the professional council or order.",
+      "emergency": "Who the clinic should call if something happens to you at work."
+    },
+    "validation": {
+      "phoneInvalid": "Enter a Cameroon number: 9 digits starting with 6 or 2.",
+      "titleLength": "Use 2 to 60 characters.",
+      "titleInvalid": "Use letters, numbers and simple punctuation only.",
+      "registrationLength": "Use 3 to 30 characters.",
+      "registrationInvalid": "Use letters, numbers, spaces, / . and - only.",
+      "contactNameLength": "Use 3 to 100 characters.",
+      "contactNameInvalid": "Use letters, spaces, hyphens and apostrophes only.",
+      "contactPhoneInvalid": "Enter a Cameroon number: 9 digits starting with 6 or 2.",
+      "contactIncomplete": "Give both the contact's name and phone, or neither."
+    },
+    "account": {
+      "title": "Account",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "active": "Active",
+      "session": "Automatic logout",
+      "sessionValue": "After {minutes} minutes without activity",
+      "managedByAdmin": "Your name, email and role are managed by the clinic administrator. Ask them if something is wrong."
+    },
+    "language": {
+      "title": "Language",
+      "text": "Muna opens in this language every time you log in."
+    },
+    "signOut": {
+      "title": "Log out",
+      "text": "Always log out before you hand a shared tablet to a colleague."
     }
   }
 }

@@ -246,3 +246,39 @@ export async function logPatientAccess(
   record(patientId, action, user.id);
   return { status: 'logged' };
 }
+
+/** Counts for the dashboard (no patient data). Null when the role may not see patients. */
+export interface PatientStats {
+  total: number;
+  registeredToday: number;
+}
+
+/**
+ * TODO(Chris): two count queries under RLS (patients visible to the role):
+ *   select count(*) from patients; and the same where created_at is today (Africa/Douala).
+ * Counts only: no audit row needed (no patient is viewed).
+ */
+export async function getPatientStats(): Promise<PatientStats | null> {
+  const user = await getCurrentUser();
+  if (!user || !canAccessPath(user.role, '/patients')) return null;
+  const today = todayInClinic();
+  const patients = store().patients;
+  return {
+    total: patients.length,
+    registeredToday: patients.filter((p) => todayInClinic(new Date(p.created_at)) === today).length,
+  };
+}
+
+/**
+ * TODO(Chris): the newest patients (created_at desc, limit), Receptionist and
+ * Admin only (the registration desk), with one "search" audit_logs row for the list.
+ */
+export async function listRecentPatients(limit = 5): Promise<PatientSummary[]> {
+  const user = await getCurrentUser();
+  if (!user || !canRegisterPatient(user.role)) return [];
+  record(null, 'search', user.id);
+  return [...store().patients]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, Math.min(Math.max(limit, 1), 10))
+    .map(toSummary);
+}

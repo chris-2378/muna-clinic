@@ -25,7 +25,8 @@ export type NavKey =
   | 'downtime'
   | 'staffAccounts'
   | 'accessLog'
-  | 'billing';
+  | 'billing'
+  | 'profile';
 
 /** "ready" = built and shown in the menu; "planned" = later sprint, hidden for now. */
 export type NavStatus = 'ready' | 'planned';
@@ -63,6 +64,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: 'staffAccounts', href: '/admin/users', roles: rolesFor('/admin/users'), status: 'planned' },
   { key: 'accessLog', href: '/admin/audit', roles: rolesFor('/admin/audit'), status: 'planned' },
   { key: 'billing', href: '/billing', roles: rolesFor('/billing'), status: 'planned' },
+  // Every staff member's own profile (SRS v1.1 addition). Not a ROUTE_ROLES screen: all roles.
+  { key: 'profile', href: '/profile', roles: ALL_ROLES, status: 'ready' },
 ];
 
 /** Menu items for a role. Planned items are hidden unless includePlanned is true. */
@@ -81,6 +84,7 @@ interface RouteRule {
 const ROUTE_RULES: readonly RouteRule[] = [
   { pattern: /^\/dashboard\/?$/, roles: ALL_ROLES },
   { pattern: /^\/forbidden\/?$/, roles: ALL_ROLES },
+  { pattern: /^\/profile\/?$/, roles: ALL_ROLES }, // own profile only: the data layer reads the session user
   { pattern: /^\/styleguide\/?$/, roles: ALL_ROLES }, // the page itself 404s in production
   { pattern: /^\/patients\/new\/?$/, roles: ['admin', 'receptionist'] },
   { pattern: /^\/patients\/[^/]+\/edit\/?$/, roles: ['admin', 'receptionist'] },

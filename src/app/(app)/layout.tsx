@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { AppShell } from "@/components/shell/AppShell";
 import { getIdleTimes } from "@/components/shell/idle-config";
 import { requireUser } from "@/features/auth/session";
+import { getMyPhoto } from "@/features/profile/data";
 import { getMenuForRole } from "@/lib/nav";
 
 /**
@@ -26,8 +27,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 async function Shell({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
   const menu = getMenuForRole(user.role).map(({ key, href }) => ({ key, href }));
+  const photo = await getMyPhoto();
   return (
-    <AppShell user={{ fullName: user.fullName, role: user.role }} menu={menu} idle={getIdleTimes()}>
+    <AppShell user={{ fullName: user.fullName, role: user.role, photo }} menu={menu} idle={getIdleTimes()}>
       {children}
     </AppShell>
   );
