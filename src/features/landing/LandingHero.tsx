@@ -63,7 +63,7 @@ export function LandingHero({ clinic }: { clinic: string }) {
               .split(/(?<=\.)\s+/)
               .map((sentence) => (
                 <span key={sentence} className="block">
-                  {sentence}
+                  {sentence}{' '}
                 </span>
               ))}
           </h1>
