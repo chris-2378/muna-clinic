@@ -55,3 +55,19 @@ export function formatClinicTime(date: Date): string {
   const { hour, minute } = partsInClinicZone(date);
   return `${hour}:${minute}`;
 }
+
+/**
+ * DD/MM/YYYY for a calendar date from the database ("YYYY-MM-DD", e.g. date of
+ * birth). No time-zone conversion: a date has no time. Returns the input
+ * unchanged if it is not in that format.
+ */
+export function formatDateOnly(isoDate: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : isoDate;
+}
+
+/** DD/MM/YYYY HH:mm in clinic time for a timestamp string (SRS L-4). */
+export function formatClinicDateTime(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : `${formatClinicDate(d)} ${formatClinicTime(d)}`;
+}

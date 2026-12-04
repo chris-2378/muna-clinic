@@ -21,8 +21,8 @@ Tailwind CSS 4 · Supabase (Postgres, Auth, RLS) · Vercel.
 
 - Node.js 20.9+ (developed on Node 22) and npm
 - Git
-- For a local database (optional): Docker Desktop. The Supabase CLI is
-  installed as a dev dependency; run it with `npx supabase`.
+- A Supabase cloud project (no Docker or local Supabase is used). The Supabase
+  CLI is a dev dependency and is run through the npm scripts below.
 
 ## Setup
 
@@ -33,19 +33,24 @@ npm install
 cp .env.example .env.local      # Windows PowerShell: Copy-Item .env.example .env.local
 ```
 
-Fill in `.env.local` with **one** of the following:
-
-- **Shared cloud project:** values from Supabase Dashboard → Project
-  Settings → API. Ask Chris or Eugene for access; never paste keys in chat or
-  commit them.
-- **Local Supabase (Docker):** run `npx supabase start`, then copy the API URL,
-  publishable key and secret key printed by `npx supabase status`.
-
-Then start the app:
-
-```bash
-npm run dev                      # http://localhost:3000
-```
+1. In `.env.local`, set `NEXT_PUBLIC_SUPABASE_URL` and
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase Dashboard → Project
+   Settings → API Keys), and `MUNA_SESSION_SECRET` (any 32+ random characters,
+   see `.env.example`).
+2. Add the secrets with hidden input (never paste them in chat or commit them):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/set-env-db.ps1
+   ```
+   It asks for the database connection string (Dashboard → Connect →
+   **Session pooler**; the Direct connection is IPv6-only) and the secret key
+   (`sb_secret_...`).
+3. Apply the migrations (once per project, with approval), seed, run:
+   ```bash
+   npm run db -- pending          # what would be applied (no changes)
+   npm run db -- push --apply     # apply supabase/migrations
+   npm run seed                   # 7 fake staff accounts + 10 fake patients
+   npm run dev                    # http://localhost:3000
+   ```
 
 Without Supabase settings the app still starts, but every page except
 `/login` redirects to `/login`. Missing configuration fails closed.
@@ -60,6 +65,11 @@ Without Supabase settings the app still starts, but every page except
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then `tsc --noEmit` |
 | `npm run check` | lint + typecheck + build: run before opening a pull request |
+| `npm run sql -- "select ..."` | Run SQL (read-only unless `--write`; `-f file.sql` for a file) |
+| `npm run db -- pending` / `push --apply` | Show / apply pending migrations |
+| `npm run db -- types` | Regenerate `src/lib/supabase/database.types.ts` after a migration |
+| `npm run db -- advisors` | Supabase security and performance advisor |
+| `npm run seed` | Fake staff accounts and patients (passwords → git-ignored `.seed-credentials.local.json`) |
 
 ## Environment variables
 
@@ -67,7 +77,9 @@ Without Supabase settings the app still starts, but every page except
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Browser and server | No |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser and server (publishable or legacy anon key; RLS applies) | No |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Server only**: admin tasks such as creating staff accounts | **Yes** |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Server only**: print and access-denied audit events, account seeding | **Yes** |
+| `MUNA_SESSION_SECRET` | **Server only**: signs the 30-minute inactivity cookie (FR-9.6) | **Yes** |
+| `SUPABASE_DB_URL` | **Developer tools only** (`npm run sql`, `npm run db`); never set it in Vercel | **Yes** |
 
 The service-role key bypasses RLS. It is read only in `src/lib/env.server.ts`,
 which imports `server-only`, so the build fails if browser code imports it.
@@ -76,32 +88,29 @@ Never give it a `NEXT_PUBLIC_` prefix.
 ## Project structure
 
 ```
-docs/                     SRS (unmodified) and open questions
+docs/                     SRS (unmodified), open questions, CHECKLIST.md, BACKEND.md (API contract)
+messages/                 en.json, fr.json (UI text, L-2)
+scripts/                  sql, db, seed, env setup (hidden input), bootstrap-admin
 supabase/
-  config.jsonc            Local Supabase config (public sign-up disabled, FR-9.1)
+  config.jsonc            Supabase config (public sign-up disabled, FR-9.1)
   migrations/             SQL migrations: every schema change goes here
+  tests/                  Security checks (postponed testing phase)
 src/
-  proxy.ts                Route guard: refreshes the session, sends signed-out users to /login
+  proxy.ts                Route guard: session refresh, 30-min timeout, signed-out users to /login
   app/
-    layout.tsx            Root layout
     login/                /login (public)
-    (app)/                Signed-in area; layout re-checks the session server-side
-      dashboard/          /dashboard
+    (app)/                Signed-in area: role menu, language switch, logout
+      dashboard/ patients/ patients/new/ patients/[id]/ patients/[id]/edit/
+      admin/audit/ access-denied/
+  components/             language-switch, qr-scanner
   lib/
-    env.ts                Public env vars (browser-safe)
-    env.server.ts         Server-only secrets
-    time.ts               Clinic timezone and date formats: the only place for "today"
-    supabase/
-      client.ts           Browser client (RLS as the user)
-      server.ts           Server client for Server Components/Actions (RLS as the user)
-      admin.ts            Service-role client: server-only, Admin tasks only
-      proxy.ts            Session refresh + redirect logic used by src/proxy.ts
-    auth/
-      roles.ts            The 7 roles (SRS §9.2)
-      routes.ts           Public routes, and which roles may open each screen (SRS §10)
-      session.ts          getSessionUser / requireSessionUser
-    actions/
-      result.ts           Shared Server Action result type (proposed contract)
+    env.ts / env.server.ts  Public env vars / server-only secrets
+    time.ts               Clinic timezone and date formats
+    i18n/                 EN/FR translator and provider
+    supabase/             client, server, admin (server-only) clients; proxy logic; database.types.ts (generated)
+    auth/                 roles, routes (SRS §10), session + page guards, nav, activity (FR-9.6)
+    audit/                server-only audit events (print, access_denied)
+    actions/              Server Actions: patients, auth, profile, audit; result type; DB error mapping
 ```
 
 New features go in their own folder (NFR-8): `src/app/(app)/<feature>/` for
@@ -129,8 +138,10 @@ screens and `src/features/<feature>/` for Server Actions and logic.
 1. Import the GitHub repo in Vercel (framework preset: Next.js).
 2. Set the production branch to `main`. Every other branch gets a preview
    deployment.
-3. Add the three environment variables above in Vercel → Project → Settings
-   → Environment Variables. Mark `SUPABASE_SERVICE_ROLE_KEY` as **Sensitive**.
+3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY` and `MUNA_SESSION_SECRET` in Vercel → Project →
+   Settings → Environment Variables. Mark the last two as **Sensitive**, and use
+   a different `MUNA_SESSION_SECRET` than local. Do **not** add `SUPABASE_DB_URL`.
 4. In Supabase → Authentication → URL Configuration, add the Vercel
    production URL as Site URL and the preview URL pattern as a redirect URL.
 5. In Supabase → Authentication → Sign In / Providers, **disable sign-ups**
@@ -141,5 +152,7 @@ screens and `src/features/<feature>/` for Server Actions and logic.
 Seven seed accounts, one per role (SRS §12): `admin@muna.test`,
 `reception@muna.test`, `nurse@muna.test`, `doctor@muna.test`,
 `lab@muna.test`, `pharmacy@muna.test`, `cashier@muna.test`. Passwords are
-shared privately and are **never** committed. The seeding procedure will be
-documented here once the database schema is merged.
+shared privately and are **never** committed. Create them with `npm run seed`
+(fake data only): the passwords are random and written only to the
+git-ignored `.seed-credentials.local.json`. The first Admin on a brand-new
+project can also be created by hand with `scripts/bootstrap-admin.mjs`.

@@ -24,3 +24,19 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* FR-1.3: when a patient card is printed, print only the card. */
+@media print {
+  body:has([data-print-card]) * {
+    visibility: hidden;
+  }
+  [data-print-card],
+  [data-print-card] * {
+    visibility: visible;
+  }
+  [data-print-card] {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
