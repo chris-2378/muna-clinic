@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getPublicEnv } from "@/lib/env";
 import { LOGIN_PATH, isPublicPath } from "@/lib/auth/routes";
+import { MOCK_SESSION_COOKIE, readMockRole } from "@/features/auth/mock-auth";
 
 /**
  * Refreshes the Supabase session cookie and redirects signed-out users to
@@ -51,6 +52,13 @@ export async function updateSession(request: NextRequest) {
     // on the server. Do not run code between client creation and this call.
     const { data } = await supabase.auth.getClaims();
     isSignedIn = Boolean(data?.claims?.sub);
+  }
+
+  // Front-end development mock sign-in (Nemia). readMockRole() returns null
+  // unless NODE_ENV is "development" AND NEXT_PUBLIC_USE_MOCK_AUTH=true, so
+  // this never applies to a production build. See src/features/auth/mock-auth.ts.
+  if (!isSignedIn && readMockRole(request.cookies.get(MOCK_SESSION_COOKIE)?.value)) {
+    isSignedIn = true;
   }
 
   if (!isSignedIn && !isPublicPath(pathname)) {
