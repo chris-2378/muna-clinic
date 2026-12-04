@@ -101,16 +101,18 @@ src/
     login/                /login (public)
     (app)/                Signed-in area: role menu, language switch, logout
       dashboard/ patients/ patients/new/ patients/[id]/ patients/[id]/edit/
-      admin/audit/ access-denied/
-  components/             language-switch, qr-scanner
+      profile/ admin/audit/ forbidden/
+    page.tsx              Public landing page (/)
+  components/             UI kit, app shell, illustrations, motion (Nemia)
+  features/               auth, patients, profile, dashboard, landing: screens + data layer (data.ts)
+  i18n/                   next-intl config and language cookie
   lib/
     env.ts / env.server.ts  Public env vars / server-only secrets
     time.ts               Clinic timezone and date formats
-    i18n/                 EN/FR translator and provider
     supabase/             client, server, admin (server-only) clients; proxy logic; database.types.ts (generated)
-    auth/                 roles, routes (SRS §10), session + page guards, nav, activity (FR-9.6)
+    auth/                 roles, routes (SRS §10), session, activity (FR-9.6)
     audit/                server-only audit events (print, access_denied)
-    actions/              Server Actions: patients, auth, profile, audit; result type; DB error mapping
+    actions/              audit log action, result type, DB error mapping
 ```
 
 New features go in their own folder (NFR-8): `src/app/(app)/<feature>/` for

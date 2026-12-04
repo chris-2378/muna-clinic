@@ -64,7 +64,7 @@ export async function updateSession(request: NextRequest) {
     await supabase.auth.signOut({ scope: "local" });
     response.cookies.delete(ACTIVITY_COOKIE);
     if (isPublicPath(pathname)) return response;
-    return redirectToLogin(request, response, "timeout");
+    return redirectToLogin(request, response, "idle"); // shown by the login page notice
   }
 
   const fresh = await signActivity(userId);

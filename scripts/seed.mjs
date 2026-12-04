@@ -115,7 +115,7 @@ for (const p of PATIENTS) {
     continue;
   }
   const { data, error } = await reception.rpc("create_patient", {
-    p_full_name: p.full_name, p_sex: p.sex, p_date_of_birth: p.date_of_birth, p_phone: p.phone,
+    p_full_name: p.full_name, p_sex: p.sex, p_date_of_birth: p.date_of_birth, p_dob_is_estimated: false, p_phone: p.phone,
     p_address: p.address, p_next_of_kin_name: p.next_of_kin_name ?? null, p_next_of_kin_phone: p.next_of_kin_phone ?? null,
   });
   if (error) { console.error(`FAILED  patient ${p.full_name}: ${error.code} ${scrub(error.message)}`); continue; }

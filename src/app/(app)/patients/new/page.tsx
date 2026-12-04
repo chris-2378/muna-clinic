@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { requireRouteRole } from "@/lib/auth/session";
-import { createTranslator, getMessages } from "@/lib/i18n/messages";
-import { PatientForm } from "../patient-form";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { requireAccess } from "@/features/auth/session";
+import { PatientForm } from "@/features/patients/PatientForm";
 
 export const metadata: Metadata = { title: "Register patient · Muna" };
 
-/** /patients/new (SRS §10): Reception, Admin. FR-1.1, FR-1.2, FR-1.5. */
-export default async function NewPatientPage() {
-  const user = await requireRouteRole("/patients/new");
-  const t = createTranslator(getMessages(user.language));
+/** /patients/new: Receptionist and Admin only (SRS 10, FR-1.1). */
+export default function NewPatientPage() {
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{t("patients.register")}</h1>
+    <Suspense fallback={null}>
+      <NewPatient />
+    </Suspense>
+  );
+}
+
+async function NewPatient() {
+  await requireAccess("/patients/new");
+  const t = await getTranslations("patients.form");
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col gap-6">
+      <h1 className="no-print text-4xl text-forest">{t("titleNew")}</h1>
       <PatientForm mode="create" />
     </div>
   );

@@ -1,42 +1,43 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
-import { I18nProvider } from "@/lib/i18n/client";
-import { createTranslator, getMessages, isLocale, LOCALE_COOKIE } from "@/lib/i18n/messages";
-import { LanguageSwitch } from "@/components/language-switch";
-import { LoginForm } from "./login-form";
+import { LoginHero } from "@/features/auth/LoginHero";
+import { LoginPanel } from "@/features/auth/LoginPanel";
+import type { LoginNotice } from "@/features/auth/LoginPanel";
+import { HOME_PATH } from "@/lib/auth/routes";
 
 export const metadata: Metadata = { title: "Login · Muna" };
 
 /**
- * /login (SRS §10): email + password, language switch. No sign-up link: only
- * the Admin creates accounts (FR-9.1). Signed-in users are redirected to the
- * dashboard by the proxy. Visual design: Nemia.
+ * /login (FR-9.1). Hero 55% + form 45% on desktop and tablet landscape;
+ * stacked (compact hero first) on tablet portrait so the form is visible
+ * without scrolling. There is no sign-up link: only the Admin creates
+ * accounts (FR-9.1). Sign-in goes through src/features/auth/session.ts.
  */
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
-    <main className="flex flex-1 items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-sm rounded-lg border border-zinc-300 p-6">
-        <Suspense fallback={<h1 className="text-2xl font-semibold">Muna</h1>}>
-          <LocalizedLogin />
-        </Suspense>
-      </div>
+    <main className="grid min-h-screen grid-rows-[auto_1fr] bg-white lg:grid-cols-[55fr_45fr] lg:grid-rows-none">
+      <LoginHero className="lg:min-h-screen" />
+      <Suspense fallback={<LoginPanel redirectTo={HOME_PATH} notice={null} />}>
+        <LoginPanelFromParams searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 }
 
-async function LocalizedLogin() {
-  const c = (await cookies()).get(LOCALE_COOKIE)?.value;
-  const locale = isLocale(c) ? c : "en";
-  const t = createTranslator(getMessages(locale));
-  return (
-    <I18nProvider locale={locale}>
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">{t("common.appName")}</h1>
-        <LanguageSwitch mode="login" />
-      </div>
-      <h2 className="mt-2 text-lg">{t("login.title")}</h2>
-      <LoginForm />
-    </I18nProvider>
-  );
+async function LoginPanelFromParams({
+  searchParams,
+}: {
+  searchParams: PageProps<"/login">["searchParams"];
+}) {
+  const params = await searchParams;
+  const next = typeof params.next === "string" ? params.next : undefined;
+  const reason = typeof params.reason === "string" ? params.reason : undefined;
+  const notice: LoginNotice = reason === "idle" ? "idle" : reason === "signedOut" ? "signedOut" : null;
+  return <LoginPanel redirectTo={safeRedirect(next)} notice={notice} />;
+}
+
+/** Only same-site paths ("/patients"), never "//evil.example" or full URLs (open redirect). */
+function safeRedirect(next: string | undefined): string {
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return HOME_PATH;
+  return next;
 }

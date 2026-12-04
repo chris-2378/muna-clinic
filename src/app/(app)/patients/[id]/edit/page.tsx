@@ -1,38 +1,42 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { requireRouteRole } from "@/lib/auth/session";
-import { getPatient } from "@/lib/actions/patients";
-import { createTranslator, getMessages } from "@/lib/i18n/messages";
-import { PatientForm } from "../../patient-form";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { requireAccess } from "@/features/auth/session";
+import { getPatient } from "@/features/patients/data";
+import { PatientForm } from "@/features/patients/PatientForm";
+import { toPatientFormValues } from "@/features/patients/validation";
 
 export const metadata: Metadata = { title: "Edit patient · Muna" };
 
-/** FR-1.6: Receptionist and Admin edit details; every change is logged (trigger). */
-export default async function EditPatientPage(props: PageProps<"/patients/[id]/edit">) {
-  const { id } = await props.params;
-  const user = await requireRouteRole("/patients/[id]/edit");
-  const t = createTranslator(getMessages(user.language));
+/** /patients/[id]/edit: Receptionist and Admin only (FR-1.6). Reuses the registration form. */
+export default function EditPatientPage({ params }: PageProps<"/patients/[id]/edit">) {
+  return (
+    <Suspense fallback={null}>
+      <EditPatient params={params} />
+    </Suspense>
+  );
+}
 
-  const r = await getPatient(id);
-  if (!r.ok) notFound();
-  const p = r.data;
+async function EditPatient({ params }: { params: PageProps<"/patients/[id]/edit">["params"] }) {
+  const { id } = await params;
+  await requireAccess(`/patients/${id}/edit`);
+  // The estimated age is computed from "today": render at request time (Cache Components).
+  await connection();
+  const patient = await getPatient(id);
+  if (!patient) notFound();
+  const t = await getTranslations("patients.form");
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{t("patients.editTitle", { munaId: p.munaId })}</h1>
-      <PatientForm
-        mode="edit"
-        patientId={p.id}
-        initial={{
-          fullName: p.fullName,
-          sex: p.sex,
-          dateOfBirth: p.dateOfBirth,
-          phone: p.phone,
-          address: p.address,
-          nextOfKinName: p.nextOfKinName ?? "",
-          nextOfKinPhone: p.nextOfKinPhone ?? "",
-        }}
-      />
+    <div className="mx-auto flex max-w-3xl flex-col gap-6">
+      <div>
+        <h1 className="text-4xl text-forest">{t("titleEdit")}</h1>
+        <p className="mt-2 text-lg text-ink">
+          {patient.full_name} · <span className="font-mono">{patient.muna_id}</span>
+        </p>
+      </div>
+      <PatientForm mode="edit" patientId={patient.id} initialValues={toPatientFormValues(patient)} />
     </div>
   );
 }
