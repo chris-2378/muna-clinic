@@ -1,0 +1,246 @@
+{
+  "common": {
+    "appName": "Muna",
+    "clinicName": "Santé Plus Polyclinic",
+    "clinicCity": "Bamenda",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "back": "Back",
+    "edit": "Edit",
+    "close": "Close",
+    "search": "Search",
+    "searching": "Searching…",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "optional": "(optional)",
+    "required": "Required",
+    "yes": "Yes",
+    "no": "No",
+    "notRecorded": "Not recorded",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "errorNetwork": "No connection. Check the network and try again.",
+    "errorForbidden": "You do not have permission to do this.",
+    "errorNotFound": "Not found."
+  },
+  "roles": {
+    "admin": "Administrator",
+    "receptionist": "Receptionist",
+    "nurse": "Nurse",
+    "doctor": "Doctor",
+    "lab_tech": "Lab Technician",
+    "pharmacist": "Pharmacist",
+    "cashier": "Cashier"
+  },
+  "nav": {
+    "mainMenu": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "registerPatient": "Register patient",
+    "queue": "Queue",
+    "lab": "Lab worklist",
+    "pharmacy": "Pharmacy",
+    "drugLibrary": "Drug library",
+    "alerts": "Stock alerts",
+    "downtime": "Paper catch-up",
+    "staffAccounts": "Staff accounts",
+    "accessLog": "Access log",
+    "billing": "Billing"
+  },
+  "shell": {
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "english": "English",
+    "french": "Français",
+    "switchLanguage": "Change language",
+    "loggedInAs": "Logged in as {name}",
+    "logout": "Log out",
+    "loggingOut": "Logging out…",
+    "languageSaveFailed": "Your language choice could not be saved to your profile. It applies on this device only."
+  },
+  "idle": {
+    "title": "Are you still there?",
+    "message": "To protect patient privacy, you will be logged out in {minutes, plural, one {# minute} other {# minutes}} because of inactivity.",
+    "countdown": "Logging out in {time}",
+    "stayLoggedIn": "Stay logged in",
+    "logoutNow": "Log out now",
+    "loggedOut": "You were logged out after 30 minutes of inactivity. Please log in again."
+  },
+  "login": {
+    "title": "Log in to Muna",
+    "subtitle": "Patient management for Santé Plus Polyclinic",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "invalidCredentials": "Incorrect email or password.",
+    "accountDeactivated": "This account has been deactivated. Please contact the administrator.",
+    "emailRequired": "Enter your email address.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "noAccount": "No account? Ask the clinic administrator to create one.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "hero": {
+      "headline": "Every patient. Every record. Never lost.",
+      "stickerBilingual": "Bilingual EN/FR",
+      "stickerPowerCuts": "Works through power cuts",
+      "stickerMadeFor": "Made for Santé Plus"
+    },
+    "unavailable": "Sign-in is not available yet. Please try again later or contact the administrator.",
+    "signedOut": "You have been logged out.",
+    "mock": {
+      "title": "Development only: sign in as a test role",
+      "hint": "Mock sign-in with fake accounts. It is switched off in production builds.",
+      "signInAs": "Sign in as {role}"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello, {name}",
+    "role": "You are logged in as {role}.",
+    "shortcuts": "Shortcuts",
+    "noShortcuts": "More pages for your role will appear here as they are released.",
+    "descriptions": {
+      "patients": "Search by name, phone or Muna ID.",
+      "registerPatient": "New patient with a Muna ID and QR card."
+    }
+  },
+  "forbidden": {
+    "title": "This page is not for your role.",
+    "message": "If you need it for your work, ask the administrator. This attempt has been recorded.",
+    "backToDashboard": "Back to dashboard"
+  },
+  "patients": {
+    "fields": {
+      "munaId": "Muna ID",
+      "fullName": "Full name",
+      "sex": "Sex",
+      "male": "Male",
+      "female": "Female",
+      "dateOfBirth": "Date of birth",
+      "dobMode": "Is the date of birth known?",
+      "dobKnown": "Date of birth known",
+      "dobUnknown": "Only the age is known",
+      "estimatedAge": "Estimated age (years)",
+      "age": "Age",
+      "phone": "Phone",
+      "address": "Address / quarter",
+      "nextOfKinName": "Next of kin name",
+      "nextOfKinPhone": "Next of kin phone",
+      "registeredOn": "Registered on"
+    },
+    "hints": {
+      "fullName": "As written on the ID card, if there is one.",
+      "phone": "9 digits, e.g. 677 000 111. +237 is optional.",
+      "estimatedAge": "The date of birth will be saved as 1 January of the estimated year and marked as estimated.",
+      "address": "e.g. Nkwen, Mile 4, Up Station"
+    },
+    "search": {
+      "title": "Find a patient",
+      "label": "Name, phone or Muna ID",
+      "placeholder": "e.g. Ngwa, 677 000 111 or SP-2026-00001",
+      "hint": "Type at least 2 characters.",
+      "submit": "Search",
+      "tooShort": "Type at least 2 characters to search.",
+      "results": "{count, plural, =0 {No patients found} one {# patient found} other {# patients found}}",
+      "resultsCaption": "Search results",
+      "noResultsTitle": "No patient found",
+      "noResults": "No patient matches “{query}”.",
+      "noResultsHelp": "Check the spelling or try the phone number. If the patient is new, register them.",
+      "registerNew": "Register new patient",
+      "open": "Open",
+      "openPatient": "Open the record of {name}"
+    },
+    "form": {
+      "titleNew": "Register a new patient",
+      "titleEdit": "Edit patient details",
+      "sectionIdentity": "Identity",
+      "sectionContact": "Contact",
+      "sectionNextOfKin": "Next of kin",
+      "selectSex": "Select sex",
+      "requiredNote": "Fields marked * are required.",
+      "fixErrors": "{count, plural, one {Please correct # field.} other {Please correct # fields.}}",
+      "submitNew": "Register patient",
+      "submitEdit": "Save changes",
+      "createdTitle": "Patient registered!",
+      "created": "Patient registered with Muna ID {munaId}.",
+      "updated": "Patient details saved.",
+      "errorValidation": "Some details were not accepted. Check the form and try again.",
+      "openRecord": "Open patient record",
+      "registerAnother": "Register another patient",
+      "cancelEdit": "Cancel and go back"
+    },
+    "validation": {
+      "fullNameRequired": "Enter the full name.",
+      "fullNameTooShort": "The name must be at least 3 characters.",
+      "fullNameTooLong": "The name must be 100 characters or fewer.",
+      "fullNameInvalid": "Use only letters, spaces, hyphens (-) and apostrophes (').",
+      "sexRequired": "Select the sex.",
+      "dobRequired": "Enter the date of birth, or choose “Only the age is known”.",
+      "dobInvalid": "Enter a valid date.",
+      "dobFuture": "The date of birth cannot be in the future.",
+      "dobTooOld": "The age cannot be more than 120 years.",
+      "estimatedAgeRequired": "Enter the estimated age.",
+      "estimatedAgeInvalid": "Enter a whole number between 0 and 120.",
+      "phoneRequired": "Enter the phone number.",
+      "phoneInvalid": "Enter a Cameroon number: 9 digits starting with 6 or 2.",
+      "addressRequired": "Enter the address or quarter.",
+      "addressTooShort": "The address must be at least 2 characters.",
+      "addressTooLong": "The address must be 150 characters or fewer."
+    },
+    "duplicates": {
+      "title": "Possible duplicate patient",
+      "message": "{count, plural, one {A patient with the same name and date of birth, or the same phone number, already exists.} other {# patients with the same name and date of birth, or the same phone number, already exist.}}",
+      "check": "Check whether this is the same person before you continue.",
+      "tableCaption": "Possible matches",
+      "matchReasonPhone": "Same phone",
+      "matchReasonNameDob": "Same name and date of birth",
+      "openExisting": "Open existing record",
+      "confirmNew": "Confirm new patient",
+      "confirmNewHelp": "Choose this only if it is a different person, for example a baby using the mother’s phone.",
+      "confirmChanges": "Save anyway",
+      "confirmChangesHelp": "Choose this only if this patient is not the same person as the matches above.",
+      "goBack": "Go back and edit"
+    },
+    "record": {
+      "title": "Patient record",
+      "details": "Patient details",
+      "editDetails": "Edit details",
+      "readOnly": "Read-only: only reception and administrators can edit patient details.",
+      "estimated": "Estimated",
+      "visitHistory": "Visit history",
+      "visitHistoryPlaceholder": "Visit history will appear here once the queue is in use.",
+      "noVisits": "No visits yet.",
+      "notFound": "This patient record was not found.",
+      "backToSearch": "Back to search",
+      "printCard": "Print card",
+      "reprintCard": "Reprint card",
+      "notFoundTitle": "Patient not found"
+    },
+    "card": {
+      "title": "Patient card",
+      "qrAlt": "QR code for Muna ID {munaId}",
+      "instructions": "Bring this card to every visit.",
+      "print": "Print card",
+      "printing": "Preparing card…",
+      "printLogFailed": "The card was not printed because the print could not be recorded. Please try again."
+    }
+  },
+  "queue": {
+    "emptyTitle": "No one is waiting",
+    "emptyText": "Patients appear here as soon as reception adds them to today’s queue."
+  },
+  "pharmacy": {
+    "alertsEmptyTitle": "No stock alerts",
+    "alertsEmptyText": "Every drug is above its reorder level and nothing expires soon."
+  },
+  "format": {
+    "ageYears": "{count, plural, one {# yr} other {# yrs}}",
+    "ageYearsEstimated": "~{count, plural, one {# yr} other {# yrs}} (est.)",
+    "ageMonths": "{count, plural, one {# month} other {# months}}"
+  }
+}

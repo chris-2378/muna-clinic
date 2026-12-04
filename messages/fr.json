@@ -1,0 +1,246 @@
+{
+  "common": {
+    "appName": "Muna",
+    "clinicName": "Polyclinique Santé Plus",
+    "clinicCity": "Bamenda",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "searching": "Recherche…",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "optional": "(facultatif)",
+    "required": "Obligatoire",
+    "yes": "Oui",
+    "no": "Non",
+    "notRecorded": "Non renseigné",
+    "errorGeneric": "Une erreur s’est produite. Veuillez réessayer.",
+    "errorNetwork": "Pas de connexion. Vérifiez le réseau et réessayez.",
+    "errorForbidden": "Vous n’avez pas l’autorisation d’effectuer cette action.",
+    "errorNotFound": "Introuvable."
+  },
+  "roles": {
+    "admin": "Administrateur",
+    "receptionist": "Réceptionniste",
+    "nurse": "Infirmier(ère)",
+    "doctor": "Médecin",
+    "lab_tech": "Technicien(ne) de laboratoire",
+    "pharmacist": "Pharmacien(ne)",
+    "cashier": "Caissier(ère)"
+  },
+  "nav": {
+    "mainMenu": "Menu principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "dashboard": "Tableau de bord",
+    "patients": "Patients",
+    "registerPatient": "Enregistrer un patient",
+    "queue": "File d’attente",
+    "lab": "Liste du laboratoire",
+    "pharmacy": "Pharmacie",
+    "drugLibrary": "Catalogue des médicaments",
+    "alerts": "Alertes de stock",
+    "downtime": "Saisie des fiches papier",
+    "staffAccounts": "Comptes du personnel",
+    "accessLog": "Journal d’accès",
+    "billing": "Facturation"
+  },
+  "shell": {
+    "skipToContent": "Aller au contenu principal",
+    "language": "Langue",
+    "english": "English",
+    "french": "Français",
+    "switchLanguage": "Changer de langue",
+    "loggedInAs": "Connecté(e) en tant que {name}",
+    "logout": "Se déconnecter",
+    "loggingOut": "Déconnexion…",
+    "languageSaveFailed": "Votre choix de langue n’a pas pu être enregistré dans votre profil. Il s’applique uniquement sur cet appareil."
+  },
+  "idle": {
+    "title": "Êtes-vous toujours là ?",
+    "message": "Pour protéger la confidentialité des patients, vous serez déconnecté(e) dans {minutes, plural, one {# minute} other {# minutes}} pour cause d’inactivité.",
+    "countdown": "Déconnexion dans {time}",
+    "stayLoggedIn": "Rester connecté(e)",
+    "logoutNow": "Se déconnecter maintenant",
+    "loggedOut": "Vous avez été déconnecté(e) après 30 minutes d’inactivité. Veuillez vous reconnecter."
+  },
+  "login": {
+    "title": "Connexion à Muna",
+    "subtitle": "Gestion des patients de la Polyclinique Santé Plus",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "invalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+    "accountDeactivated": "Ce compte a été désactivé. Veuillez contacter l’administrateur.",
+    "emailRequired": "Saisissez votre adresse e-mail.",
+    "emailInvalid": "Saisissez une adresse e-mail valide.",
+    "passwordRequired": "Saisissez votre mot de passe.",
+    "noAccount": "Pas de compte ? Demandez à l’administrateur de la clinique d’en créer un.",
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "hero": {
+      "headline": "Chaque patient. Chaque dossier. Jamais perdu.",
+      "stickerBilingual": "Bilingue EN/FR",
+      "stickerPowerCuts": "Fonctionne malgré les coupures",
+      "stickerMadeFor": "Conçu pour Santé Plus"
+    },
+    "unavailable": "La connexion n’est pas encore disponible. Réessayez plus tard ou contactez l’administrateur.",
+    "signedOut": "Vous avez été déconnecté(e).",
+    "mock": {
+      "title": "Développement uniquement : se connecter avec un rôle de test",
+      "hint": "Connexion simulée avec des comptes fictifs. Elle est désactivée dans les versions de production.",
+      "signInAs": "Se connecter en tant que {role}"
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bonjour, {name}",
+    "role": "Vous êtes connecté(e) en tant que {role}.",
+    "shortcuts": "Raccourcis",
+    "noShortcuts": "D’autres pages pour votre rôle apparaîtront ici dès leur mise en service.",
+    "descriptions": {
+      "patients": "Recherche par nom, téléphone ou identifiant Muna.",
+      "registerPatient": "Nouveau patient avec un identifiant Muna et une carte QR."
+    }
+  },
+  "forbidden": {
+    "title": "Cette page n’est pas destinée à votre rôle.",
+    "message": "Si vous en avez besoin pour votre travail, demandez à l’administrateur. Cette tentative a été enregistrée.",
+    "backToDashboard": "Retour au tableau de bord"
+  },
+  "patients": {
+    "fields": {
+      "munaId": "Identifiant Muna",
+      "fullName": "Nom complet",
+      "sex": "Sexe",
+      "male": "Masculin",
+      "female": "Féminin",
+      "dateOfBirth": "Date de naissance",
+      "dobMode": "La date de naissance est-elle connue ?",
+      "dobKnown": "Date de naissance connue",
+      "dobUnknown": "Seul l’âge est connu",
+      "estimatedAge": "Âge estimé (ans)",
+      "age": "Âge",
+      "phone": "Téléphone",
+      "address": "Adresse / quartier",
+      "nextOfKinName": "Nom du proche à prévenir",
+      "nextOfKinPhone": "Téléphone du proche à prévenir",
+      "registeredOn": "Enregistré le"
+    },
+    "hints": {
+      "fullName": "Tel qu’écrit sur la carte d’identité, s’il y en a une.",
+      "phone": "9 chiffres, par ex. 677 000 111. Le +237 est facultatif.",
+      "estimatedAge": "La date de naissance sera enregistrée au 1er janvier de l’année estimée et marquée comme estimée.",
+      "address": "par ex. Nkwen, Mile 4, Up Station"
+    },
+    "search": {
+      "title": "Rechercher un patient",
+      "label": "Nom, téléphone ou identifiant Muna",
+      "placeholder": "par ex. Ngwa, 677 000 111 ou SP-2026-00001",
+      "hint": "Saisissez au moins 2 caractères.",
+      "submit": "Rechercher",
+      "tooShort": "Saisissez au moins 2 caractères pour lancer la recherche.",
+      "results": "{count, plural, =0 {Aucun patient trouvé} one {# patient trouvé} other {# patients trouvés}}",
+      "resultsCaption": "Résultats de la recherche",
+      "noResultsTitle": "Aucun patient trouvé",
+      "noResults": "Aucun patient ne correspond à « {query} ».",
+      "noResultsHelp": "Vérifiez l’orthographe ou essayez le numéro de téléphone. Si le patient est nouveau, enregistrez-le.",
+      "registerNew": "Enregistrer un nouveau patient",
+      "open": "Ouvrir",
+      "openPatient": "Ouvrir le dossier de {name}"
+    },
+    "form": {
+      "titleNew": "Enregistrer un nouveau patient",
+      "titleEdit": "Modifier les informations du patient",
+      "sectionIdentity": "Identité",
+      "sectionContact": "Coordonnées",
+      "sectionNextOfKin": "Proche à prévenir",
+      "selectSex": "Sélectionnez le sexe",
+      "requiredNote": "Les champs marqués d’un * sont obligatoires.",
+      "fixErrors": "{count, plural, one {Veuillez corriger # champ.} other {Veuillez corriger # champs.}}",
+      "submitNew": "Enregistrer le patient",
+      "submitEdit": "Enregistrer les modifications",
+      "createdTitle": "Patient enregistré !",
+      "created": "Patient enregistré avec l’identifiant Muna {munaId}.",
+      "updated": "Informations du patient enregistrées.",
+      "errorValidation": "Certaines informations n’ont pas été acceptées. Vérifiez le formulaire et réessayez.",
+      "openRecord": "Ouvrir le dossier du patient",
+      "registerAnother": "Enregistrer un autre patient",
+      "cancelEdit": "Annuler et revenir"
+    },
+    "validation": {
+      "fullNameRequired": "Saisissez le nom complet.",
+      "fullNameTooShort": "Le nom doit contenir au moins 3 caractères.",
+      "fullNameTooLong": "Le nom doit contenir 100 caractères au maximum.",
+      "fullNameInvalid": "Utilisez uniquement des lettres, des espaces, des traits d’union (-) et des apostrophes (').",
+      "sexRequired": "Sélectionnez le sexe.",
+      "dobRequired": "Saisissez la date de naissance ou choisissez « Seul l’âge est connu ».",
+      "dobInvalid": "Saisissez une date valide.",
+      "dobFuture": "La date de naissance ne peut pas être dans le futur.",
+      "dobTooOld": "L’âge ne peut pas dépasser 120 ans.",
+      "estimatedAgeRequired": "Saisissez l’âge estimé.",
+      "estimatedAgeInvalid": "Saisissez un nombre entier entre 0 et 120.",
+      "phoneRequired": "Saisissez le numéro de téléphone.",
+      "phoneInvalid": "Saisissez un numéro camerounais : 9 chiffres commençant par 6 ou 2.",
+      "addressRequired": "Saisissez l’adresse ou le quartier.",
+      "addressTooShort": "L’adresse doit contenir au moins 2 caractères.",
+      "addressTooLong": "L’adresse doit contenir 150 caractères au maximum."
+    },
+    "duplicates": {
+      "title": "Doublon possible",
+      "message": "{count, plural, one {Un patient avec le même nom et la même date de naissance, ou le même numéro de téléphone, existe déjà.} other {# patients avec le même nom et la même date de naissance, ou le même numéro de téléphone, existent déjà.}}",
+      "check": "Vérifiez s’il s’agit de la même personne avant de continuer.",
+      "tableCaption": "Correspondances possibles",
+      "matchReasonPhone": "Même téléphone",
+      "matchReasonNameDob": "Même nom et même date de naissance",
+      "openExisting": "Ouvrir le dossier existant",
+      "confirmNew": "Confirmer le nouveau patient",
+      "confirmNewHelp": "Choisissez cette option uniquement s’il s’agit d’une autre personne, par exemple un bébé qui utilise le téléphone de sa mère.",
+      "confirmChanges": "Enregistrer quand même",
+      "confirmChangesHelp": "Choisissez cette option uniquement si ce patient n’est pas la même personne que les correspondances ci-dessus.",
+      "goBack": "Revenir et modifier"
+    },
+    "record": {
+      "title": "Dossier du patient",
+      "details": "Informations du patient",
+      "editDetails": "Modifier les informations",
+      "readOnly": "Lecture seule : seuls l’accueil et les administrateurs peuvent modifier les informations du patient.",
+      "estimated": "Estimée",
+      "visitHistory": "Historique des visites",
+      "visitHistoryPlaceholder": "L’historique des visites apparaîtra ici dès que la file d’attente sera utilisée.",
+      "noVisits": "Aucune visite pour le moment.",
+      "notFound": "Ce dossier patient est introuvable.",
+      "backToSearch": "Retour à la recherche",
+      "printCard": "Imprimer la carte",
+      "reprintCard": "Réimprimer la carte",
+      "notFoundTitle": "Patient introuvable"
+    },
+    "card": {
+      "title": "Carte patient",
+      "qrAlt": "Code QR de l’identifiant Muna {munaId}",
+      "instructions": "Présentez cette carte à chaque visite.",
+      "print": "Imprimer la carte",
+      "printing": "Préparation de la carte…",
+      "printLogFailed": "La carte n’a pas été imprimée car l’impression n’a pas pu être enregistrée. Veuillez réessayer."
+    }
+  },
+  "queue": {
+    "emptyTitle": "Personne n’attend",
+    "emptyText": "Les patients apparaissent ici dès que l’accueil les ajoute à la file du jour."
+  },
+  "pharmacy": {
+    "alertsEmptyTitle": "Aucune alerte de stock",
+    "alertsEmptyText": "Tous les médicaments sont au-dessus du seuil de commande et rien n’expire bientôt."
+  },
+  "format": {
+    "ageYears": "{count, plural, one {# an} other {# ans}}",
+    "ageYearsEstimated": "~{count, plural, one {# an} other {# ans}} (est.)",
+    "ageMonths": "{count, plural, other {# mois}}"
+  }
+}
