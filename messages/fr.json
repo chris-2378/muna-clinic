@@ -1,0 +1,108 @@
+{
+  "common": {
+    "appName": "Muna",
+    "logout": "Se déconnecter",
+    "cancel": "Annuler",
+    "required": "obligatoire"
+  },
+  "lang": {
+    "switch": "English",
+    "switchLabel": "Passer en anglais"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "patients": "Patients",
+    "registerPatient": "Enregistrer un patient",
+    "accessLog": "Journal d'accès",
+    "menu": "Menu"
+  },
+  "roles": {
+    "admin": "Administrateur",
+    "receptionist": "Réceptionniste",
+    "nurse": "Infirmier(ère)",
+    "doctor": "Médecin",
+    "lab_tech": "Technicien(ne) de laboratoire",
+    "pharmacist": "Pharmacien(ne)",
+    "cashier": "Caissier(ère)"
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "invalid": "E-mail ou mot de passe incorrect.",
+    "unavailable": "La connexion est momentanément indisponible.",
+    "timeout": "Votre session a expiré après 30 minutes d'inactivité."
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Votre session est terminée. Veuillez vous reconnecter.",
+    "FORBIDDEN": "Votre rôle ne permet pas cette action.",
+    "VALIDATION": "Veuillez vérifier les champs signalés.",
+    "NOT_FOUND": "Introuvable.",
+    "CONFLICT": "Enregistrement impossible à cause d'un conflit. Veuillez réessayer.",
+    "INTERNAL": "Une erreur est survenue. Veuillez réessayer.",
+    "field": "Veuillez vérifier ce champ."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue, {name}."
+  },
+  "patients": {
+    "title": "Patients",
+    "register": "Enregistrer un patient",
+    "searchPlaceholder": "Nom, téléphone ou ID Muna",
+    "search": "Rechercher",
+    "searching": "Recherche…",
+    "searchHint": "Saisissez au moins 2 caractères.",
+    "noResults": "Aucun patient trouvé.",
+    "scanQr": "Scanner la carte QR",
+    "scanStop": "Arrêter le scan",
+    "scanUnsupported": "Le scan QR n'est pas pris en charge sur cet appareil. Saisissez l'ID Muna.",
+    "scanDenied": "L'accès à la caméra a été refusé.",
+    "munaId": "ID Muna",
+    "fullName": "Nom complet",
+    "sex": "Sexe",
+    "dateOfBirth": "Date de naissance",
+    "phone": "Téléphone",
+    "address": "Adresse / quartier",
+    "nextOfKin": "Personne à contacter",
+    "nextOfKinName": "Nom de la personne à contacter",
+    "nextOfKinPhone": "Téléphone de la personne à contacter",
+    "registerSubmit": "Enregistrer le patient",
+    "saveChanges": "Enregistrer les modifications",
+    "saving": "Enregistrement…",
+    "duplicatesTitle": "Patients existants possibles (même nom et date de naissance, ou même téléphone) :",
+    "confirmNew": "Confirmer le nouveau patient",
+    "edit": "Modifier",
+    "editTitle": "Modifier le patient · {munaId}",
+    "printCard": "Imprimer la carte",
+    "preparing": "Préparation…",
+    "printFailed": "Impossible de préparer la carte.",
+    "visitHistory": "Historique des visites",
+    "noVisits": "Aucune visite pour l'instant.",
+    "sourceLive": "en direct",
+    "sourcePaper": "papier",
+    "clinicName": "Santé Plus Polyclinic, Bamenda"
+  },
+  "audit": {
+    "title": "Journal d'accès",
+    "userId": "ID utilisateur",
+    "patientId": "ID patient",
+    "from": "Du",
+    "to": "Au",
+    "filter": "Filtrer",
+    "when": "Date",
+    "who": "Qui",
+    "action": "Action",
+    "entity": "Élément",
+    "patient": "Patient",
+    "details": "Détails",
+    "bootstrap": "(création du premier administrateur)",
+    "empty": "Aucune entrée."
+  },
+  "access": {
+    "deniedTitle": "Accès refusé",
+    "deniedBody": "Votre rôle n'a pas accès à cette page."
+  }
+}

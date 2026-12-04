@@ -44,3 +44,6 @@ next-env.d.ts
 # supabase local state
 supabase/.temp
 supabase/.branches
+
+# seeded test-account passwords (shared privately, never committed)
+/.seed-credentials.local.json

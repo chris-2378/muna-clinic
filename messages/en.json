@@ -1,0 +1,108 @@
+{
+  "common": {
+    "appName": "Muna",
+    "logout": "Log out",
+    "cancel": "Cancel",
+    "required": "required"
+  },
+  "lang": {
+    "switch": "Français",
+    "switchLabel": "Switch language to French"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "registerPatient": "Register patient",
+    "accessLog": "Access log",
+    "menu": "Menu"
+  },
+  "roles": {
+    "admin": "Admin",
+    "receptionist": "Receptionist",
+    "nurse": "Nurse",
+    "doctor": "Doctor",
+    "lab_tech": "Lab technician",
+    "pharmacist": "Pharmacist",
+    "cashier": "Cashier"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "invalid": "Incorrect email or password.",
+    "unavailable": "Sign-in is temporarily unavailable.",
+    "timeout": "Your session ended after 30 minutes of inactivity."
+  },
+  "errors": {
+    "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+    "FORBIDDEN": "Your role cannot do this.",
+    "VALIDATION": "Please check the highlighted fields.",
+    "NOT_FOUND": "Not found.",
+    "CONFLICT": "This could not be saved because of a conflict. Please try again.",
+    "INTERNAL": "Something went wrong. Please try again.",
+    "field": "Please check this field."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}."
+  },
+  "patients": {
+    "title": "Patients",
+    "register": "Register patient",
+    "searchPlaceholder": "Name, phone or Muna ID",
+    "search": "Search",
+    "searching": "Searching…",
+    "searchHint": "Enter at least 2 characters.",
+    "noResults": "No patient found.",
+    "scanQr": "Scan QR card",
+    "scanStop": "Stop scanning",
+    "scanUnsupported": "QR scanning is not supported on this device. Type the Muna ID instead.",
+    "scanDenied": "Camera access was refused.",
+    "munaId": "Muna ID",
+    "fullName": "Full name",
+    "sex": "Sex",
+    "dateOfBirth": "Date of birth",
+    "phone": "Phone",
+    "address": "Address / quarter",
+    "nextOfKin": "Next of kin",
+    "nextOfKinName": "Next of kin name",
+    "nextOfKinPhone": "Next of kin phone",
+    "registerSubmit": "Register patient",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "duplicatesTitle": "Possible existing patients (same name and date of birth, or same phone):",
+    "confirmNew": "Confirm new patient",
+    "edit": "Edit",
+    "editTitle": "Edit patient · {munaId}",
+    "printCard": "Print card",
+    "preparing": "Preparing…",
+    "printFailed": "Could not prepare the card.",
+    "visitHistory": "Visit history",
+    "noVisits": "No visits yet.",
+    "sourceLive": "live",
+    "sourcePaper": "paper",
+    "clinicName": "Santé Plus Polyclinic, Bamenda"
+  },
+  "audit": {
+    "title": "Access log",
+    "userId": "User id",
+    "patientId": "Patient id",
+    "from": "From",
+    "to": "To",
+    "filter": "Filter",
+    "when": "When",
+    "who": "Who",
+    "action": "Action",
+    "entity": "Entity",
+    "patient": "Patient",
+    "details": "Details",
+    "bootstrap": "(first Admin setup)",
+    "empty": "No entries."
+  },
+  "access": {
+    "deniedTitle": "Access denied",
+    "deniedBody": "Your role does not have access to this page."
+  }
+}

@@ -3,6 +3,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { requirePublicEnv } from "@/lib/env";
 import { requireServiceRoleKey } from "@/lib/env.server";
+import type { Database } from "@/lib/supabase/database.types";
 
 /**
  * Service-role Supabase client. BYPASSES RLS.
@@ -17,7 +18,7 @@ import { requireServiceRoleKey } from "@/lib/env.server";
  */
 export function createAdminClient() {
   const { supabaseUrl } = requirePublicEnv();
-  return createClient(supabaseUrl, requireServiceRoleKey(), {
+  return createClient<Database>(supabaseUrl, requireServiceRoleKey(), {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 }

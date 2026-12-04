@@ -36,6 +36,8 @@ export const ROUTE_ROLES: Readonly<Record<string, readonly Role[]>> = {
   ],
   "/patients": ["receptionist", "nurse", "doctor", "admin"],
   "/patients/new": ["receptionist", "admin"],
+  // FR-1.6: edit patient details (not a separate screen in SRS §10).
+  "/patients/[id]/edit": ["receptionist", "admin"],
   "/queue": ["receptionist", "nurse", "doctor"],
   "/lab": ["lab_tech"],
   "/pharmacy": ["pharmacist"],
