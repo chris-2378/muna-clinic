@@ -1,4 +1,10 @@
-# Muna: Clinic patient management system
+# muna-clinic
+
+MUNA Patient Management System is a digital healthcare solution designed to streamline patient registration, medical record management, patient queue management, and overall hospital operations. It aims to improve efficiency, accuracy, and the quality of patient care.
+
+---
+
+## Muna: Clinic patient management system
 
 Bilingual (EN/FR) patient management system for Santé Plus Polyclinic,
 Bamenda. Requirements: [`docs/SRS.md`](docs/SRS.md) (the single source of
