@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * MUNA DESIGN TOKENS: the final brand (design brief, 4 Dec 2026).
+ * Change colours HERE ONLY. `@theme static` makes every token a CSS variable
+ * on :root (used by the SVG illustrations) AND a Tailwind utility
+ * (bg-forest, text-ink, border-line, ...).
+ *
+ * Contrast (checked): all text pairs used are >= 4.5:1. Two rules follow from that:
+ *   - never put warning-coloured TEXT on sand (4.49:1). Badges and banners use ink text.
+ *   - `line` (#D9DED9) is too faint for form fields (1.4:1). Inputs use `line-strong` (4.1:1).
+ */
+@theme static {
+  /* Brand */
+  --color-forest: #115740; /* primary: buttons, headings, sidebar, links */
+  --color-forest-dark: #0c4231; /* hover / pressed */
+  --color-mint: #caede1; /* soft highlights, secondary buttons, selected rows, success bg */
+  --color-lime: #d3fc9c; /* accent CTA, positive highlights. Text on lime is always forest */
+  --color-sand: #e9eae5; /* warm off-white page background / hero */
+  --color-mist: #f2f2f2; /* neutral cards, table headers */
+  --color-white: #ffffff; /* surfaces, inputs */
+
+  /* Text and lines */
+  --color-ink: #10251d; /* body text, illustration outlines */
+  --color-ink-muted: #4a5f56; /* secondary text, hints */
+  --color-line: #d9ded9; /* dividers, card borders */
+  --color-line-strong: #6f8279; /* form-field borders (WCAG 1.4.11: >= 3:1) */
+
+  /* Clinical status: separate from the brand. Red is ONLY for danger */
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warning: #b54708;
+  --color-warning-soft: #fef1e6;
+  --color-info: #1d5fa8;
+  --color-info-soft: #e8f0f9;
+  /* success = forest on mint */
+
+  --shadow-soft: 0 1px 2px rgb(16 37 29 / 0.05), 0 6px 16px rgb(16 37 29 / 0.05);
 }
 
+/* Fonts: the variables are set on <html> by next/font (src/app/fonts.ts) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem; /* 16px minimum body text (NFR-5) */
+    line-height: 1.5;
+  }
+
+  /* Display font is for large headings only: page titles use <h1> */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  /* Visible keyboard focus everywhere: 2px forest ring */
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  /* On forest surfaces (sidebar, forest cards) the ring turns lime so it stays visible */
+  [data-surface="forest"] :focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  /* CSS side of reduced motion. Motion animations are switched off in src/lib/motion.ts */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Sand outline painted under text that sits near a decorative swirl (login
+ * hero), so the swirl visibly breaks around each letter instead of hiding it.
+ * Width via --halo-width. (A plain class: "text-*" names belong to Tailwind.)
+ */
+@layer utilities {
+  .halo-text {
+    -webkit-text-stroke: var(--halo-width, 8px) var(--color-sand);
+    paint-order: stroke fill;
+  }
+}
+
+/* Hide app chrome (menu, header, buttons) when printing the QR card */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  /* When a page has a printable patient card, print ONLY that card (FR-1.3) */
+  body:has([data-print-card]) * {
+    visibility: hidden;
+  }
+
+  [data-print-card],
+  [data-print-card] * {
+    visibility: visible;
+  }
+
+  [data-print-card] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 1px solid #000000;
+    box-shadow: none;
+  }
 }
