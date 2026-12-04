@@ -10,8 +10,9 @@ import { ICON_STROKE } from './icons';
  * secondary = mint, forest text
  * danger    = red, white text (destructive only)
  * ghost     = no background (low-emphasis, e.g. "Cancel")
+ * glass     = frosted white, forest text (landing page over colour and art)
  */
-export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'danger' | 'ghost';
+export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'danger' | 'ghost' | 'glass';
 export type ButtonSize = 'md' | 'lg';
 
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
@@ -28,6 +29,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary: 'bg-mint text-forest hover:brightness-95',
   danger: 'bg-danger text-white hover:brightness-90',
   ghost: 'bg-transparent text-forest hover:bg-mint',
+  glass: 'glass text-forest hover:bg-white',
 };
 
 // min-h-11 = 44px touch target (NFR-5); buttons are 16px text minimum

@@ -106,6 +106,80 @@
     -webkit-text-stroke: var(--halo-width, 8px) var(--color-sand);
     paint-order: stroke fill;
   }
+
+  /*
+   * "Liquid glass" surfaces (landing page, app header, bottom tab bar).
+   * A light frosted layer with a bright top edge. Text on it is always ink or
+   * forest: the layer is at least 55% white, so contrast stays >= 4.5:1.
+   * The blur is skipped where backdrop-filter is unsupported (plain white then).
+   */
+  .glass {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.55));
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 10px 30px -12px rgb(16 37 29 / 0.25);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  /* Glass on forest surfaces: white text stays >= 4.5:1 because the tint is forest */
+  .glass-forest {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04));
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Endless sideways scroll for chip rows (the list is rendered twice). Paused on hover and focus. */
+  .marquee {
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee:hover,
+  .marquee:focus-within {
+    animation-play-state: paused;
+  }
+
+  /* Soft blurred colour blobs behind hero content (no images, GPU friendly) */
+  .blob {
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.7;
+    animation: blob-drift 18s ease-in-out infinite alternate;
+  }
+
+  /* Hide horizontal scrollbars on swipe rows; they stay scrollable by touch, wheel and keyboard */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Bottom padding for content above the phone tab bar, including the iPhone home indicator */
+  .pb-tabbar {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blob-drift {
+  to {
+    transform: translate3d(30px, -20px, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .blob {
+    animation: none !important;
+  }
 }
 
 /* Hide app chrome (menu, header, buttons) when printing the QR card */

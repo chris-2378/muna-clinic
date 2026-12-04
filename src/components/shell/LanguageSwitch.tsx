@@ -14,7 +14,11 @@ import { updateMyLanguage } from '@/i18n/actions';
 import { LOCALES } from '@/i18n/locale';
 import type { Locale } from '@/i18n/locale';
 
-export function LanguageSwitch({ className }: { className?: string }) {
+/**
+ * compact = "EN" / "FR" labels (phone headers). The full language name stays
+ * the accessible name, so screen readers still hear "English" / "Français".
+ */
+export function LanguageSwitch({ className, compact = false }: { className?: string; compact?: boolean }) {
   const t = useTranslations('shell');
   const current = useLocale();
   const router = useRouter();
@@ -47,11 +51,21 @@ export function LanguageSwitch({ className }: { className?: string }) {
               aria-pressed={active}
               onClick={() => choose(locale)}
               className={cn(
-                'min-h-11 rounded-full px-4 text-base font-semibold transition-colors duration-100',
+                'min-h-11 rounded-full text-base font-semibold transition-colors duration-100',
+                compact ? 'min-w-11 px-2.5' : 'px-4',
                 active ? 'bg-forest text-white' : 'text-forest hover:bg-mint',
               )}
             >
-              {locale === 'en' ? t('english') : t('french')}
+              {compact ? (
+                <>
+                  <span aria-hidden="true">{locale.toUpperCase()}</span>
+                  <span className="sr-only">{locale === 'en' ? t('english') : t('french')}</span>
+                </>
+              ) : locale === 'en' ? (
+                t('english')
+              ) : (
+                t('french')
+              )}
             </button>
           );
         })}

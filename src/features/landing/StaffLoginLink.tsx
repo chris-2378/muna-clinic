@@ -8,6 +8,7 @@ import { HOME_PATH, LOGIN_PATH } from '@/lib/auth/routes';
 interface StaffLoginLinkProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -28,10 +29,10 @@ async function SessionAwareLink(props: StaffLoginLinkProps) {
   return <StaffLink {...props} signedIn={user !== null} />;
 }
 
-async function StaffLink({ variant = 'primary', size = 'md', className, signedIn }: StaffLoginLinkProps & { signedIn: boolean }) {
+async function StaffLink({ variant = 'primary', size = 'md', fullWidth = false, className, signedIn }: StaffLoginLinkProps & { signedIn: boolean }) {
   const t = await getTranslations('landing.cta');
   return (
-    <ButtonLink href={signedIn ? HOME_PATH : LOGIN_PATH} variant={variant} size={size} className={className}>
+    <ButtonLink href={signedIn ? HOME_PATH : LOGIN_PATH} variant={variant} size={size} fullWidth={fullWidth} className={className}>
       {signedIn ? t('goToDashboard') : t('staffLogin')}
     </ButtonLink>
   );

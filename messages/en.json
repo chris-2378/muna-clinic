@@ -245,220 +245,248 @@
   },
   "landing": {
     "meta": {
-      "title": "Muna · Patient management for Santé Plus Polyclinic, Bamenda",
-      "description": "The bilingual patient system built for Santé Plus Polyclinic, Bamenda."
+      "title": "Santé Plus Polyclinic, Bamenda · Muna",
+      "description": "Consultations, nursing care, laboratory and pharmacy at Santé Plus Polyclinic, Bamenda, with every patient record kept safe by Muna."
     },
     "nav": {
-      "label": "Page sections",
-      "skip": "Skip to content",
-      "problem": "Problem",
-      "howItWorks": "How it works",
-      "features": "Features",
-      "bamenda": "Built for Bamenda",
-      "security": "Security",
-      "roadmap": "Roadmap",
-      "home": "Muna, back to top"
+      "label": "Sections",
+      "home": "Santé Plus Polyclinic, home",
+      "skip": "Skip to main content",
+      "menu": "Menu",
+      "openMenu": "Open the menu",
+      "closeMenu": "Close the menu",
+      "services": "Services",
+      "visit": "Your visit",
+      "card": "Patient card",
+      "care": "Safe care",
+      "team": "Care team",
+      "faq": "Questions"
     },
     "cta": {
       "staffLogin": "Staff login",
       "goToDashboard": "Go to dashboard",
-      "seeHow": "See how it works"
+      "services": "Our services",
+      "visit": "Your visit, step by step"
     },
     "hero": {
+      "eyebrow": "Santé Plus Polyclinic · Bamenda",
       "headline": "Every patient. Every record. Never lost.",
-      "subline": "The bilingual patient system built for Santé Plus Polyclinic, Bamenda."
+      "subline": "Consultations, nursing care, laboratory and pharmacy in one polyclinic, now connected by Muna, our bilingual patient record.",
+      "stickerLanguages": "English & Français",
+      "stickerPriority": "Urgent cases first",
+      "stickerCard": "Your own patient card",
+      "cardTitle": "Muna patient card",
+      "cardId": "Muna ID",
+      "cardHint": "Show it at reception",
+      "cardQr": "Example QR code of a Muna ID"
     },
-    "problem": {
-      "eyebrow": "The problem",
-      "title": "Why the old system failed.",
-      "intro": "Santé Plus already tried one patient system. These are the problems Muna is built to fix.",
-      "waiting": {
-        "title": "Two-hour waits",
-        "text": "Patients waited up to two hours while clerks searched for their folders."
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Care under one roof.",
+      "intro": "Everything for an outpatient visit happens in one place, and every step is added to your record.",
+      "consult": {
+        "title": "General consultation",
+        "text": "A doctor sees you with your past visits, results and prescriptions in front of them."
+      },
+      "nursing": {
+        "title": "Nursing care",
+        "text": "Before you see the doctor, a nurse checks your vital signs.",
+        "vitals": {
+          "temp": "Temperature",
+          "bp": "Blood pressure",
+          "pulse": "Pulse",
+          "resp": "Breathing",
+          "weight": "Weight",
+          "spo2": "Oxygen"
+        }
       },
       "lab": {
-        "title": "Lost lab results",
-        "text": "Lab results were lost because they were not linked to the patient record."
+        "title": "Laboratory",
+        "text": "Tests requested by your doctor, with each result added straight to your record.",
+        "listLabel": "Tests we run include",
+        "tests": {
+          "malariaRdt": "Malaria rapid test",
+          "malariaFilm": "Malaria thick film",
+          "fbc": "Full blood count",
+          "hb": "Haemoglobin",
+          "glucose": "Blood glucose",
+          "urine": "Urinalysis",
+          "pregnancy": "Pregnancy test",
+          "hiv": "HIV rapid test",
+          "hepb": "Hepatitis B",
+          "syphilis": "Syphilis",
+          "typhoid": "Typhoid (Widal)",
+          "stool": "Stool examination",
+          "bloodGroup": "Blood group & Rhesus",
+          "creatinine": "Serum creatinine"
+        }
       },
       "pharmacy": {
-        "title": "Boxes, not tablets",
-        "text": "The pharmacy module counted boxes, but the pharmacy dispenses tablets."
+        "title": "Pharmacy",
+        "text": "Your prescription goes straight to the pharmacy. You receive the exact number of tablets prescribed, never from an expired batch."
       },
-      "billing": {
-        "title": "Broken billing",
-        "text": "Billing broke three times, and fees were doubled for two days."
+      "priority": {
+        "title": "Priority care",
+        "text": "Urgent patients never wait at the back of the line.",
+        "emergency": "Emergency",
+        "pregnant": "Pregnant women",
+        "elderly": "Aged 65 and over",
+        "child": "Children under 5"
       },
-      "paper": {
-        "title": "Paper never entered",
-        "text": "Paper forms used during power cuts were never entered into the system."
+      "records": {
+        "title": "Your record, found in seconds",
+        "text": "By name, phone number or Muna card. No more waiting while a folder is searched for.",
+        "searchLabel": "Search by name, phone or Muna ID"
       }
     },
-    "journey": {
-      "eyebrow": "How it works",
-      "title": "One visit, from arrival to the last step.",
+    "visit": {
+      "eyebrow": "Your visit",
+      "title": "What happens when you come in.",
       "arrive": {
-        "title": "Arrive",
-        "text": "The patient comes to reception."
+        "title": "Come to reception",
+        "text": "Give your name, or show your Muna card."
       },
       "register": {
-        "title": "Search or register",
-        "text": "Found by name, phone or QR card; new patients get a Muna ID."
+        "title": "Get your card",
+        "text": "First visit? You are registered and receive a Muna card with a QR code."
       },
       "queue": {
-        "title": "Queue with priority",
-        "text": "Urgent patients are seen first."
+        "title": "Wait your turn",
+        "text": "You get a queue number. Urgent cases are seen first."
       },
       "vitals": {
-        "title": "Nurse takes vitals",
-        "text": "Vitals are saved to the visit."
+        "title": "Nurse check",
+        "text": "A nurse checks your vital signs."
       },
       "consult": {
-        "title": "Doctor consults",
-        "text": "Notes, prescriptions and lab requests in one record."
+        "title": "See the doctor",
+        "text": "Your doctor sees your history and today's checks."
       },
       "lab": {
-        "title": "Lab result attached",
-        "text": "The result is attached to the visit."
+        "title": "Lab tests if needed",
+        "text": "Samples are taken here; results go to your record."
       },
       "pharmacy": {
-        "title": "Pharmacy dispenses",
-        "text": "Dispensed by the tablet; stock updates."
+        "title": "Collect your medicine",
+        "text": "The pharmacy gives exactly what was prescribed."
       },
       "close": {
-        "title": "Visit closed",
-        "text": "The whole visit stays on the patient’s record."
+        "title": "Home with peace of mind",
+        "text": "Today's visit stays on your record for next time."
       }
     },
-    "features": {
-      "eyebrow": "Features",
-      "title": "What the first release does.",
-      "login": {
-        "title": "Secure login & access log",
-        "text": "Each role sees its own pages, and every record view is logged."
+    "card": {
+      "eyebrow": "Your Muna card",
+      "title": "One card. Your whole history.",
+      "text": "Every patient receives a Muna ID, such as SP-2026-00001, printed on a card with a QR code. Bring it to every visit.",
+      "fast": {
+        "title": "Found in seconds",
+        "text": "Reception finds you by name, phone number or card."
       },
-      "registration": {
-        "title": "Registration, search & QR card",
-        "text": "Find a returning patient in seconds instead of hunting for a folder."
+      "lost": {
+        "title": "Lost your card?",
+        "text": "No problem. We find you by name or phone and print a new one."
       },
-      "queue": {
-        "title": "Priority queue",
-        "text": "Everyone sees who is next, and urgent cases go first."
+      "dob": {
+        "title": "Not sure of your date of birth?",
+        "text": "We record your estimated age instead."
       },
-      "consultation": {
-        "title": "Consultation record",
-        "text": "Vitals, notes and prescriptions in one place."
+      "family": {
+        "title": "Sharing a phone with family?",
+        "text": "A mother and her baby can share one number. Each keeps their own record."
       },
-      "lab": {
-        "title": "Lab results that are never lost",
-        "text": "Every result is attached to the visit it belongs to."
+      "tilt": "Move over the card"
+    },
+    "care": {
+      "eyebrow": "Safe care",
+      "title": "Made for real conditions in Bamenda.",
+      "power": {
+        "title": "Through power cuts",
+        "text": "Care continues on paper forms. Afterwards each form is entered with the time it really happened."
       },
-      "pharmacy": {
-        "title": "Pharmacy by the tablet",
-        "text": "Receive by the box, dispense by the tablet, get restock alerts."
+      "results": {
+        "title": "Results never lost",
+        "text": "Every lab result is linked to your visit and can never be deleted."
       },
-      "paper": {
-        "title": "Paper catch-up",
-        "text": "Forms written during a power cut are entered later with their real time."
+      "medicine": {
+        "title": "No expired medicine",
+        "text": "Expired batches are blocked from being given to patients."
       },
       "language": {
-        "title": "English & French",
-        "text": "Every screen in both languages, switchable at any time."
+        "title": "English or French",
+        "text": "Every screen exists in both languages, for every member of staff."
       }
-    },
-    "bamenda": {
-      "eyebrow": "Built for Bamenda",
-      "title": "Designed for real conditions.",
-      "power": {
-        "title": "Power cuts",
-        "text": "Keep working on paper, then catch up with the original times."
-      },
-      "tablets": {
-        "title": "Shared tablets",
-        "text": "Automatic logout after 30 minutes without activity."
-      },
-      "languages": {
-        "title": "Two languages",
-        "text": "English and French on every screen."
-      },
-      "busy": {
-        "title": "Busy days",
-        "text": "A priority queue keeps the most urgent patients first."
-      }
-    },
-    "roles": {
-      "eyebrow": "Made for every role",
-      "title": "One system for the whole team.",
-      "receptionist": "Finds or registers a patient in seconds and prints the QR card.",
-      "nurse": "Sees who is waiting and records vitals once.",
-      "doctor": "Has the history, lab results and prescriptions in one place.",
-      "lab_tech": "Works from a clear list and attaches each result to the right visit.",
-      "pharmacist": "Dispenses by the tablet and is warned before stock runs out.",
-      "admin": "Manages staff accounts and sees who opened which record."
-    },
-    "security": {
-      "eyebrow": "Security & privacy",
-      "title": "Patient data handled with care.",
-      "access": {
-        "title": "Role-based access",
-        "text": "Each role can open only what its work needs."
-      },
-      "log": {
-        "title": "Every view logged",
-        "text": "Viewing, creating, editing or printing a patient record is written to an access log."
-      },
-      "transit": {
-        "title": "Encrypted in transit",
-        "text": "Data travels over encrypted HTTPS connections."
-      },
-      "law": {
-        "title": "Cameroon’s data protection law",
-        "text": "Designed with Law No. 2024/017 on personal data protection in mind."
-      },
-      "note": "Muna is a student project. It has not been certified or audited for legal compliance."
-    },
-    "roadmap": {
-      "eyebrow": "Roadmap",
-      "title": "After the first release.",
-      "now": {
-        "title": "Today: the MVP",
-        "text": "Login, registration, queue, consultation, lab, pharmacy and paper catch-up."
-      },
-      "billing": {
-        "title": "Billing with mobile money",
-        "text": "Payments with MTN MoMo and Orange Money."
-      },
-      "maternity": {
-        "title": "Maternity care",
-        "text": "Follow mothers through pregnancy and delivery."
-      },
-      "sms": {
-        "title": "SMS reminders",
-        "text": "Text reminders for follow-up visits."
-      },
-      "reports": {
-        "title": "District reports",
-        "text": "Reports for the health district."
-      },
-      "offline": {
-        "title": "Full offline mode",
-        "text": "Keep working with no connection at all."
-      },
-      "later": "Later"
     },
     "team": {
-      "eyebrow": "The team",
-      "title": "Built by Team Agility",
-      "scrumMaster": "Scrum Master & security",
-      "developer": "Developer",
-      "analystTester": "Analyst & tester"
+      "eyebrow": "Our care team",
+      "title": "The people who look after you.",
+      "swipe": "Swipe to meet everyone",
+      "receptionist": "Welcomes you, finds your record and gives you your queue number.",
+      "nurse": "Checks your vital signs and makes sure urgent cases go first.",
+      "doctor": "Examines you, diagnoses and prescribes, with your full history at hand.",
+      "lab_tech": "Takes your samples and adds each result to your record.",
+      "pharmacist": "Prepares exactly the medicine prescribed, never from an expired batch."
+    },
+    "privacy": {
+      "eyebrow": "Your privacy",
+      "title": "Your record is private.",
+      "intro": "Medical information is confidential. Muna is built so that only the right people see it.",
+      "access": {
+        "title": "Only what each job needs",
+        "text": "A receptionist never sees your consultation notes. Only the lab and doctors see your results."
+      },
+      "log": {
+        "title": "Every view is recorded",
+        "text": "Each time your record is opened, the system notes who opened it and when."
+      },
+      "transit": {
+        "title": "Protected connection",
+        "text": "Information travels encrypted between the clinic's devices and the system."
+      },
+      "law": {
+        "title": "Designed with the law in mind",
+        "text": "Muna was designed with Cameroon's Law No. 2024/017 on personal data protection in mind."
+      }
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Questions patients ask.",
+      "card": {
+        "q": "Do I need my card every time?",
+        "a": "It is the fastest way to find your record, but reception can also find you by name or phone number."
+      },
+      "emergency": {
+        "q": "What if it is an emergency?",
+        "a": "Tell reception straight away. Emergencies go to the top of the queue, ahead of everyone else."
+      },
+      "results": {
+        "q": "Who can see my lab results?",
+        "a": "Only the laboratory and the doctors. Reception, pharmacy and cashier staff cannot see them."
+      },
+      "power": {
+        "q": "What happens during a power cut?",
+        "a": "The clinic keeps working on paper. When power returns, each form is entered with the time it really happened, so your history stays complete."
+      },
+      "language": {
+        "q": "Is Muna in English and French?",
+        "a": "Yes. Every screen is available in both languages, and each member of staff chooses the one they prefer."
+      },
+      "dob": {
+        "q": "I don't know my date of birth. Can I still register?",
+        "a": "Yes. Reception records your estimated age and marks it as an estimate."
+      }
     },
     "finalCta": {
-      "title": "Ready to see Muna in action?",
-      "text": "Staff log in with the account the clinic administrator created for them."
+      "title": "Visiting Santé Plus?",
+      "text": "Come to reception at Santé Plus Polyclinic in Bamenda and ask for your Muna card.",
+      "staffTitle": "Clinic staff",
+      "staffText": "Log in with the account your administrator created for you."
     },
     "footer": {
-      "clinic": "Muna · Santé Plus Polyclinic, Bamenda",
-      "project": "A student project for Software Processes & Agile Practice."
+      "clinic": "Santé Plus Polyclinic",
+      "city": "Bamenda, Cameroon",
+      "tagline": "Patient records kept safe by Muna.",
+      "staff": "Staff area"
     }
   }
 }
