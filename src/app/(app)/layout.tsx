@@ -1,44 +1,34 @@
 import { Suspense } from "react";
-import { requireSessionUser } from "@/lib/auth/session";
+import { AppShell } from "@/components/shell/AppShell";
+import { getIdleTimes } from "@/components/shell/idle-config";
+import { requireUser } from "@/features/auth/session";
+import { getMenuForRole } from "@/lib/nav";
 
 /**
  * Layout for every signed-in page. The (app) route group adds no URL segment.
  *
- * PLACEHOLDER (Task A): Nemia replaces this with the app shell (role-based
- * sidebar, header with name, language switch and logout). The session read
- * sits behind <Suspense> because Cache Components is enabled: reading cookies
- * outside a boundary is a build error.
+ * App shell (Nemia): role-filtered sidebar, header with name, role, language
+ * switch and logout, and the FR-9.6 idle timer.
+ *
+ * Kept from Chris's skeleton: the session is re-checked on the server here
+ * (the proxy redirect is only optimistic), and the read sits behind <Suspense>
+ * because Cache Components is enabled. Each page also calls requireAccess()
+ * for its own role check, since layouts and pages render in parallel.
  */
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="border-b border-zinc-300 px-6 py-3">
-        <Suspense fallback={<span>Muna</span>}>
-          <SignedInAs />
-        </Suspense>
-      </header>
-      <Suspense fallback={null}>
-        <Guarded>{children}</Guarded>
-      </Suspense>
-    </div>
+    <Suspense fallback={<div className="min-h-screen flex-1 bg-sand" />}>
+      <Shell>{children}</Shell>
+    </Suspense>
   );
 }
 
-async function SignedInAs() {
-  const user = await requireSessionUser();
-  return <span>Muna · {user.email}</span>;
-}
-
-/**
- * Server-side guard: the proxy redirect is only optimistic, so every
- * signed-in page re-checks the session here before rendering.
- * TODO(feat/f9-auth): also check the role against ROUTE_ROLES.
- */
-async function Guarded({ children }: { children: React.ReactNode }) {
-  await requireSessionUser();
-  return <main className="flex-1 p-6">{children}</main>;
+async function Shell({ children }: { children: React.ReactNode }) {
+  const user = await requireUser();
+  const menu = getMenuForRole(user.role).map(({ key, href }) => ({ key, href }));
+  return (
+    <AppShell user={{ fullName: user.fullName, role: user.role }} menu={menu} idle={getIdleTimes()}>
+      {children}
+    </AppShell>
+  );
 }
