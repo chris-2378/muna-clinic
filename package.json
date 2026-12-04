@@ -14,7 +14,9 @@
     "db:test": "node scripts/db-test.mjs",
     "sql": "node scripts/sql.mjs",
     "db": "node scripts/db.mjs",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node scripts/seed.mjs",
+    "super-admin": "node scripts/create-super-admin.mjs",
+    "test:mvp": "node scripts/mvp-test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

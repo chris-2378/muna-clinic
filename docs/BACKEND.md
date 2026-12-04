@@ -26,10 +26,31 @@ after a correct password; starts the 30-min server timer; sets the language
 from the profile), `endSession`, `saveLanguage` (`set_my_language`, audited).
 The development mock sign-in was removed when the real back-end was merged.
 
-Profile (`src/features/profile/data.ts`): name, email, role, language are real.
-Photo, phone, title, registration number, emergency contact are **not stored
-yet** (need columns, a private `avatars` bucket and audited functions): shown
-empty, saving returns an error.
+Profile (`src/features/profile/data.ts`): name, email, role, language, and
+(migration 6) phone, title, registration number (clinical roles only),
+emergency contact and a small photo, read from the user's own row (RLS) and
+saved with `update_my_profile` / `set_my_photo` (audited with field names
+only). Password change: `changePasswordAction` (current password required).
+Google sign-in: `signInWithGoogle` → Google → `/auth/callback`
+(`finishGoogleSignIn`): only accounts the Admin created get in.
+
+## Clinical MVP data layers (migration 7, `feat/mvp-complete`)
+
+Reads are `server-only` modules; writes are Server Actions that re-validate,
+then call the database function **as the user**. The database checks the role
+again (SRS 9.3), applies the workflow rules, and writes the audit rows.
+
+| Module | Screens | Database functions (role) |
+|---|---|---|
+| `features/clinic/*` | `/queue`, `/visits/[id]/vitals`, `/visits/[id]/consultation`, patient record history, dashboard counts and notifications | `queue_add` (receptionist, admin), `queue_set_priority` (+nurse), `visit_set_status`, `queue_call_next` (doctor, `SKIP LOCKED`), `list_queue`, `list_patient_visits`, `visit_context` (nurse, doctor, admin; audited view), `record_vitals` (nurse), `consultation_get/save` (doctor; author only; versions kept), `icd10_search`, `patient_clinical_summary` (doctor), `lab_request_tests`, `lab_mark_reviewed`, `prescribe`, `prescription_cancel`, `my_notifications`, `dashboard_counts` |
+| `features/lab/*` | `/lab`, `/files/lab/[id]` | `lab_worklist`, `lab_mark_sample`, `lab_enter_result`, `lab_correct_result` (old row kept), `lab_cancel` (lab, doctor); files: private bucket `lab-results` (5 MB, JPG/PNG/PDF checked by first bytes), uploaded by the server after the role check; opened through a 60-second signed link after `server_lab_file_path` (audited) |
+| `features/pharmacy/*` | `/pharmacy`, `/pharmacy/drugs`, `/pharmacy/drugs/[id]`, `/pharmacy/alerts` | `drug_list` (doctor: no stock), `drug_batches_list`, `drug_save`, `stock_receive` (boxes × pack size), `stock_dispose_expired`, `pharmacy_queue`, `dispense` (FEFO, one transaction, partial), `alerts_list`, `alert_acknowledge` (note required), `pharmacy_refresh_alerts`; daily `private.refresh_all_alerts()` by pg_cron at 06:00 UTC (07:00 clinic time) |
+| `features/downtime/*` | `/downtime`, `/downtime/[id]`, `/downtime/form` | `downtime_create`, `downtime_list`, `downtime_enter_visit` (W26 duplicate, W27 time window), `downtime_close` (backlog must be 0) |
+| `features/admin/*` | `/admin/users` | `admin_list_staff`, `admin_update_staff` (protects yourself, the super admin and the last admin), `admin_authorize_password_reset` (migration 8, audited); account creation and new passwords use the secret key **after** those checks; the provisioning trigger requires an active Admin as `created_by` |
+
+Live screens (queue, lab, pharmacy) re-render every 15–20 seconds
+(`AutoRefresh`) instead of database change feeds: API roles have no table
+privileges, so Realtime cannot be used without weakening that rule.
 
 Access log: `/admin/audit` page, `listAuditLogs` in `src/lib/actions/audit.ts` (Admin only).
 

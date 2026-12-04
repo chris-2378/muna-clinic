@@ -7,9 +7,7 @@ export const SECTION_LINKS = [
   { id: 'services', key: 'services' },
   { id: 'visit', key: 'visit' },
   { id: 'card', key: 'card' },
-  { id: 'care', key: 'care' },
   { id: 'team', key: 'team' },
-  { id: 'faq', key: 'faq' },
 ] as const;
 
 /**

@@ -3,13 +3,36 @@
 Living record of progress. Source: Agent.md "Checklist 1" and the approved SRS
 / architecture decisions (rev 5.1).
 
-**Current phase (owner decision, 2026-12-04): implementation first; ALL testing
-is postponed until the 11 items are implemented.** Nothing below is marked
-tested or validated.
+**Current phase (2026-12-04, owner request): MVP complete on
+`feat/mvp-complete`, tested end to end on the dev project with fake data
+(see "MVP v1.0" and the evidence log).**
 
 Status: `[impl]` code written, lint/typecheck/build pass; not yet run against a
 database · `[applied]` applied to the project in `.env.local` (`wotcjyndebzcbvirjekm`, owner-approved 2026-12-04) · `[ ]` not started ·
 `[owner]` needs an action only the project owner can take.
+
+## MVP v1.0 (`feat/mvp-complete`)
+
+| Area | Status | Where |
+|---|---|---|
+| F1 patients (register, search, card, edit, history) | `[applied]` tested | migrations 2, 5; patient record now shows real visit history and "Add to queue" |
+| F2 queue with priority, call next, no-show/cancel, auto-refresh | `[applied]` tested | migration 7; `/queue` |
+| F3 vitals, consultation (draft autosave, final, versions), ICD-10, history | `[applied]` tested | migration 7; `/visits/[id]/vitals`, `/visits/[id]/consultation` |
+| F4 lab requests, worklist, results (+files), abnormal flag, corrections, notifications | `[applied]` tested | migration 7; `/lab`, `/files/lab/[id]` |
+| F5 drug library, receive stock, FEFO dispensing, partial, alerts (+daily check) | `[applied]` tested | migration 7; `/pharmacy*` |
+| PB paper catch-up (outage, backlog, paper visits, close, printable A5 form) | `[applied]` tested | migration 7; `/downtime*` |
+| F9 staff accounts (create by email, edit, deactivate, reset password), super admin | `[applied]` tested | migrations 6, 8; `/admin/users`; `npm run super-admin` |
+| Google sign-in (invited accounts only) | `[impl]` | `/auth/callback`; needs `[owner]` Google OAuth client in Supabase (README → Deployment step 6) |
+| Profile details, photo, change password | `[applied]` tested | migration 6; `/profile` |
+| Landing page: shorter, characters and icons | `[impl]` | `src/features/landing/compact.tsx` |
+| Mock data removed | done | `mock-data.ts` deleted; the dev-only styleguide uses 2 labelled placeholder rows |
+| Billing (F6) | `[ ]` stretch goal | not in the MVP |
+| Email alert digest (FR-5.18) | `[ ]` | needs an email provider key (owner) |
+
+Seed data from SRS appendices A (30 drugs), B (15 lab tests; ranges marked
+"set by lab" left empty, so no abnormal flag until the head of lab sets them)
+and C (20 ICD-10 codes): **test data to be reviewed by the pharmacist and head
+of lab before real use.**
 
 ## Agent.md Checklist 1
 
@@ -59,10 +82,10 @@ wired to the real back-end; my duplicate screens removed.
 |---|---|---|
 | Q2 `dob_estimated` | Resolved by front-end decision 2: `patients.dob_is_estimated` (migration 5); DOB = 1 January of the estimated year | Done |
 | Q4 sex values | Screens send `male`/`female`; DB column still free text (no constraint until confirmed) | Eugene |
-| Q10-Q13 visit/queue status, priority, numbering overflow | Columns omitted; no visit/queue write functions (F2) | Eugene |
+| Q10-Q13 visit/queue status, priority, numbering overflow | Implemented from SRS FR-2.1-2.7 (statuses, 4 priority flags, A-001..A-999 per day, full queue refused) | Eugene to confirm |
 | Q20-b +237 | Phone duplicates match exact digits only | Clinic |
-| Q30 consultation originals vs Admin | F3, not started | Eugene |
-| FR-9.7 deactivate / change role (H1), `/admin/users` | Not built | Chris (after the checklist) |
+| Q30 consultation originals vs Admin | Consultations: Doctor only (SRS 9.3); Admin cannot read them | Eugene to confirm |
+| FR-9.7 deactivate / change role (H1), `/admin/users` | Built (migration 6); last active Admin protected | Done |
 | H2 no active admin left | Owner procedure only | Chris |
 
 ## Postponed testing (after the 11 items)

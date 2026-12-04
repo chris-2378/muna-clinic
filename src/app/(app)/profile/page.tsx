@@ -1,4 +1,4 @@
-import { BadgeCheck, Clock, Languages, Lock, Mail, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Clock, KeyRound, Languages, Lock, Mail, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -8,6 +8,9 @@ import { getIdleTimes } from "@/components/shell/idle-config";
 import { ICON_STROKE } from "@/components/ui";
 import { requireAccess } from "@/features/auth/session";
 import { getMyProfile } from "@/features/profile/data";
+import { changePasswordAction } from "@/features/auth/actions";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { TextField } from "@/components/forms/Fields";
 import { PhotoPicker } from "@/features/profile/PhotoPicker";
 import { ProfileForm } from "@/features/profile/ProfileForm";
 import { hasRegistrationNumber, toProfileFormValues } from "@/features/profile/validation";
@@ -110,6 +113,19 @@ async function Profile() {
             </h2>
             <p className="mb-4 mt-1 text-ink-muted">{t("profile.language.text")}</p>
             <LanguageSwitch className="items-start" />
+          </section>
+
+          <section aria-labelledby="password-title" className="rounded-2xl border border-line bg-white p-5 md:p-6">
+            <h2 id="password-title" className="flex items-center gap-2 text-xl font-bold text-forest">
+              <KeyRound aria-hidden="true" strokeWidth={ICON_STROKE} className="h-5 w-5" />
+              {t("profile.password.title")}
+            </h2>
+            <p className="mb-4 mt-1 text-ink-muted">{t("profile.password.text")}</p>
+            <ActionForm action={changePasswordAction} submitLabel={t("profile.password.submit")} resetOnSuccess>
+              <TextField label={t("profile.password.current")} name="current_password" type="password" autoComplete="current-password" required />
+              <TextField label={t("profile.password.new")} hint={t("profile.password.hint")} name="new_password" type="password" autoComplete="new-password" minLength={10} required />
+              <TextField label={t("profile.password.confirm")} name="confirm_password" type="password" autoComplete="new-password" minLength={10} required />
+            </ActionForm>
           </section>
 
           <section aria-labelledby="signout-title" className="rounded-2xl border border-line bg-white p-5 md:p-6">

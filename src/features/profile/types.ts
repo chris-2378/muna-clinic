@@ -17,7 +17,7 @@ export interface StaffProfile {
   email: string;
   role: Role;
   language: Locale;
-  /** Mock: a small JPEG data URL. Real: a short-lived signed URL from a private bucket. */
+  /** A small 320 x 320 image (data URL), stored on the own profile row. */
   photo: string | null;
   /** +237XXXXXXXXX */
   phone: string | null;

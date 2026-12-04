@@ -2,17 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LandingHeader } from "@/features/landing/LandingHeader";
 import { LandingHero } from "@/features/landing/LandingHero";
-import {
-  CardSection,
-  CareSection,
-  FaqSection,
-  FinalCtaSection,
-  LandingFooter,
-  PrivacySection,
-  ServicesSection,
-  TeamSection,
-  VisitSection,
-} from "@/features/landing/sections";
+import { ServicesStrip, TrustSection } from "@/features/landing/compact";
+import { FinalCtaSection, LandingFooter, TeamSection, VisitSection } from "@/features/landing/sections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing.meta");
@@ -21,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * "/": the public website of Santé Plus Polyclinic (SRS v1.1 scope addition):
- * services, how a visit works, the Muna card, safe care, the care team,
- * privacy and patient questions. Staff reach /login from "Staff login".
+ * kept short and visual (v1.2): what we do, how a visit works, why Muna
+ * (card, urgent first, bilingual, private, works on paper) and the care team. Staff reach /login from "Staff login".
  * Every other page stays protected (src/lib/auth/routes.ts allows "/" by exact match only).
  */
 export default async function LandingPage() {
@@ -32,13 +23,10 @@ export default async function LandingPage() {
       <LandingHeader />
       <main id="main" tabIndex={-1} className="flex flex-col">
         <LandingHero clinic={tCommon("clinicName")} />
-        <ServicesSection />
+        <ServicesStrip />
         <VisitSection />
-        <CardSection />
-        <CareSection />
+        <TrustSection />
         <TeamSection />
-        <PrivacySection />
-        <FaqSection />
         <FinalCtaSection />
       </main>
       <LandingFooter />

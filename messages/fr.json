@@ -108,11 +108,11 @@
     },
     "unavailable": "La connexion n’est pas encore disponible. Réessayez plus tard ou contactez l’administrateur.",
     "signedOut": "Vous avez été déconnecté(e).",
-    "mock": {
-      "title": "Développement uniquement : se connecter avec un rôle de test",
-      "hint": "Connexion simulée avec des comptes fictifs. Elle est désactivée dans les versions de production.",
-      "signInAs": "Se connecter en tant que {role}"
-    }
+    "google": "Se connecter avec Google",
+    "or": "ou",
+    "inviteOnly": "Les comptes sont créés par l'administrateur de la clinique. Pas encore de compte ? Demandez-lui.",
+    "notInvited": "Ce compte Google n'a pas de compte Muna. Demandez à l'administrateur d'en créer un avec cet e-mail.",
+    "googleFailed": "La connexion Google n'a pas fonctionné. Réessayez ou utilisez votre mot de passe."
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -274,6 +274,26 @@
         "title": "Mon profil",
         "text": "Photo, coordonnées et informations professionnelles."
       }
+    },
+    "today": {
+      "title": "Aujourd'hui",
+      "queueWaiting": "En attente des constantes",
+      "queueReady": "Prêts pour le médecin",
+      "queueTotal": "Dans la file du jour",
+      "labOpen": "Demandes de labo ouvertes",
+      "labUrgent": "Demandes urgentes",
+      "rxPending": "Ordonnances en attente",
+      "alertsOpen": "Alertes de stock ouvertes",
+      "alertsCritical": "Alertes critiques",
+      "backlog": "Fiches papier à saisir"
+    },
+    "notifications": {
+      "title": "Nouveaux résultats de labo ({count})",
+      "lab_result": "Résultat prêt : {test}",
+      "lab_abnormal": "Résultat ANORMAL : {test}",
+      "lab_corrected": "Résultat corrigé : {test}",
+      "open": "Ouvrir",
+      "markRead": "Marquer comme lu"
     }
   },
   "forbidden": {
@@ -380,13 +400,13 @@
       "readOnly": "Lecture seule : seuls l’accueil et les administrateurs peuvent modifier les informations du patient.",
       "estimated": "Estimée",
       "visitHistory": "Historique des visites",
-      "visitHistoryPlaceholder": "L’historique des visites apparaîtra ici dès que la file d’attente sera utilisée.",
       "noVisits": "Aucune visite pour le moment.",
       "notFound": "Ce dossier patient est introuvable.",
       "backToSearch": "Retour à la recherche",
       "printCard": "Imprimer la carte",
       "reprintCard": "Réimprimer la carte",
-      "notFoundTitle": "Patient introuvable"
+      "notFoundTitle": "Patient introuvable",
+      "openVisit": "Ouvrir la visite"
     },
     "card": {
       "title": "Carte patient",
@@ -406,11 +426,57 @@
   },
   "queue": {
     "emptyTitle": "Personne n’attend",
-    "emptyText": "Les patients apparaissent ici dès que l’accueil les ajoute à la file du jour."
+    "emptyText": "Les patients apparaissent ici dès que l’accueil les ajoute à la file du jour.",
+    "title": "File d'attente du jour",
+    "subtitle": "{count, plural, =0 {Personne en attente} one {# patient dans la file} other {# patients dans la file}} · mise à jour automatique",
+    "callNext": "Appeler le patient suivant",
+    "noneReady": "Aucun patient prêt (constantes non prises).",
+    "addTitle": "Ajouter un patient à la file",
+    "searchLabel": "Trouver un patient",
+    "searchPlaceholder": "Nom, téléphone ou ID Muna",
+    "add": "Ajouter à la file",
+    "added": "Ajouté à la file sous le numéro {label}.",
+    "alreadyInQueue": "Déjà dans la file sous le numéro {label}.",
+    "inQueueNow": "Dans la file actuellement",
+    "priorityTitle": "Indiquer la priorité",
+    "priorityHint": "Les urgences passent en premier ; femmes enceintes, personnes de 65 ans et plus et enfants de moins de 5 ans passent avant les autres.",
+    "prioritySaved": "Priorité enregistrée.",
+    "statusSaved": "Statut enregistré.",
+    "finished": "Terminés aujourd'hui ({count})",
+    "recordVitals": "Prendre les constantes",
+    "editVitals": "Modifier les constantes",
+    "openConsultation": "Ouvrir la consultation",
+    "noShow": "Absent",
+    "confirmNoShow": "Marquer ce patient comme absent ?",
+    "cancel": "Annuler la visite",
+    "confirmCancel": "Annuler cette visite ?",
+    "with": "avec {name}",
+    "columns": {
+      "number": "N°",
+      "patient": "Patient",
+      "priority": "Priorité",
+      "status": "Statut",
+      "arrived": "Arrivée",
+      "actions": "Actions"
+    }
   },
   "pharmacy": {
     "alertsEmptyTitle": "Aucune alerte de stock",
-    "alertsEmptyText": "Tous les médicaments sont au-dessus du seuil de commande et rien n’expire bientôt."
+    "alertsEmptyText": "Tous les médicaments sont au-dessus du seuil de commande et rien n’expire bientôt.",
+    "title": "Ordonnances à délivrer",
+    "subtitle": "{count, plural, =0 {Rien en attente} one {# ordonnance en attente} other {# ordonnances en attente}} · mise à jour automatique",
+    "emptyTitle": "Aucune ordonnance en attente",
+    "emptyText": "Les ordonnances des médecins apparaissent ici.",
+    "by": "par {name}",
+    "prescribed": "Prescrit",
+    "given": "Délivré",
+    "inStock": "En stock",
+    "quantity": "À donner ({unit})",
+    "dispense": "Délivrer",
+    "dispensed": "{done} délivré(s).",
+    "partial": "{done} délivré(s) ; il manque {short} (stock insuffisant). Le reste pourra être donné plus tard.",
+    "cancelRx": "Annuler l'ordonnance",
+    "cancelled": "Ordonnance annulée."
   },
   "format": {
     "ageYears": "{count, plural, one {# an} other {# ans}}",
@@ -454,65 +520,6 @@
       "cardHint": "À présenter à l'accueil",
       "cardQr": "Exemple de code QR d'un identifiant Muna"
     },
-    "services": {
-      "eyebrow": "Nos services",
-      "title": "Tous les soins sous un même toit.",
-      "intro": "Toute la consultation externe se déroule au même endroit, et chaque étape est ajoutée à votre dossier.",
-      "consult": {
-        "title": "Consultation générale",
-        "text": "Le médecin vous reçoit avec vos visites, résultats et ordonnances précédents sous les yeux."
-      },
-      "nursing": {
-        "title": "Soins infirmiers",
-        "text": "Avant de voir le médecin, un infirmier prend vos signes vitaux.",
-        "vitals": {
-          "temp": "Température",
-          "bp": "Tension",
-          "pulse": "Pouls",
-          "resp": "Respiration",
-          "weight": "Poids",
-          "spo2": "Oxygène"
-        }
-      },
-      "lab": {
-        "title": "Laboratoire",
-        "text": "Les examens demandés par votre médecin, chaque résultat étant ajouté directement à votre dossier.",
-        "listLabel": "Nos examens comprennent",
-        "tests": {
-          "malariaRdt": "Test rapide du paludisme",
-          "malariaFilm": "Goutte épaisse",
-          "fbc": "Numération formule sanguine",
-          "hb": "Hémoglobine",
-          "glucose": "Glycémie",
-          "urine": "Analyse d'urine",
-          "pregnancy": "Test de grossesse",
-          "hiv": "Test rapide VIH",
-          "hepb": "Hépatite B",
-          "syphilis": "Syphilis",
-          "typhoid": "Typhoïde (Widal)",
-          "stool": "Examen des selles",
-          "bloodGroup": "Groupe sanguin et Rhésus",
-          "creatinine": "Créatinine sérique"
-        }
-      },
-      "pharmacy": {
-        "title": "Pharmacie",
-        "text": "Votre ordonnance arrive directement à la pharmacie. Vous recevez le nombre exact de comprimés prescrits, jamais d'un lot périmé."
-      },
-      "priority": {
-        "title": "Soins prioritaires",
-        "text": "Les patients urgents n'attendent jamais en fin de file.",
-        "emergency": "Urgence",
-        "pregnant": "Femmes enceintes",
-        "elderly": "65 ans et plus",
-        "child": "Enfants de moins de 5 ans"
-      },
-      "records": {
-        "title": "Votre dossier, trouvé en quelques secondes",
-        "text": "Par nom, numéro de téléphone ou carte Muna. Fini l'attente pendant qu'on cherche un dossier papier.",
-        "searchLabel": "Rechercher par nom, téléphone ou identifiant Muna"
-      }
-    },
     "visit": {
       "eyebrow": "Votre visite",
       "title": "Ce qui se passe quand vous venez.",
@@ -549,48 +556,6 @@
         "text": "La visite du jour reste dans votre dossier pour la prochaine fois."
       }
     },
-    "card": {
-      "eyebrow": "Votre carte Muna",
-      "title": "Une carte. Tout votre historique.",
-      "text": "Chaque patient reçoit un identifiant Muna, comme SP-2026-00001, imprimé sur une carte avec un code QR. Apportez-la à chaque visite.",
-      "fast": {
-        "title": "Trouvé en quelques secondes",
-        "text": "L'accueil vous retrouve par nom, numéro de téléphone ou carte."
-      },
-      "lost": {
-        "title": "Carte perdue ?",
-        "text": "Aucun problème. Nous vous retrouvons par nom ou téléphone et imprimons une nouvelle carte."
-      },
-      "dob": {
-        "title": "Date de naissance incertaine ?",
-        "text": "Nous enregistrons votre âge estimé."
-      },
-      "family": {
-        "title": "Un téléphone pour toute la famille ?",
-        "text": "Une mère et son bébé peuvent partager un numéro. Chacun garde son propre dossier."
-      },
-      "tilt": "Survolez la carte"
-    },
-    "care": {
-      "eyebrow": "Soins sûrs",
-      "title": "Conçu pour la réalité de Bamenda.",
-      "power": {
-        "title": "Malgré les coupures",
-        "text": "Les soins continuent sur papier. Ensuite, chaque fiche est saisie avec l'heure réelle des faits."
-      },
-      "results": {
-        "title": "Aucun résultat perdu",
-        "text": "Chaque résultat de laboratoire est lié à votre visite et ne peut jamais être supprimé."
-      },
-      "medicine": {
-        "title": "Aucun médicament périmé",
-        "text": "Les lots périmés sont bloqués et ne peuvent pas être délivrés."
-      },
-      "language": {
-        "title": "Anglais ou français",
-        "text": "Chaque écran existe dans les deux langues, pour tout le personnel."
-      }
-    },
     "team": {
       "eyebrow": "Notre équipe soignante",
       "title": "Les personnes qui prennent soin de vous.",
@@ -600,55 +565,6 @@
       "doctor": "Vous examine, pose le diagnostic et prescrit, avec tout votre historique sous la main.",
       "lab_tech": "Fait vos prélèvements et ajoute chaque résultat à votre dossier.",
       "pharmacist": "Prépare exactement les médicaments prescrits, jamais d'un lot périmé."
-    },
-    "privacy": {
-      "eyebrow": "Votre confidentialité",
-      "title": "Votre dossier est privé.",
-      "intro": "Les informations médicales sont confidentielles. Muna est conçu pour que seules les bonnes personnes y aient accès.",
-      "access": {
-        "title": "Uniquement ce que chaque poste exige",
-        "text": "L'accueil ne voit jamais vos notes de consultation. Seuls le laboratoire et les médecins voient vos résultats."
-      },
-      "log": {
-        "title": "Chaque consultation est enregistrée",
-        "text": "Chaque fois que votre dossier est ouvert, le système note qui l'a ouvert et quand."
-      },
-      "transit": {
-        "title": "Connexion protégée",
-        "text": "Les informations circulent chiffrées entre les appareils de la clinique et le système."
-      },
-      "law": {
-        "title": "Conçu dans le respect de la loi",
-        "text": "Muna a été conçu en tenant compte de la loi camerounaise n° 2024/017 sur la protection des données personnelles."
-      }
-    },
-    "faq": {
-      "eyebrow": "Questions",
-      "title": "Les questions des patients.",
-      "card": {
-        "q": "Dois-je apporter ma carte à chaque fois ?",
-        "a": "C'est le moyen le plus rapide de retrouver votre dossier, mais l'accueil peut aussi vous retrouver par nom ou numéro de téléphone."
-      },
-      "emergency": {
-        "q": "Et en cas d'urgence ?",
-        "a": "Prévenez l'accueil immédiatement. Les urgences passent en tête de file, avant tout le monde."
-      },
-      "results": {
-        "q": "Qui peut voir mes résultats d'analyse ?",
-        "a": "Uniquement le laboratoire et les médecins. L'accueil, la pharmacie et la caisse ne peuvent pas les voir."
-      },
-      "power": {
-        "q": "Que se passe-t-il pendant une coupure de courant ?",
-        "a": "La clinique continue sur papier. Au retour du courant, chaque fiche est saisie avec l'heure réelle, pour que votre historique reste complet."
-      },
-      "language": {
-        "q": "Muna est-il en anglais et en français ?",
-        "a": "Oui. Chaque écran existe dans les deux langues, et chaque membre du personnel choisit celle qu'il préfère."
-      },
-      "dob": {
-        "q": "Je ne connais pas ma date de naissance. Puis-je m'inscrire ?",
-        "a": "Oui. L'accueil enregistre votre âge estimé et l'indique comme une estimation."
-      }
     },
     "finalCta": {
       "title": "Vous venez à Santé Plus ?",
@@ -661,6 +577,24 @@
       "city": "Bamenda, Cameroun",
       "tagline": "Des dossiers patients protégés par Muna.",
       "staff": "Espace du personnel"
+    },
+    "quick": {
+      "eyebrow": "Nos services",
+      "title": "Tous les soins au même endroit.",
+      "records": "Votre dossier en secondes",
+      "nursing": "Contrôle infirmier",
+      "consult": "Consultation médicale",
+      "lab": "Laboratoire",
+      "pharmacy": "Pharmacie"
+    },
+    "trust": {
+      "eyebrow": "Pourquoi Muna",
+      "title": "Une carte. Tout votre historique.",
+      "card": "Votre carte QR",
+      "urgent": "Urgences en premier",
+      "bilingual": "English & Français",
+      "private": "Confidentiel et tracé",
+      "power": "Fonctionne aussi sur papier"
     }
   },
   "profile": {
@@ -733,6 +667,16 @@
     "signOut": {
       "title": "Se déconnecter",
       "text": "Déconnectez-vous toujours avant de passer une tablette partagée à un collègue."
+    },
+    "password": {
+      "title": "Changer le mot de passe",
+      "text": "Au moins 10 caractères.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "hint": "Au moins 10 caractères",
+      "confirm": "Nouveau mot de passe (encore)",
+      "submit": "Changer le mot de passe",
+      "changed": "Mot de passe changé."
     }
   },
   "audit": {
@@ -758,5 +702,342 @@
       "print": "Carte imprimée",
       "access_denied": "Accès refusé"
     }
+  },
+  "errors": {
+    "unauthenticated": "Votre session a expiré. Veuillez vous reconnecter.",
+    "forbidden": "Vous n'avez pas l'autorisation de faire ceci.",
+    "validation": "Des informations manquent ou ne sont pas valides. Vérifiez et réessayez.",
+    "notFound": "Introuvable. L'élément a peut-être été supprimé ou modifié.",
+    "duplicate": "Cela existe déjà.",
+    "queueFull": "La file d'attente du jour est pleine (999 numéros).",
+    "unknown": "Une erreur s'est produite. Veuillez réessayer.",
+    "priority": "Choisissez une priorité valide.",
+    "vitals": "Saisissez au moins un signe vital.",
+    "vitals_range": "Une valeur est hors des limites possibles. La tension demande les deux chiffres.",
+    "status": "Impossible dans l'état actuel. Actualisez la page.",
+    "diagnoses": "Un diagnostic demande un code CIM-10 ou une description (10 au maximum).",
+    "outcome": "Choisissez comment se termine la visite.",
+    "tests": "Choisissez au moins un examen (20 au maximum).",
+    "value": "Saisissez un résultat valide pour cet examen.",
+    "reason": "Un motif est obligatoire (300 caractères au maximum).",
+    "file": "Le fichier n'appartient pas à cette demande.",
+    "boxes": "Saisissez le nombre de boîtes (1 ou plus).",
+    "batch_no": "Saisissez le numéro de lot.",
+    "expiry_date": "Saisissez une date de péremption valide et non dépassée.",
+    "expiry_mismatch": "Ce numéro de lot existe déjà avec une autre date de péremption.",
+    "quantity": "Saisissez une quantité entre 1 et ce qui reste à donner.",
+    "items": "Vérifiez chaque ligne : médicament, dose, fréquence, jours et quantité sont obligatoires.",
+    "consultation": "Enregistrez d'abord la note de consultation.",
+    "not_author": "Seul le médecin qui a rédigé cette note peut la modifier.",
+    "note": "Une note est obligatoire (500 caractères au maximum).",
+    "times": "Vérifiez le début et la fin (fin après le début, pas dans le futur).",
+    "forms_used": "Saisissez le nombre de fiches papier utilisées.",
+    "occurred_at": "L'heure de la visite doit être pendant la panne.",
+    "session_closed": "Cette saisie de rattrapage est clôturée.",
+    "backlog": "Certaines fiches papier ne sont pas encore saisies.",
+    "protected_account": "Ce compte est protégé : son rôle ou son statut ne peut pas être changé ici.",
+    "last_admin": "Il faut au moins un administrateur actif.",
+    "not_expired": "Ce lot n'est pas périmé ou est vide.",
+    "drug": "Vérifiez le médicament (nom, forme, dosage, unité, conditionnement, seuil).",
+    "full_name": "Saisissez le nom complet (lettres uniquement, 2 à 120 caractères).",
+    "role": "Choisissez un rôle.",
+    "notes": "La note est trop longue.",
+    "query": "Le texte de recherche n'est pas valide.",
+    "profile": "Vérifiez vos informations.",
+    "photo": "Cette image ne peut pas être utilisée.",
+    "email": "Saisissez une adresse e-mail valide.",
+    "emailTaken": "Un compte avec cet e-mail existe déjà.",
+    "fileTooLarge": "Le fichier dépasse 5 Mo.",
+    "fileType": "Seuls les fichiers JPG, PNG ou PDF peuvent être joints.",
+    "outOfStock": "Rien n'a été délivré : aucun stock utilisable. Une alerte a été créée.",
+    "paperDuplicate": "Ce patient a déjà une visite papier à cette heure. Cochez « C'est une autre visite » pour enregistrer quand même.",
+    "passwordMismatch": "Les deux nouveaux mots de passe ne sont pas identiques.",
+    "wrongPassword": "Votre mot de passe actuel n'est pas correct.",
+    "weakPassword": "Choisissez un nouveau mot de passe d'au moins 10 caractères, différent de l'actuel."
+  },
+  "priority": {
+    "none": "Normale",
+    "emergency": "Urgence",
+    "pregnant": "Femme enceinte",
+    "elderly": "65 ans et plus",
+    "child_under_5": "Enfant de moins de 5 ans"
+  },
+  "visitStatus": {
+    "waiting": "En attente",
+    "vitals_done": "Constantes prises",
+    "in_consultation": "Chez le médecin",
+    "waiting_for_lab": "Attend le labo",
+    "done": "Terminée",
+    "no_show": "Absent",
+    "cancelled": "Annulée"
+  },
+  "labPriority": {
+    "normal": "Normale",
+    "urgent": "Urgent"
+  },
+  "labStatus": {
+    "requested": "Demandé",
+    "sample_taken": "Prélevé",
+    "result_ready": "Résultat prêt",
+    "reviewed": "Vu par le médecin",
+    "cancelled": "Annulé"
+  },
+  "rxStatus": {
+    "pending": "En attente",
+    "partly_dispensed": "Délivrée en partie",
+    "dispensed": "Délivrée",
+    "cancelled": "Annulée"
+  },
+  "drugForm": {
+    "tablet": "Comprimé",
+    "capsule": "Gélule",
+    "syrup": "Sirop",
+    "suspension": "Suspension",
+    "injection": "Injectable",
+    "infusion": "Perfusion",
+    "sachet": "Sachet",
+    "inhaler": "Inhalateur",
+    "cream": "Crème"
+  },
+  "vitals": {
+    "title": "Constantes",
+    "hint": "Remplissez ce que vous avez mesuré. Les champs vides sont enregistrés comme non relevés.",
+    "submit": "Enregistrer les constantes",
+    "saved": "Constantes enregistrées. Le patient est prêt pour le médecin.",
+    "temp": "Température (°C)",
+    "bp": "Tension artérielle",
+    "bpSys": "Tension, systolique (mmHg)",
+    "bpDia": "Tension, diastolique (mmHg)",
+    "pulse": "Pouls (/min)",
+    "resp": "Fréquence respiratoire (/min)",
+    "spo2": "Saturation en oxygène (%)",
+    "weight": "Poids (kg)"
+  },
+  "consultation": {
+    "title": "Consultation",
+    "paperTitle": "Visite papier : partie clinique",
+    "notOpen": "Cette visite n'est pas encore chez un médecin. Utilisez « Appeler le patient suivant » dans la file.",
+    "vitalsToday": "Constantes du jour",
+    "noVitals": "Aucune constante pour cette visite.",
+    "note": "Note de consultation",
+    "symptoms": "Symptômes / plainte",
+    "notes": "Examen et notes",
+    "diagnoses": "Diagnostics",
+    "noDiagnosis": "Pas encore de diagnostic.",
+    "icd": "Code CIM-10",
+    "icdNone": "Pas de code",
+    "freeText": "Description",
+    "addDiagnosis": "Ajouter un diagnostic",
+    "removeDiagnosis": "Retirer ce diagnostic",
+    "saveDraft": "Enregistrer le brouillon",
+    "finishDone": "Terminer : patient sorti",
+    "finishLab": "Terminer : attend le labo",
+    "unsaved": "Modifications non enregistrées (enregistrement automatique toutes les 30 secondes)",
+    "savedAt": "Enregistré à {time}",
+    "draftSaved": "Brouillon enregistré.",
+    "finishedDone": "Consultation terminée. La visite est close.",
+    "finishedLab": "Consultation enregistrée. Le patient attend les résultats du labo.",
+    "readOnly": "Rédigée par {name}. Seul ce médecin peut la modifier.",
+    "finalHint": "Cette note est définitive. Si vous la modifiez, la version précédente est conservée.",
+    "labTitle": "Demander des examens",
+    "labPriority": "Priorité",
+    "requestLab": "Envoyer au labo",
+    "labRequested": "{count, plural, one {# examen envoyé} other {# examens envoyés}} au labo.",
+    "labThisVisit": "Examens de cette visite",
+    "noLabs": "Aucun examen demandé.",
+    "markReviewed": "Marquer comme vu",
+    "reviewed": "Résultat marqué comme vu.",
+    "rxTitle": "Prescrire",
+    "rxItem": "Médicament {n}",
+    "drug": "Médicament",
+    "chooseDrug": "Choisir un médicament",
+    "dose": "Dose",
+    "frequency": "Fréquence",
+    "days": "Jours",
+    "quantity": "Quantité ({unit})",
+    "addItem": "Ajouter un médicament",
+    "removeItem": "Retirer ce médicament",
+    "sendToPharmacy": "Envoyer à la pharmacie",
+    "prescribed": "Ordonnance envoyée à la pharmacie.",
+    "saveFirst": "Enregistrez la note une fois pour pouvoir prescrire.",
+    "rxThisVisit": "Ordonnances de cette visite",
+    "forDays": "{days, plural, one {# jour} other {# jours}}",
+    "cancelRx": "Annuler l'ordonnance",
+    "confirmCancelRx": "Annuler cette ordonnance ?",
+    "history": "Antécédents du patient",
+    "noHistory": "Aucune visite précédente.",
+    "pastLabs": "Résultats précédents",
+    "paper": "Papier"
+  },
+  "lab": {
+    "title": "Liste du labo",
+    "subtitle": "{count, plural, =0 {Aucune demande ouverte} one {# demande ouverte} other {# demandes ouvertes}} · urgentes d'abord · mise à jour automatique",
+    "emptyTitle": "Aucun examen en attente",
+    "emptyText": "Les nouvelles demandes des médecins apparaissent ici.",
+    "markSample": "Prélèvement fait",
+    "sampleSaved": "Prélèvement enregistré.",
+    "result": "Résultat",
+    "choose": "Choisir",
+    "negative": "Négatif",
+    "positive": "Positif",
+    "normalRange": "Normal : {min} – {max} {unit}",
+    "file": "Joindre un fichier",
+    "fileHint": "Photo ou scan : JPG, PNG ou PDF, 5 Mo au maximum.",
+    "saveResult": "Enregistrer le résultat",
+    "saved": "Résultat enregistré. Le médecin a été prévenu.",
+    "savedAbnormal": "Résultat enregistré et signalé ANORMAL. Le médecin a été prévenu.",
+    "abnormal": "Anormal",
+    "openFile": "Ouvrir le fichier",
+    "cancel": "Annuler la demande",
+    "reason": "Motif",
+    "cancelled": "Demande annulée.",
+    "recentTitle": "Résultats des 2 derniers jours",
+    "correct": "Corriger ce résultat",
+    "correctionReason": "Motif de la correction",
+    "saveCorrection": "Enregistrer la correction",
+    "corrected": "Résultat corrigé. L'ancienne valeur est conservée et le médecin a été prévenu."
+  },
+  "drugs": {
+    "title": "Liste des médicaments",
+    "searchPlaceholder": "Chercher un médicament",
+    "none": "Aucun médicament trouvé.",
+    "name": "Médicament",
+    "generic": "DCI",
+    "form": "Forme",
+    "strength": "Dosage",
+    "baseUnit": "Unité donnée au patient",
+    "packSize": "Unités par boîte",
+    "packSizeHint": "Le stock est reçu en boîtes et délivré en unités.",
+    "reorderLevel": "Seuil de réapprovisionnement",
+    "reorderHint": "Une alerte de stock bas s'ouvre à ce nombre d'unités ou moins.",
+    "stock": "Stock",
+    "nextExpiry": "Prochaine péremption",
+    "status": "Statut",
+    "inactive": "Inactif",
+    "active": "Actif (peut être prescrit)",
+    "alerts": "{count, plural, one {# alerte} other {# alertes}}",
+    "packOf": "boîte de {n} {unit}",
+    "addTitle": "Ajouter un médicament",
+    "add": "Ajouter",
+    "editTitle": "Modifier le médicament",
+    "saved": "Médicament enregistré.",
+    "receiveTitle": "Réception de stock",
+    "batchNo": "Numéro de lot",
+    "expiry": "Date de péremption",
+    "boxes": "Boîtes",
+    "boxesHint": "1 boîte = {n} {unit}",
+    "receive": "Ajouter au stock",
+    "received": "{units} unités ajoutées au stock.",
+    "batches": "Lots",
+    "noBatches": "Aucun stock reçu.",
+    "quantity": "Quantité",
+    "expired": "Périmé",
+    "dispose": "Retirer le périmé",
+    "confirmDispose": "Retirer du stock toutes les unités périmées de ce lot ?",
+    "disposed": "{units} unités périmées retirées."
+  },
+  "alerts": {
+    "title": "Alertes de stock",
+    "subtitle": "Stock bas, rupture et péremption. Vérifié chaque matin et après chaque mouvement de stock.",
+    "refresh": "Vérifier maintenant",
+    "refreshed": "Alertes vérifiées.",
+    "severity": {
+      "critical": "Critique",
+      "high": "Élevée",
+      "warning": "Attention",
+      "info": "Information"
+    },
+    "type": {
+      "low_stock": "Stock bas",
+      "out_of_stock": "Rupture de stock",
+      "expiring": "Bientôt périmé",
+      "expired": "Stock périmé"
+    },
+    "note": "Note (ce que vous avez fait)",
+    "acknowledge": "Prendre en compte",
+    "acknowledged": "Alerte prise en compte.",
+    "acknowledgedBy": "Prise en compte par {name} le {date}."
+  },
+  "downtime": {
+    "title": "Rattrapage papier",
+    "subtitle": "Quand Muna est en panne, utilisez la fiche papier. Au retour, enregistrez la panne ici et saisissez chaque fiche.",
+    "printForm": "Imprimer une fiche vierge",
+    "logTitle": "Enregistrer une panne",
+    "started": "Début de la panne",
+    "ended": "Fin de la panne",
+    "forms": "Fiches papier utilisées",
+    "log": "Enregistrer la panne",
+    "emptyTitle": "Aucune panne enregistrée",
+    "emptyText": "Bonne nouvelle : rien à rattraper.",
+    "backlog": "{count, plural, one {# fiche restante} other {# fiches restantes}}",
+    "readyToClose": "Tout est saisi",
+    "closedBadge": "Clôturée",
+    "progress": "{entered} fiches saisies sur {total}",
+    "allEntered": "Toutes les fiches sont saisies. Vous pouvez clôturer cette panne.",
+    "close": "Clôturer",
+    "closed": "Panne clôturée.",
+    "enterTitle": "Saisir une fiche papier",
+    "enterHint": "Trouvez le patient (enregistrez-le d'abord s'il est nouveau), puis saisissez l'heure écrite sur la fiche.",
+    "occurred": "Heure sur la fiche",
+    "confirmDuplicate": "C'est une autre visite",
+    "save": "Enregistrer la visite",
+    "entered": "Visite papier enregistrée. Le médecin peut ajouter la partie clinique depuis le dossier du patient."
+  },
+  "paperForm": {
+    "print": "Imprimer",
+    "title": "Consultation externe · fiche papier (système en panne)",
+    "formNo": "Fiche n°",
+    "date": "Date",
+    "time": "Heure",
+    "munaId": "ID Muna",
+    "queueNo": "N° de file",
+    "name": "Nom complet",
+    "sex": "Sexe",
+    "dob": "Date de naissance / âge",
+    "phone": "Téléphone",
+    "vitals": "Constantes",
+    "pulse": "Pouls",
+    "weight": "Poids kg",
+    "symptoms": "Symptômes",
+    "diagnosis": "Diagnostic",
+    "labTests": "Examens et résultats",
+    "prescription": "Ordonnance",
+    "doctor": "Médecin (nom, signature)",
+    "enteredBy": "Saisi dans Muna par / date"
+  },
+  "staff": {
+    "title": "Comptes du personnel",
+    "subtitle": "{active} actifs sur {total} comptes",
+    "createTitle": "Créer un compte",
+    "createHint": "Saisissez le nom, l'e-mail et le rôle de la personne. Vous recevrez un lien de connexion et un mot de passe temporaire à lui envoyer. Elle peut aussi se connecter avec Google avec le même e-mail.",
+    "fullName": "Nom complet",
+    "email": "E-mail",
+    "role": "Rôle",
+    "chooseRole": "Choisir un rôle",
+    "create": "Créer le compte",
+    "created": "Compte créé pour {name}.",
+    "updated": "Compte enregistré.",
+    "superAdmin": "Super administrateur",
+    "you": "Vous",
+    "inactive": "Désactivé",
+    "active": "Actif (peut se connecter)",
+    "since": "Depuis le {date}",
+    "lastSignIn": "Dernière connexion {date}",
+    "neverSignedIn": "Jamais connecté",
+    "manage": "Gérer",
+    "protected": "Votre propre compte et le super administrateur ne peuvent pas être désactivés ni changer de rôle ici.",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "confirmReset": "Donner un nouveau mot de passe temporaire à {name} ? L'ancien ne fonctionnera plus.",
+    "passwordReset": "Nouveau mot de passe temporaire créé.",
+    "sendTitle": "À envoyer à la personne (affiché une seule fois)",
+    "sendHint": "Muna ne conserve pas ce mot de passe. Envoyez-le en privé (par exemple WhatsApp ou SMS).",
+    "copy": "Copier le message",
+    "copied": "Copié",
+    "messageGreeting": "Bienvenue sur Muna, Santé Plus Polyclinic.",
+    "messageLink": "Connexion",
+    "messageEmail": "E-mail",
+    "messagePassword": "Mot de passe temporaire",
+    "messageGoogle": "Vous pouvez aussi utiliser « Se connecter avec Google » avec cet e-mail.",
+    "messageChange": "Merci de changer le mot de passe dans votre profil après la connexion."
   }
 }

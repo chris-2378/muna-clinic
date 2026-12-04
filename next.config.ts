@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  experimental: {
+    // FR-4.7: lab result files up to 5 MB go through a Server Action.
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   turbopack: {
     // Pin the workspace root to this folder (a stray lockfile higher up the
     // directory tree otherwise confuses root detection).

@@ -70,6 +70,9 @@ Without Supabase settings the app still starts, but every page except
 | `npm run db -- types` | Regenerate `src/lib/supabase/database.types.ts` after a migration |
 | `npm run db -- advisors` | Supabase security and performance advisor |
 | `npm run seed` | Fake staff accounts and patients (passwords → git-ignored `.seed-credentials.local.json`) |
+| `npm run super-admin -- <email> "<Name>"` | Create THE super admin (once per project; temporary password → `.seed-credentials.local.json`) |
+| `npm run test:mvp` | End-to-end test of the whole outpatient journey, as each fake role, plus role/RLS negatives |
+| `node scripts/page-smoke.mjs` | Renders every screen as each fake role against a running app (`npm run build && npm start`) |
 
 ## Environment variables
 
@@ -148,6 +151,30 @@ screens and `src/features/<feature>/` for Server Actions and logic.
    production URL as Site URL and the preview URL pattern as a redirect URL.
 5. In Supabase → Authentication → Sign In / Providers, **disable sign-ups**
    (FR-9.1). `supabase/config.jsonc` only affects the local stack.
+6. **Google sign-in** (optional, recommended):
+   - Google Cloud Console → APIs & Services → Credentials → Create OAuth client
+     ID (Web application). Authorised redirect URI:
+     `https://<project-ref>.supabase.co/auth/v1/callback`.
+   - Supabase → Authentication → Sign In / Providers → Google: enable, paste
+     the client ID and secret.
+   - Supabase → Authentication → URL Configuration → Redirect URLs: add
+     `https://<your-vercel-domain>/auth/callback` (and
+     `http://localhost:3000/auth/callback` for local testing).
+   Only people the Admin has created can get in: Google links to the existing
+   account with the same email. Anyone else is turned away (and the stray
+   account removed).
+
+## Accounts: how staff get access (FR-9.1)
+
+There is **no public sign-up**. The Admin opens **Staff accounts**
+(`/admin/users`), enters the person's name, email and role, and gets a
+message with the sign-in link, email and a temporary password to send
+privately (shown once, never stored). The person signs in with that password
+or with **Sign in with Google** (same email), then changes the password on
+their profile. Admins can rename, change roles, deactivate (FR-9.7) and reset
+passwords. The **super admin** (one per project, created with
+`npm run super-admin`) can never be demoted or deactivated, and only they can
+change their own name or password.
 
 ## Test accounts
 

@@ -70,6 +70,11 @@ function entityFor(pathname: string): AuditEntity {
   if (pathname.startsWith('/patients')) return 'patient';
   if (pathname.startsWith('/visits')) return 'visit';
   if (pathname.startsWith('/queue')) return 'queue_entry';
+  if (pathname.startsWith('/lab') || pathname.startsWith('/files/lab')) return 'lab_request';
+  if (pathname.startsWith('/pharmacy/alerts')) return 'alert';
+  if (pathname.startsWith('/pharmacy/drugs')) return 'drug';
+  if (pathname.startsWith('/pharmacy')) return 'prescription';
+  if (pathname.startsWith('/downtime')) return 'downtime_session';
   return 'profile';
 }
 
@@ -97,30 +102,101 @@ export async function signInWithPassword(email: string, password: string): Promi
 
   // FR-9.7 / W3: read from the database, never from app_metadata. Only told
   // after a correct password, so it reveals nothing to someone guessing.
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('is_active, language')
-    .eq('id', data.user.id)
-    .maybeSingle();
-  if (!profile?.is_active) {
+  const started = await startAppSession(supabase, data.user.id);
+  if (started === 'ok') return { status: 'ok' };
+  return { status: 'error', code: started === 'not_invited' ? 'invalid_credentials' : started };
+}
+
+type ServerClient = Awaited<ReturnType<typeof createClient>>;
+
+/**
+ * After Supabase has accepted the credentials (password or Google): the
+ * account must have an ACTIVE profile (created by an Admin), then the
+ * FR-9.6 inactivity timer and the user's language are set. Otherwise the
+ * Supabase session is ended again.
+ */
+async function startAppSession(
+  supabase: ServerClient,
+  userId: string,
+): Promise<'ok' | 'not_invited' | 'account_deactivated' | 'unavailable'> {
+  const { data: profile } = await supabase.from('profiles').select('is_active, language').eq('id', userId).maybeSingle();
+  if (!profile) {
     await supabase.auth.signOut({ scope: 'local' });
-    return { status: 'error', code: 'account_deactivated' };
+    return 'not_invited';
+  }
+  if (!profile.is_active) {
+    await supabase.auth.signOut({ scope: 'local' });
+    return 'account_deactivated';
   }
 
   // FR-9.6: start the server-side inactivity timer. Without the session secret
   // the proxy would reject every request, so refuse now (fail closed).
-  const activity = await signActivity(data.user.id);
+  const activity = await signActivity(userId);
   if (!activity) {
     console.error('[auth] MUNA_SESSION_SECRET is not configured');
     await supabase.auth.signOut({ scope: 'local' });
-    return { status: 'error', code: 'unavailable' };
+    return 'unavailable';
   }
   const jar = await cookies();
   jar.set(ACTIVITY_COOKIE, activity, activityCookieOptions);
 
   // Decision 3: the interface language follows profiles.language at login.
   if (isLocale(profile.language)) await setLocaleCookie(profile.language);
-  return { status: 'ok' };
+  return 'ok';
+}
+
+/** Starts "Sign in with Google": returns the Google URL to send the browser to. */
+export async function startGoogleSignIn(origin: string, next: string): Promise<string | null> {
+  if (!getPublicEnv()) return null;
+  const supabase = await createClient();
+  const callback = new URL('/auth/callback', origin);
+  callback.searchParams.set('next', next);
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: callback.toString(), skipBrowserRedirect: true, queryParams: { prompt: 'select_account' } },
+  });
+  if (error || !data.url) return null;
+  return data.url;
+}
+
+/**
+ * Google came back with a code (/auth/callback). Only people an Admin has
+ * already created (same email) get in: Supabase links the Google identity to
+ * that account. Anyone else gets an auth user without a profile, which is
+ * removed again at once.
+ */
+export async function finishGoogleSignIn(code: string): Promise<'ok' | 'not_invited' | 'account_deactivated' | 'unavailable' | 'failed'> {
+  if (!getPublicEnv()) return 'unavailable';
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+  if (error || !data.user) return 'failed';
+  const result = await startAppSession(supabase, data.user.id);
+  if (result === 'not_invited') {
+    try {
+      const { createAdminClient } = await import('@/lib/supabase/admin');
+      const admin = createAdminClient();
+      const { data: profile } = await admin.from('profiles').select('id').eq('id', data.user.id).maybeSingle();
+      if (!profile) await admin.auth.admin.deleteUser(data.user.id);
+    } catch {
+      console.error('[auth] could not remove an uninvited Google account');
+    }
+  }
+  return result;
+}
+
+/** FR-9.1: the signed-in user changes their own password (current one required). */
+export async function changeOwnPassword(current: string, next: string): Promise<'ok' | 'wrong_current' | 'weak' | 'failed'> {
+  const user = await getCurrentUser();
+  if (!user || !user.email) return 'failed';
+  if (next.length < 10 || next.length > 200 || next === current) return 'weak';
+  const supabase = await createClient();
+  const { error: checkError } = await supabase.auth.signInWithPassword({ email: user.email, password: current });
+  if (checkError) return 'wrong_current';
+  const activity = await signActivity(user.id);
+  if (activity) (await cookies()).set(ACTIVITY_COOKIE, activity, activityCookieOptions);
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) return error.code === 'weak_password' || error.code === 'same_password' ? 'weak' : 'failed';
+  return 'ok';
 }
 
 /** Logout (and the FR-9.6 idle logout). The language cookie is kept on purpose. */

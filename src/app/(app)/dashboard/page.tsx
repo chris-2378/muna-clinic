@@ -1,4 +1,21 @@
-import { ArrowRight, CalendarDays, Clock, Eye, Lock, ShieldCheck, UserPlus, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Bell,
+  BellRing,
+  CalendarDays,
+  Clock,
+  Eye,
+  FlaskConical,
+  HeartPulse,
+  ListOrdered,
+  Lock,
+  NotebookPen,
+  Pill,
+  ShieldCheck,
+  Stethoscope,
+  UserPlus,
+  Users,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
@@ -16,7 +33,12 @@ import { getMyProfile } from "@/features/profile/data";
 import { hasRegistrationNumber } from "@/features/profile/validation";
 import { cn } from "@/lib/cn";
 import { clinicDateTimeParts } from "@/lib/dates";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
+import { ActionButton } from "@/components/forms/ActionForm";
+import { markNotificationReadAction } from "@/features/clinic/actions";
+import { getDashboardCounts, listMyNotifications } from "@/features/clinic/data";
+import type { DashboardCounts } from "@/features/clinic/data";
+import type { Role } from "@/lib/roles";
 
 export const metadata: Metadata = { title: "Dashboard · Muna" };
 
@@ -53,7 +75,15 @@ async function Dashboard() {
   const user = await requireAccess("/dashboard");
   await connection(); // greeting and "today" depend on the request time
   const t = await getTranslations();
-  const [profile, stats, recent] = await Promise.all([getMyProfile(), getPatientStats(), listRecentPatients(5)]);
+  const [profile, stats, recent, counts, notifications] = await Promise.all([
+    getMyProfile(),
+    getPatientStats(),
+    listRecentPatients(5),
+    getDashboardCounts(),
+    listMyNotifications(),
+  ]);
+  const unread = notifications.filter((n) => n.read_at === null);
+  const tiles = countTiles(user.role, counts);
 
   const now = new Date();
   const firstName = user.fullName.split(" ").at(-1) ?? user.fullName;
@@ -113,6 +143,51 @@ async function Dashboard() {
           <RoleCharacter role={user.role} size={190} className="h-32 w-auto shrink-0 min-[400px]:h-40 md:h-52" />
         </div>
       </section>
+
+      {/* Today at a glance (SRS 10: queue count, alerts) */}
+      {tiles.length > 0 && (
+        <section aria-labelledby="today-title" className="flex flex-col gap-4">
+          <h2 id="today-title" className="text-2xl font-bold text-forest">
+            {t("dashboard.today.title")}
+          </h2>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {tiles.map((tile) => (
+              <Link key={tile.key} href={tile.href} className="rounded-2xl transition-transform hover:-translate-y-0.5">
+                <StatTile icon={tile.icon} label={t(`dashboard.today.${tile.key}`)} value={tile.value} tone={tile.tone} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* FR-4.5: lab results for the doctor */}
+      {unread.length > 0 && (
+        <section aria-labelledby="notif-title" className="flex flex-col gap-4">
+          <h2 id="notif-title" className="flex items-center gap-2 text-2xl font-bold text-forest">
+            <Bell aria-hidden="true" strokeWidth={ICON_STROKE} className="h-6 w-6" />
+            {t("dashboard.notifications.title", { count: unread.length })}
+          </h2>
+          <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+            {unread.slice(0, 10).map((n) => (
+              <li key={n.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                <span className={cn("inline-flex h-3 w-3 shrink-0 rounded-full", n.kind === "lab_abnormal" ? "bg-danger" : "bg-forest")} aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{t(`dashboard.notifications.${n.kind}`, { test: (user.language === "fr" ? n.test_name_fr : n.test_name_en) ?? "" })}</span>
+                  <span className="block text-sm text-ink-muted">
+                    {n.full_name} · <span className="font-mono">{n.muna_id}</span> · <span className="font-mono">{formatDateTime(n.created_at)}</span>
+                  </span>
+                </span>
+                {n.visit_id && (
+                  <Link href={`/visits/${n.visit_id}/consultation`} className="font-semibold text-forest underline underline-offset-4 hover:no-underline">
+                    {t("dashboard.notifications.open")}
+                  </Link>
+                )}
+                <ActionButton action={markNotificationReadAction} fields={{ id: n.id }} label={t("dashboard.notifications.markRead")} variant="ghost" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Quick actions: the role's built screens */}
       <section aria-labelledby="quick-title" className="flex flex-col gap-4">
@@ -271,4 +346,53 @@ function StatTile({ icon: Icon, label, value, tone }: { icon: typeof Users; labe
       </p>
     </div>
   );
+}
+
+type TileKey = "queueWaiting" | "queueReady" | "queueTotal" | "labOpen" | "labUrgent" | "rxPending" | "alertsOpen" | "alertsCritical" | "backlog";
+
+/** The counts each role cares about (SRS 10: "today's queue count, alerts"). */
+interface CountTile {
+  key: TileKey;
+  value: number;
+  href: string;
+  icon: typeof Users;
+  tone: string;
+}
+
+function countTiles(role: Role, c: DashboardCounts): CountTile[] {
+  const tile = (key: TileKey, value: number | undefined, href: string, icon: typeof Users, tone: string): CountTile | null =>
+    value === undefined ? null : { key, value, href, icon, tone };
+  const white = "bg-white border border-line";
+  const list = {
+    receptionist: [
+      tile("queueTotal", c.queue_total, "/queue", ListOrdered, white),
+      tile("queueWaiting", c.queue_waiting, "/queue", Users, "bg-lime"),
+      tile("backlog", c.downtime_backlog, "/downtime", NotebookPen, white),
+    ],
+    nurse: [
+      tile("queueWaiting", c.queue_waiting, "/queue", HeartPulse, "bg-lime"),
+      tile("queueReady", c.queue_ready, "/queue", Stethoscope, white),
+    ],
+    doctor: [
+      tile("queueReady", c.queue_ready, "/queue", Stethoscope, "bg-lime"),
+      tile("queueTotal", c.queue_total, "/queue", ListOrdered, white),
+    ],
+    lab_tech: [
+      tile("labOpen", c.lab_open, "/lab", FlaskConical, white),
+      tile("labUrgent", c.lab_urgent, "/lab", FlaskConical, "bg-lime"),
+    ],
+    pharmacist: [
+      tile("rxPending", c.rx_pending, "/pharmacy", Pill, "bg-lime"),
+      tile("alertsOpen", c.alerts_open, "/pharmacy/alerts", BellRing, white),
+      tile("alertsCritical", c.alerts_critical, "/pharmacy/alerts", BellRing, white),
+    ],
+    admin: [
+      tile("alertsOpen", c.alerts_open, "/pharmacy/alerts", BellRing, white),
+      tile("alertsCritical", c.alerts_critical, "/pharmacy/alerts", BellRing, white),
+      tile("backlog", c.downtime_backlog, "/downtime", NotebookPen, white),
+    ],
+    cashier: [],
+  } satisfies Record<Role, (CountTile | null)[]>;
+  const forRole: (CountTile | null)[] = list[role];
+  return forRole.filter((x): x is CountTile => x !== null);
 }

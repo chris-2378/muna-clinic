@@ -6,7 +6,39 @@ export type Database = {
   
   "public": {
           Tables: {
-            "audit_logs": {
+            "alerts": {
+                  Row: {
+                    "acknowledged_at": string | null,"acknowledged_by": string | null,"batch_id": string | null,"created_at": string,"drug_id": string,"id": string,"note": string | null,"resolved_at": string | null,"severity": string,"status": string,"type": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acknowledged_at"?: string | null,"acknowledged_by"?: string | null,"batch_id"?: string | null,"created_at"?: string,"drug_id": string,"id"?: string,"note"?: string | null,"resolved_at"?: string | null,"severity": string,"status"?: string,"type": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "acknowledged_at"?: string | null,"acknowledged_by"?: string | null,"batch_id"?: string | null,"created_at"?: string,"drug_id"?: string,"id"?: string,"note"?: string | null,"resolved_at"?: string | null,"severity"?: string,"status"?: string,"type"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "alerts_acknowledged_by_fkey"
+      columns: ["acknowledged_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "alerts_batch_id_fkey"
+      columns: ["batch_id"]
+isOneToOne: false
+      referencedRelation: "drug_batches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "alerts_drug_id_fkey"
+      columns: ["drug_id"]
+isOneToOne: false
+      referencedRelation: "drugs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"audit_logs": {
                   Row: {
                     "action": string,"at": string,"created_at": string,"details": NonNullable<Json>,"entity": string,"entity_id": string | null,"id": string,"patient_id": string | null,"user_id": string | null
                   }
@@ -26,6 +58,318 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "audit_logs_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"consultation_diagnoses": {
+                  Row: {
+                    "consultation_id": string,"created_at": string,"free_text": string | null,"icd10_code": string | null,"id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consultation_id": string,"created_at"?: string,"free_text"?: string | null,"icd10_code"?: string | null,"id"?: string
+                  }
+                  Update: {
+                    "consultation_id"?: string,"created_at"?: string,"free_text"?: string | null,"icd10_code"?: string | null,"id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consultation_diagnoses_consultation_id_fkey"
+      columns: ["consultation_id"]
+isOneToOne: false
+      referencedRelation: "consultations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultation_diagnoses_icd10_code_fkey"
+      columns: ["icd10_code"]
+isOneToOne: false
+      referencedRelation: "icd10_codes"
+      referencedColumns: ["code"]
+    }
+                  ]
+                },"consultation_versions": {
+                  Row: {
+                    "consultation_id": string,"created_at": string,"diagnoses": NonNullable<Json>,"id": string,"notes": string,"saved_by": string,"symptoms": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consultation_id": string,"created_at"?: string,"diagnoses": NonNullable<Json>,"id"?: string,"notes": string,"saved_by": string,"symptoms": string,"version": number
+                  }
+                  Update: {
+                    "consultation_id"?: string,"created_at"?: string,"diagnoses"?: NonNullable<Json>,"id"?: string,"notes"?: string,"saved_by"?: string,"symptoms"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consultation_versions_consultation_id_fkey"
+      columns: ["consultation_id"]
+isOneToOne: false
+      referencedRelation: "consultations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultation_versions_saved_by_fkey"
+      columns: ["saved_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"consultations": {
+                  Row: {
+                    "created_at": string,"doctor_id": string,"finalized_at": string | null,"id": string,"notes": string,"patient_id": string,"status": string,"symptoms": string,"updated_at": string,"visit_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"doctor_id": string,"finalized_at"?: string | null,"id"?: string,"notes"?: string,"patient_id": string,"status"?: string,"symptoms"?: string,"updated_at"?: string,"visit_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"doctor_id"?: string,"finalized_at"?: string | null,"id"?: string,"notes"?: string,"patient_id"?: string,"status"?: string,"symptoms"?: string,"updated_at"?: string,"visit_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consultations_doctor_id_fkey"
+      columns: ["doctor_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultations_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "patients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultations_visit_id_fkey"
+      columns: ["visit_id"]
+isOneToOne: true
+      referencedRelation: "visits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dispensations": {
+                  Row: {
+                    "batch_id": string,"created_at": string,"id": string,"pharmacist_id": string,"prescription_item_id": string,"qty_units": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "batch_id": string,"created_at"?: string,"id"?: string,"pharmacist_id": string,"prescription_item_id": string,"qty_units": number
+                  }
+                  Update: {
+                    "batch_id"?: string,"created_at"?: string,"id"?: string,"pharmacist_id"?: string,"prescription_item_id"?: string,"qty_units"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dispensations_batch_id_fkey"
+      columns: ["batch_id"]
+isOneToOne: false
+      referencedRelation: "drug_batches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dispensations_pharmacist_id_fkey"
+      columns: ["pharmacist_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dispensations_prescription_item_id_fkey"
+      columns: ["prescription_item_id"]
+isOneToOne: false
+      referencedRelation: "prescription_items"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"downtime_sessions": {
+                  Row: {
+                    "closed_at": string | null,"created_at": string,"ended_at": string,"forms_used": number,"id": string,"logged_by": string,"started_at": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "closed_at"?: string | null,"created_at"?: string,"ended_at": string,"forms_used": number,"id"?: string,"logged_by": string,"started_at": string,"status"?: string
+                  }
+                  Update: {
+                    "closed_at"?: string | null,"created_at"?: string,"ended_at"?: string,"forms_used"?: number,"id"?: string,"logged_by"?: string,"started_at"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "downtime_sessions_logged_by_fkey"
+      columns: ["logged_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"drug_batches": {
+                  Row: {
+                    "batch_no": string,"created_at": string,"drug_id": string,"expiry_date": string,"id": string,"qty_units": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "batch_no": string,"created_at"?: string,"drug_id": string,"expiry_date": string,"id"?: string,"qty_units"?: number
+                  }
+                  Update: {
+                    "batch_no"?: string,"created_at"?: string,"drug_id"?: string,"expiry_date"?: string,"id"?: string,"qty_units"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "drug_batches_drug_id_fkey"
+      columns: ["drug_id"]
+isOneToOne: false
+      referencedRelation: "drugs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"drugs": {
+                  Row: {
+                    "base_unit": string,"created_at": string,"form": string,"generic_name": string | null,"id": string,"is_active": boolean,"name": string,"pack_size": number,"reorder_level": number,"strength": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "base_unit": string,"created_at"?: string,"form": string,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"name": string,"pack_size": number,"reorder_level"?: number,"strength": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "base_unit"?: string,"created_at"?: string,"form"?: string,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"name"?: string,"pack_size"?: number,"reorder_level"?: number,"strength"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"icd10_codes": {
+                  Row: {
+                    "code": string,"label_en": string,"label_fr": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"label_en": string,"label_fr": string
+                  }
+                  Update: {
+                    "code"?: string,"label_en"?: string,"label_fr"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"lab_requests": {
+                  Row: {
+                    "cancel_reason": string | null,"created_at": string,"id": string,"patient_id": string,"priority": string,"requested_by": string,"sample_taken_at": string | null,"sample_taken_by": string | null,"status": string,"test_id": string,"updated_at": string,"visit_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"patient_id": string,"priority"?: string,"requested_by": string,"sample_taken_at"?: string | null,"sample_taken_by"?: string | null,"status"?: string,"test_id": string,"updated_at"?: string,"visit_id": string
+                  }
+                  Update: {
+                    "cancel_reason"?: string | null,"created_at"?: string,"id"?: string,"patient_id"?: string,"priority"?: string,"requested_by"?: string,"sample_taken_at"?: string | null,"sample_taken_by"?: string | null,"status"?: string,"test_id"?: string,"updated_at"?: string,"visit_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lab_requests_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "patients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_requests_requested_by_fkey"
+      columns: ["requested_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_requests_sample_taken_by_fkey"
+      columns: ["sample_taken_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_requests_test_id_fkey"
+      columns: ["test_id"]
+isOneToOne: false
+      referencedRelation: "lab_tests"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_requests_visit_id_fkey"
+      columns: ["visit_id"]
+isOneToOne: false
+      referencedRelation: "visits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lab_results": {
+                  Row: {
+                    "correction_of": string | null,"correction_reason": string | null,"created_at": string,"entered_by": string,"file_path": string | null,"id": string,"is_abnormal": boolean,"is_current": boolean,"lab_request_id": string,"reviewed_at": string | null,"reviewed_by": string | null,"value": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "correction_of"?: string | null,"correction_reason"?: string | null,"created_at"?: string,"entered_by": string,"file_path"?: string | null,"id"?: string,"is_abnormal"?: boolean,"is_current"?: boolean,"lab_request_id": string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"value": string
+                  }
+                  Update: {
+                    "correction_of"?: string | null,"correction_reason"?: string | null,"created_at"?: string,"entered_by"?: string,"file_path"?: string | null,"id"?: string,"is_abnormal"?: boolean,"is_current"?: boolean,"lab_request_id"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"value"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lab_results_correction_of_fkey"
+      columns: ["correction_of"]
+isOneToOne: false
+      referencedRelation: "lab_results"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_results_entered_by_fkey"
+      columns: ["entered_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_results_lab_request_id_fkey"
+      columns: ["lab_request_id"]
+isOneToOne: false
+      referencedRelation: "lab_requests"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lab_results_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lab_tests": {
+                  Row: {
+                    "code": string,"created_at": string,"id": string,"is_active": boolean,"name_en": string,"name_fr": string,"normal_max": number | null,"normal_min": number | null,"normal_value": string | null,"result_type": string,"unit": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name_en": string,"name_fr": string,"normal_max"?: number | null,"normal_min"?: number | null,"normal_value"?: string | null,"result_type": string,"unit"?: string | null
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name_en"?: string,"name_fr"?: string,"normal_max"?: number | null,"normal_min"?: number | null,"normal_value"?: string | null,"result_type"?: string,"unit"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"notifications": {
+                  Row: {
+                    "created_at": string,"id": string,"kind": string,"lab_request_id": string | null,"patient_id": string | null,"read_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"kind": string,"lab_request_id"?: string | null,"patient_id"?: string | null,"read_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"kind"?: string,"lab_request_id"?: string | null,"patient_id"?: string | null,"read_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_lab_request_id_fkey"
+      columns: ["lab_request_id"]
+isOneToOne: false
+      referencedRelation: "lab_requests"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "patients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -52,30 +396,94 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"profiles": {
+                },"prescription_items": {
                   Row: {
-                    "created_at": string,"full_name": string,"id": string,"is_active": boolean,"language": string,"role": Database["public"]['Enums']["user_role"]
+                    "created_at": string,"dispensed_units": number,"dose": string,"drug_id": string,"duration_days": number,"frequency": string,"id": string,"prescription_id": string,"quantity_units": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"full_name": string,"id": string,"is_active"?: boolean,"language"?: string,"role": Database["public"]['Enums']["user_role"]
+                    "created_at"?: string,"dispensed_units"?: number,"dose": string,"drug_id": string,"duration_days": number,"frequency": string,"id"?: string,"prescription_id": string,"quantity_units": number
                   }
                   Update: {
-                    "created_at"?: string,"full_name"?: string,"id"?: string,"is_active"?: boolean,"language"?: string,"role"?: Database["public"]['Enums']["user_role"]
+                    "created_at"?: string,"dispensed_units"?: number,"dose"?: string,"drug_id"?: string,"duration_days"?: number,"frequency"?: string,"id"?: string,"prescription_id"?: string,"quantity_units"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "prescription_items_drug_id_fkey"
+      columns: ["drug_id"]
+isOneToOne: false
+      referencedRelation: "drugs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "prescription_items_prescription_id_fkey"
+      columns: ["prescription_id"]
+isOneToOne: false
+      referencedRelation: "prescriptions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"prescriptions": {
+                  Row: {
+                    "consultation_id": string,"created_at": string,"id": string,"patient_id": string,"prescribed_by": string,"status": string,"updated_at": string,"visit_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consultation_id": string,"created_at"?: string,"id"?: string,"patient_id": string,"prescribed_by": string,"status"?: string,"updated_at"?: string,"visit_id": string
+                  }
+                  Update: {
+                    "consultation_id"?: string,"created_at"?: string,"id"?: string,"patient_id"?: string,"prescribed_by"?: string,"status"?: string,"updated_at"?: string,"visit_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "prescriptions_consultation_id_fkey"
+      columns: ["consultation_id"]
+isOneToOne: false
+      referencedRelation: "consultations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "prescriptions_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "patients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "prescriptions_prescribed_by_fkey"
+      columns: ["prescribed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "prescriptions_visit_id_fkey"
+      columns: ["visit_id"]
+isOneToOne: false
+      referencedRelation: "visits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"details_updated_at": string | null,"emergency_contact_name": string | null,"emergency_contact_phone": string | null,"full_name": string,"id": string,"is_active": boolean,"is_super_admin": boolean,"language": string,"phone": string | null,"photo": string | null,"registration_number": string | null,"role": Database["public"]['Enums']["user_role"],"title": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"details_updated_at"?: string | null,"emergency_contact_name"?: string | null,"emergency_contact_phone"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"is_super_admin"?: boolean,"language"?: string,"phone"?: string | null,"photo"?: string | null,"registration_number"?: string | null,"role": Database["public"]['Enums']["user_role"],"title"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"details_updated_at"?: string | null,"emergency_contact_name"?: string | null,"emergency_contact_phone"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"is_super_admin"?: boolean,"language"?: string,"phone"?: string | null,"photo"?: string | null,"registration_number"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"title"?: string | null
                   }
                   Relationships: [
                     
                   ]
                 },"queue_entries": {
                   Row: {
-                    "called_at": string | null,"called_by": string | null,"created_at": string,"id": string,"number": number,"patient_id": string,"queue_date": string,"visit_id": string
+                    "called_at": string | null,"called_by": string | null,"created_at": string,"id": string,"number": number,"patient_id": string,"priority": string,"queue_date": string,"visit_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "called_at"?: string | null,"called_by"?: string | null,"created_at"?: string,"id"?: string,"number": number,"patient_id": string,"queue_date": string,"visit_id": string
+                    "called_at"?: string | null,"called_by"?: string | null,"created_at"?: string,"id"?: string,"number": number,"patient_id": string,"priority"?: string,"queue_date": string,"visit_id": string
                   }
                   Update: {
-                    "called_at"?: string | null,"called_by"?: string | null,"created_at"?: string,"id"?: string,"number"?: number,"patient_id"?: string,"queue_date"?: string,"visit_id"?: string
+                    "called_at"?: string | null,"called_by"?: string | null,"created_at"?: string,"id"?: string,"number"?: number,"patient_id"?: string,"priority"?: string,"queue_date"?: string,"visit_id"?: string
                   }
                   Relationships: [
                     {
@@ -92,16 +500,86 @@ isOneToOne: false
       referencedColumns: ["id","patient_id"]
     }
                   ]
-                },"visits": {
+                },"stock_movements": {
                   Row: {
-                    "created_at": string,"created_by": string,"entered_at": string,"id": string,"occurred_at": string,"patient_id": string,"source": string,"visit_date": string
+                    "batch_id": string,"created_at": string,"drug_id": string,"id": string,"prescription_item_id": string | null,"qty_units": number,"reason": string | null,"type": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by": string,"entered_at"?: string,"id"?: string,"occurred_at"?: string,"patient_id": string,"source"?: string,"visit_date"?: string
+                    "batch_id": string,"created_at"?: string,"drug_id": string,"id"?: string,"prescription_item_id"?: string | null,"qty_units": number,"reason"?: string | null,"type": string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"entered_at"?: string,"id"?: string,"occurred_at"?: string,"patient_id"?: string,"source"?: string,"visit_date"?: string
+                    "batch_id"?: string,"created_at"?: string,"drug_id"?: string,"id"?: string,"prescription_item_id"?: string | null,"qty_units"?: number,"reason"?: string | null,"type"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_movements_batch_id_fkey"
+      columns: ["batch_id"]
+isOneToOne: false
+      referencedRelation: "drug_batches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_movements_drug_id_fkey"
+      columns: ["drug_id"]
+isOneToOne: false
+      referencedRelation: "drugs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_movements_prescription_item_id_fkey"
+      columns: ["prescription_item_id"]
+isOneToOne: false
+      referencedRelation: "prescription_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_movements_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"visit_vitals": {
+                  Row: {
+                    "bp_dia": number | null,"bp_sys": number | null,"created_at": string,"id": string,"patient_id": string,"pulse": number | null,"recorded_by": string,"resp_rate": number | null,"spo2": number | null,"temp_c": number | null,"updated_at": string,"visit_id": string,"weight_kg": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bp_dia"?: number | null,"bp_sys"?: number | null,"created_at"?: string,"id"?: string,"patient_id": string,"pulse"?: number | null,"recorded_by": string,"resp_rate"?: number | null,"spo2"?: number | null,"temp_c"?: number | null,"updated_at"?: string,"visit_id": string,"weight_kg"?: number | null
+                  }
+                  Update: {
+                    "bp_dia"?: number | null,"bp_sys"?: number | null,"created_at"?: string,"id"?: string,"patient_id"?: string,"pulse"?: number | null,"recorded_by"?: string,"resp_rate"?: number | null,"spo2"?: number | null,"temp_c"?: number | null,"updated_at"?: string,"visit_id"?: string,"weight_kg"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "visit_vitals_patient_id_fkey"
+      columns: ["patient_id"]
+isOneToOne: false
+      referencedRelation: "patients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visit_vitals_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visit_vitals_visit_id_fkey"
+      columns: ["visit_id"]
+isOneToOne: true
+      referencedRelation: "visits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"visits": {
+                  Row: {
+                    "created_at": string,"created_by": string,"downtime_session_id": string | null,"entered_at": string,"id": string,"occurred_at": string,"patient_id": string,"source": string,"status": string,"updated_at": string,"visit_date": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"downtime_session_id"?: string | null,"entered_at"?: string,"id"?: string,"occurred_at"?: string,"patient_id": string,"source"?: string,"status"?: string,"updated_at"?: string,"visit_date"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"downtime_session_id"?: string | null,"entered_at"?: string,"id"?: string,"occurred_at"?: string,"patient_id"?: string,"source"?: string,"status"?: string,"updated_at"?: string,"visit_date"?: string
                   }
                   Relationships: [
                     {
@@ -109,6 +587,12 @@ isOneToOne: false
       columns: ["created_by"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visits_downtime_session_id_fkey"
+      columns: ["downtime_session_id"]
+isOneToOne: false
+      referencedRelation: "downtime_sessions"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "visits_patient_id_fkey"
@@ -124,27 +608,118 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_list_audit_logs":
+            "admin_authorize_password_reset":
+{ Args: { "p_user_id": string }; Returns: undefined
+                           },
+"admin_list_audit_logs":
 { Args: { "p_from"?: string,"p_limit"?: number,"p_offset"?: number,"p_patient_id"?: string,"p_to"?: string,"p_user_id"?: string }; Returns: {
               "action": string,"at": string,"details": Json,"entity": string,"entity_id": string,"id": string,"patient_id": string,"user_full_name": string,"user_id": string
             }[]
                            },
+"admin_list_staff":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"full_name": string,"id": string,"is_active": boolean,"is_super_admin": boolean,"language": string,"role": Database["public"]['Enums']["user_role"]
+            }[]
+                           },
+"admin_update_staff":
+{ Args: { "p_full_name": string,"p_is_active": boolean,"p_role": Database["public"]['Enums']["user_role"],"p_user_id": string }; Returns: undefined
+                           },
+"alert_acknowledge":
+{ Args: { "p_alert_id": string,"p_note": string }; Returns: undefined
+                           },
+"alerts_list":
+{ Args: { "p_include_resolved"?: boolean }; Returns: {
+              "acknowledged_at": string,"acknowledged_by": string,"batch_id": string,"batch_no": string,"created_at": string,"drug_id": string,"drug_name": string,"expiry_date": string,"form": string,"id": string,"note": string,"severity": string,"status": string,"strength": string,"type": string,"updated_at": string
+            }[]
+                           },
+"consultation_get":
+{ Args: { "p_visit_id": string }; Returns: Json
+                           },
+"consultation_save":
+{ Args: { "p_diagnoses": Json,"p_finalize"?: boolean,"p_notes": string,"p_outcome"?: string,"p_symptoms": string,"p_visit_id": string }; Returns: Json
+                           },
 "create_patient":
 { Args: { "p_address": string,"p_confirm_match_ids"?: (string)[],"p_date_of_birth": string,"p_dob_is_estimated": boolean,"p_full_name": string,"p_next_of_kin_name"?: string,"p_next_of_kin_phone"?: string,"p_phone": string,"p_sex": string }; Returns: Json
+                           },
+"dashboard_counts":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"dispense":
+{ Args: { "p_item_id": string,"p_qty_units": number }; Returns: Json
+                           },
+"downtime_close":
+{ Args: { "p_session_id": string }; Returns: undefined
+                           },
+"downtime_create":
+{ Args: { "p_ended_at": string,"p_forms_used": number,"p_started_at": string }; Returns: string
+                           },
+"downtime_enter_visit":
+{ Args: { "p_confirm_duplicate"?: boolean,"p_occurred_at": string,"p_patient_id": string,"p_session_id": string }; Returns: Json
+                           },
+"downtime_list":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "backlog": number,"closed_at": string,"created_at": string,"ended_at": string,"entered": number,"forms_used": number,"id": string,"logged_by_name": string,"started_at": string,"status": string
+            }[]
+                           },
+"drug_batches_list":
+{ Args: { "p_drug_id": string }; Returns: {
+              "batch_no": string,"created_at": string,"expiry_date": string,"id": string,"is_expired": boolean,"qty_units": number
+            }[]
+                           },
+"drug_list":
+{ Args: { "p_include_inactive"?: boolean,"p_query"?: string }; Returns: {
+              "base_unit": string,"form": string,"generic_name": string,"id": string,"is_active": boolean,"name": string,"next_expiry": string,"open_alerts": number,"pack_size": number,"reorder_level": number,"stock_units": number,"strength": string
+            }[]
+                           },
+"drug_save":
+{ Args: { "p_base_unit": string,"p_form": string,"p_generic_name": string,"p_id": string,"p_is_active": boolean,"p_name": string,"p_pack_size": number,"p_reorder_level": number,"p_strength": string }; Returns: string
                            },
 "get_patient":
 { Args: { "p_patient_id": string }; Returns: {
               "address": string,"created_at": string,"created_by": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"id": string,"muna_id": string,"next_of_kin_name": string,"next_of_kin_phone": string,"phone": string,"sex": string,"updated_at": string
             }[]
                            },
+"icd10_search":
+{ Args: { "p_query": string }; Returns: {
+              "code": string,"label_en": string,"label_fr": string
+            }[]
+                           },
+"lab_cancel":
+{ Args: { "p_reason": string,"p_request_id": string }; Returns: undefined
+                           },
+"lab_correct_result":
+{ Args: { "p_file_path"?: string,"p_reason": string,"p_request_id": string,"p_value": string }; Returns: Json
+                           },
+"lab_enter_result":
+{ Args: { "p_file_path"?: string,"p_request_id": string,"p_value": string }; Returns: Json
+                           },
+"lab_mark_reviewed":
+{ Args: { "p_request_id": string }; Returns: undefined
+                           },
+"lab_mark_sample":
+{ Args: { "p_request_id": string }; Returns: undefined
+                           },
+"lab_request_tests":
+{ Args: { "p_priority"?: string,"p_test_ids": (string)[],"p_visit_id": string }; Returns: number
+                           },
+"lab_tests_list":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "code": string,"id": string,"name_en": string,"name_fr": string,"normal_max": number,"normal_min": number,"normal_value": string,"result_type": string,"unit": string
+            }[]
+                           },
+"lab_worklist":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"full_name": string,"has_file": boolean,"is_abnormal": boolean,"muna_id": string,"normal_max": number,"normal_min": number,"patient_id": string,"priority": string,"request_id": string,"result_id": string,"result_type": string,"result_value": string,"sample_taken_at": string,"status": string,"test_name_en": string,"test_name_fr": string,"unit": string
+            }[]
+                           },
 "list_patient_visits":
 { Args: { "p_patient_id": string }; Returns: {
-              "created_at": string,"id": string,"occurred_at": string,"source": string,"visit_date": string
+              "created_at": string,"id": string,"occurred_at": string,"queue_label": string,"source": string,"status": string,"visit_date": string
             }[]
                            },
 "list_queue":
 { Args: { "p_date"?: string }; Returns: {
-              "called_at": string,"created_at": string,"full_name": string,"id": string,"muna_id": string,"number": number,"patient_id": string,"queue_date": string,"queue_label": string,"visit_id": string
+              "called_at": string,"called_by": string,"called_by_name": string,"created_at": string,"full_name": string,"has_vitals": boolean,"muna_id": string,"patient_id": string,"priority": string,"queue_date": string,"queue_label": string,"status": string,"visit_id": string
             }[]
                            },
 "list_recent_patients":
@@ -152,15 +727,55 @@ isOneToOne: false
               "address": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"id": string,"muna_id": string,"phone": string,"sex": string
             }[]
                            },
+"my_notifications":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"full_name": string,"id": string,"kind": string,"lab_request_id": string,"muna_id": string,"patient_id": string,"read_at": string,"test_name_en": string,"test_name_fr": string,"visit_id": string
+            }[]
+                           },
+"notification_mark_read":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"patient_clinical_summary":
+{ Args: { "p_patient_id": string }; Returns: Json
+                           },
 "patient_stats":
 { Args: Record<PropertyKey, never>; Returns: {
               "registered_today": number,"total": number
             }[]
                            },
+"pharmacy_queue":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "base_unit": string,"dispensed_units": number,"dose": string,"drug_id": string,"drug_name": string,"duration_days": number,"form": string,"frequency": string,"full_name": string,"item_id": string,"muna_id": string,"patient_id": string,"prescribed_at": string,"prescriber_name": string,"prescription_id": string,"prescription_status": string,"quantity_units": number,"stock_units": number,"strength": string
+            }[]
+                           },
+"pharmacy_refresh_alerts":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"prescribe":
+{ Args: { "p_items": Json,"p_visit_id": string }; Returns: string
+                           },
+"prescription_cancel":
+{ Args: { "p_prescription_id": string }; Returns: undefined
+                           },
+"queue_add":
+{ Args: { "p_patient_id": string,"p_priority"?: string }; Returns: Json
+                           },
+"queue_call_next":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"queue_set_priority":
+{ Args: { "p_priority": string,"p_visit_id": string }; Returns: undefined
+                           },
+"record_vitals":
+{ Args: { "p_bp_dia": number,"p_bp_sys": number,"p_pulse": number,"p_resp_rate": number,"p_spo2": number,"p_temp_c": number,"p_visit_id": string,"p_weight_kg": number }; Returns: undefined
+                           },
 "search_patients":
 { Args: { "p_query": string }; Returns: {
               "address": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"id": string,"muna_id": string,"phone": string,"sex": string
             }[]
+                           },
+"server_lab_file_path":
+{ Args: { "p_actor_id": string,"p_result_id": string }; Returns: string
                            },
 "server_record_access_denied":
 { Args: { "p_actor_id": string,"p_entity": string,"p_route": string }; Returns: undefined
@@ -173,8 +788,26 @@ isOneToOne: false
 "set_my_language":
 { Args: { "p_language": string }; Returns: undefined
                            },
+"set_my_photo":
+{ Args: { "p_photo": string }; Returns: string
+                           },
+"stock_dispose_expired":
+{ Args: { "p_batch_id": string }; Returns: number
+                           },
+"stock_receive":
+{ Args: { "p_batch_no": string,"p_boxes": number,"p_drug_id": string,"p_expiry_date": string }; Returns: Json
+                           },
+"update_my_profile":
+{ Args: { "p_emergency_contact_name": string,"p_emergency_contact_phone": string,"p_phone": string,"p_registration_number": string,"p_title": string }; Returns: string
+                           },
 "update_patient":
 { Args: { "p_address": string,"p_date_of_birth": string,"p_dob_is_estimated": boolean,"p_full_name": string,"p_next_of_kin_name"?: string,"p_next_of_kin_phone"?: string,"p_patient_id": string,"p_phone": string,"p_sex": string }; Returns: Json
+                           },
+"visit_context":
+{ Args: { "p_visit_id": string }; Returns: Json
+                           },
+"visit_set_status":
+{ Args: { "p_status": string,"p_visit_id": string }; Returns: undefined
                            }
           }
           Enums: {

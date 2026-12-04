@@ -32,7 +32,8 @@ async function LoginPanelFromParams({
   const params = await searchParams;
   const next = typeof params.next === "string" ? params.next : undefined;
   const reason = typeof params.reason === "string" ? params.reason : undefined;
-  const notice: LoginNotice = reason === "idle" ? "idle" : reason === "signedOut" ? "signedOut" : null;
+  const notices: readonly NonNullable<LoginNotice>[] = ["idle", "signedOut", "notInvited", "deactivated", "googleFailed"];
+  const notice: LoginNotice = notices.find((n) => n === reason) ?? null;
   return <LoginPanel redirectTo={safeRedirect(next)} notice={notice} />;
 }
 

@@ -10,6 +10,12 @@ import { getPatient } from "@/features/patients/data";
 import { PatientCard } from "@/features/patients/PatientCard";
 import { formatAge, formatDate, formatDateTime, formatPhone } from "@/lib/format";
 import { canAccessPath, canEditPatient } from "@/lib/nav";
+import type { Role } from "@/lib/roles";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { SelectField } from "@/components/forms/Fields";
+import { addToQueueAction } from "@/features/clinic/actions";
+import { listPatientVisits, PRIORITIES } from "@/features/clinic/data";
+import { StatusBadge } from "@/features/clinic/labels";
 
 export const metadata: Metadata = { title: "Patient record · Muna" };
 
@@ -138,10 +144,56 @@ async function PatientRecord({
         )}
       </div>
 
-      <Card tone="mist" className="no-print">
-        <h2 className="text-xl font-bold text-forest">{t("patients.record.visitHistory")}</h2>
-        <p className="mt-2 text-ink-muted">{t("patients.record.visitHistoryPlaceholder")}</p>
-      </Card>
+      <VisitHistory patientId={patient.id} role={user.role} />
     </div>
+  );
+}
+
+const OPEN_STATUSES = new Set(["waiting", "vitals_done", "in_consultation", "waiting_for_lab"]);
+
+/** FR-1.6 visit history (live and paper), and "Add to queue" for Receptionist (FR-2.1). */
+async function VisitHistory({ patientId, role }: { patientId: string; role: Role }) {
+  const t = await getTranslations();
+  const visits = await listPatientVisits(patientId);
+  const inQueue = visits.some((v) => v.source === "live" && OPEN_STATUSES.has(v.status));
+  const canQueue = role === "receptionist";
+  const priorityOptions = PRIORITIES.map((p) => ({ value: p, label: t(`priority.${p}`) }));
+
+  return (
+    <Card tone="mist" className="no-print flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-bold text-forest">{t("patients.record.visitHistory")}</h2>
+        {inQueue && <Badge variant="info">{t("queue.inQueueNow")}</Badge>}
+      </div>
+      {canQueue && !inQueue && (
+        <ActionForm action={addToQueueAction} submitLabel={t("queue.add")} inline>
+          <input type="hidden" name="patient_id" value={patientId} />
+          <SelectField label={t("queue.columns.priority")} name="priority" defaultValue="none" options={priorityOptions} />
+        </ActionForm>
+      )}
+      {visits.length === 0 ? (
+        <p className="text-ink-muted">{t("patients.record.noVisits")}</p>
+      ) : (
+        <ul className="flex flex-col divide-y divide-line rounded-2xl bg-white">
+          {visits.map((v) => (
+            <li key={v.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <span className="font-mono font-semibold">{formatDateTime(v.occurred_at)}</span>
+              {v.queue_label && <span className="font-mono text-ink-muted">{v.queue_label}</span>}
+              <StatusBadge status={v.status} />
+              {v.source === "paper" && (
+                <Badge variant="info" showIcon={false}>
+                  {t("consultation.paper")}
+                </Badge>
+              )}
+              {role === "doctor" && (v.source === "paper" || ["in_consultation", "waiting_for_lab", "done"].includes(v.status)) && (
+                <ButtonLink href={`/visits/${v.id}/consultation`} variant="ghost" className="ml-auto">
+                  {t("patients.record.openVisit")}
+                </ButtonLink>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   );
 }

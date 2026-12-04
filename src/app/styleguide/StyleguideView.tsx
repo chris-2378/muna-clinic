@@ -18,7 +18,6 @@ import {
 } from '@/components/ui';
 import type { TableColumn } from '@/components/ui';
 import { Receptionist } from '@/components/illustrations';
-import { MOCK_PATIENTS } from '@/features/patients/mock-data';
 import type { Patient } from '@/features/patients/types';
 import { formatAge, formatDate, formatPhone } from '@/lib/format';
 import type { AgeTranslator } from '@/lib/format';
@@ -91,6 +90,41 @@ function Swatches() {
   );
 }
 
+
+/**
+ * Two placeholder rows to preview the table style only (this page 404s in
+ * production). Not patient data: the app itself reads only the database.
+ */
+const STYLE_SAMPLE_ROWS: readonly Patient[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000001',
+    created_at: '2026-01-05T08:12:00Z',
+    muna_id: 'SP-2026-00001',
+    full_name: 'Example Patient A',
+    sex: 'female',
+    date_of_birth: '1994-03-12',
+    dob_is_estimated: false,
+    phone: '+237600000000',
+    address: 'Example quarter',
+    next_of_kin_name: null,
+    next_of_kin_phone: null,
+    created_by: '00000000-0000-4000-8000-0000000000aa',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000002',
+    created_at: '2026-01-05T09:40:00Z',
+    muna_id: 'SP-2026-00002',
+    full_name: 'Example Patient B',
+    sex: 'male',
+    date_of_birth: '1980-01-01',
+    dob_is_estimated: true,
+    phone: '+237600000001',
+    address: 'Example quarter',
+    next_of_kin_name: null,
+    next_of_kin_phone: null,
+    created_by: '00000000-0000-4000-8000-0000000000aa',
+  },
+];
 export function StyleguideView() {
   const t = useTranslations();
   const tFormat = useTranslations('format');
@@ -251,7 +285,7 @@ export function StyleguideView() {
               <AlertBanner variant="success" title={t('patients.form.createdTitle')}>
                 {t('patients.form.created', { munaId: 'SP-2026-00012' })}
               </AlertBanner>
-              <AlertBanner variant="info">{t('patients.record.visitHistoryPlaceholder')}</AlertBanner>
+              <AlertBanner variant="info">{t('patients.record.noVisits')}</AlertBanner>
               <AlertBanner variant="warning" title={t('patients.duplicates.title')}>
                 {t('patients.duplicates.check')}
               </AlertBanner>
@@ -277,7 +311,7 @@ export function StyleguideView() {
             <Table
               caption={t('patients.search.resultsCaption')}
               columns={columns}
-              rows={MOCK_PATIENTS.slice(0, 6)}
+              rows={STYLE_SAMPLE_ROWS}
               getRowKey={(p) => p.id}
               isRowSelected={(p) => p.muna_id === 'SP-2026-00002'}
             />
@@ -368,7 +402,7 @@ export function StyleguideView() {
             <Table
               caption={t('patients.duplicates.tableCaption')}
               columns={columns.slice(0, 5)}
-              rows={MOCK_PATIENTS.slice(0, 1)}
+              rows={STYLE_SAMPLE_ROWS.slice(0, 1)}
               getRowKey={(p) => p.id}
             />
             <p className="mt-3 text-ink-muted">{t('patients.duplicates.confirmNewHelp')}</p>

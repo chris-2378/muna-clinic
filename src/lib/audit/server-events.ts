@@ -13,7 +13,17 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * leaves the server (src/lib/supabase/admin.ts imports "server-only").
  */
 
-export type AuditEntity = "patient" | "visit" | "queue_entry" | "profile";
+export type AuditEntity =
+  | "patient"
+  | "visit"
+  | "queue_entry"
+  | "profile"
+  | "lab_request"
+  | "lab_result"
+  | "prescription"
+  | "drug"
+  | "alert"
+  | "downtime_session";
 
 /** Best effort: a failed security-event write must not reveal anything to the user. */
 export async function recordAccessDenied(
@@ -46,4 +56,17 @@ export async function recordPatientPrint(
   if (error) return { data: null, error };
   if (!data) return { data: null, error: { code: "P0002", message: "NOT_FOUND" } };
   return { data: { id: data.id, munaId: data.muna_id, fullName: data.full_name }, error: null };
+}
+
+/**
+ * FR-4.7: path of a lab result file for a short-lived signed link. The
+ * database checks the role (Lab Technician, Doctor) and writes the 'view' row.
+ */
+export async function lookupLabFilePath(verifiedUserId: string, resultId: string): Promise<string | null> {
+  const { data, error } = await createAdminClient().rpc("server_lab_file_path", {
+    p_actor_id: verifiedUserId,
+    p_result_id: resultId,
+  });
+  if (error || typeof data !== "string") return null;
+  return data;
 }

@@ -2,69 +2,101 @@
 
 /**
  * PROFILE DATA LAYER: the only file screens import for the signed-in user's
- * own profile.
+ * own profile (SRS v1.1 profile page).
  *
- * Real today: name, email, role and language (public.profiles, read for the
- * session user only; language saved through saveLanguage, audited).
- *
- * NOT YET IN THE DATABASE (SRS v1.1 profile page): photo, phone, title,
- * registration number and emergency contact. They need new profile columns,
- * a private "avatars" storage bucket with owner-only policies, and audited
- * update functions. Until that migration is agreed and applied, these fields
- * show as empty and saving them returns an error. Nothing is kept in memory,
- * so no change is silently lost.
- *
- * Rules the real version must keep:
- *   - a user reads and changes ONLY their own profile (user id from session.ts,
- *     never from the client);
- *   - name, email, role and active status are Admin-only and never changed here;
- *   - every change writes an audit entry (who, what, when; no field values).
+ *   - a user reads and changes ONLY their own profile: the row is read with
+ *     RLS "own row", and the update functions use the session user in the
+ *     database, never an id from the browser;
+ *   - name, email, role and active status are Admin-only, never changed here;
+ *   - every change writes an audit entry with field names only (no values).
+ * The photo is a small 320 x 320 image stored on the profile row (at most
+ * about 300 KB), shown only to the signed-in user.
  */
-import { getCurrentUser, requireUser } from '@/features/auth/session';
-import type { CurrentUser } from '@/features/auth/types';
-import type { ProfileDetails, StaffProfile, UpdatePhotoResult, UpdateProfileResult } from './types';
+import { requireUser } from '@/features/auth/session';
+import { createClient } from '@/lib/supabase/server';
+import { rpc } from '@/lib/supabase/rpc';
+import type { StaffProfile, UpdatePhotoResult, UpdateProfileResult } from './types';
 import { PHOTO_DATA_URL, PHOTO_MAX_DATA_URL_LENGTH, profileFormSchema } from './validation';
 import type { ProfileFormValues } from './validation';
 
-const EMPTY: ProfileDetails & { photo: null; updatedAt: null } = {
-  phone: null,
-  title: null,
-  registrationNumber: null,
-  emergencyContactName: null,
-  emergencyContactPhone: null,
-  photo: null,
-  updatedAt: null,
+type ProfileRow = {
+  phone: string | null;
+  title: string | null;
+  registration_number: string | null;
+  emergency_contact_name: string | null;
+  emergency_contact_phone: string | null;
+  photo: string | null;
+  details_updated_at: string | null;
 };
 
-function toProfile(user: CurrentUser): StaffProfile {
-  return { userId: user.id, fullName: user.fullName, email: user.email, role: user.role, language: user.language, ...EMPTY };
+async function readOwnRow(userId: string): Promise<ProfileRow | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('profiles')
+    .select('phone, title, registration_number, emergency_contact_name, emergency_contact_phone, photo, details_updated_at')
+    .eq('id', userId)
+    .maybeSingle();
+  return (data as ProfileRow | null) ?? null;
 }
 
 export async function getMyProfile(): Promise<StaffProfile> {
   const user = await requireUser();
-  return toProfile(user);
+  const row = await readOwnRow(user.id);
+  return {
+    userId: user.id,
+    fullName: user.fullName,
+    email: user.email,
+    role: user.role,
+    language: user.language,
+    phone: row?.phone ?? null,
+    title: row?.title ?? null,
+    registrationNumber: row?.registration_number ?? null,
+    emergencyContactName: row?.emergency_contact_name ?? null,
+    emergencyContactPhone: row?.emergency_contact_phone ?? null,
+    photo: row?.photo ?? null,
+    updatedAt: row?.details_updated_at ?? null,
+  };
 }
 
-/** Photo only, for the app header avatar. Null until profile photos are stored. */
+/** Photo only, for the app header avatar. */
 export async function getMyPhoto(): Promise<string | null> {
-  return null;
+  const user = await requireUser();
+  const supabase = await createClient();
+  const { data } = await supabase.from('profiles').select('photo').eq('id', user.id).maybeSingle();
+  return (data as { photo: string | null } | null)?.photo ?? null;
 }
 
-/** Not stored yet (see the note at the top): validated, then refused. */
 export async function updateMyProfile(values: ProfileFormValues): Promise<UpdateProfileResult> {
-  const user = await getCurrentUser();
-  if (!user) return { status: 'error', code: 'forbidden' };
-  if (!profileFormSchema.safeParse(values).success) return { status: 'error', code: 'validation' };
-  return { status: 'error', code: 'unknown' };
+  await requireUser();
+  const parsed = profileFormSchema.safeParse(values);
+  if (!parsed.success) return { status: 'error', code: 'validation' };
+  const d = parsed.data;
+  const { error } = await rpc('update_my_profile', {
+    p_phone: d.phone,
+    p_title: d.title,
+    p_registration_number: d.registrationNumber,
+    p_emergency_contact_name: d.emergencyContactName,
+    p_emergency_contact_phone: d.emergencyContactPhone,
+  });
+  if (error) {
+    if (error.code === '22023') return { status: 'error', code: 'validation' };
+    if (error.code === '42501' || error.code === '28000') return { status: 'error', code: 'forbidden' };
+    return { status: 'error', code: 'unknown' };
+  }
+  return { status: 'saved', profile: await getMyProfile() };
 }
 
-/** Not stored yet (see the note at the top): validated, then refused. */
 export async function updateMyPhoto(dataUrl: string | null): Promise<UpdatePhotoResult> {
-  const user = await getCurrentUser();
-  if (!user) return { status: 'error', code: 'forbidden' };
+  await requireUser();
   if (dataUrl !== null) {
-    if (dataUrl.length > PHOTO_MAX_DATA_URL_LENGTH) return { status: 'error', code: 'too_large' };
+    if (typeof dataUrl !== 'string' || dataUrl.length > PHOTO_MAX_DATA_URL_LENGTH) return { status: 'error', code: 'too_large' };
     if (!PHOTO_DATA_URL.test(dataUrl)) return { status: 'error', code: 'invalid_image' };
   }
-  return { status: 'error', code: 'unknown' };
+  const { error } = await rpc('set_my_photo', { p_photo: dataUrl });
+  if (error) {
+    if (error.code === '22023') return { status: 'error', code: 'invalid_image' };
+    if (error.code === '42501' || error.code === '28000') return { status: 'error', code: 'forbidden' };
+    return { status: 'error', code: 'unknown' };
+  }
+  return { status: 'saved', photo: dataUrl };
 }
