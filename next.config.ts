@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -17,11 +18,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async redirects() {
-    // "/" has no page of its own; signed-out users are then sent to /login
-    // by the proxy.
-    return [{ source: "/", destination: "/dashboard", permanent: false }];
-  },
+  // "/" is the public landing page (SRS v1.1), so it no longer redirects to
+  // /dashboard. Staff use the "Staff login" button to reach /login.
 };
 
-export default nextConfig;
+// next-intl without i18n routing (no URL prefix): finds src/i18n/request.ts.
+const withNextIntl = createNextIntlPlugin();
+
+export default withNextIntl(nextConfig);

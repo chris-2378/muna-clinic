@@ -1,20 +1,27 @@
 {
   "common": {
     "appName": "Muna",
-    "logout": "Se déconnecter",
+    "clinicName": "Polyclinique Santé Plus",
+    "clinicCity": "Bamenda",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
     "cancel": "Annuler",
-    "required": "obligatoire"
-  },
-  "lang": {
-    "switch": "English",
-    "switchLabel": "Passer en anglais"
-  },
-  "nav": {
-    "dashboard": "Tableau de bord",
-    "patients": "Patients",
-    "registerPatient": "Enregistrer un patient",
-    "accessLog": "Journal d'accès",
-    "menu": "Menu"
+    "back": "Retour",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "searching": "Recherche…",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "optional": "(facultatif)",
+    "required": "Obligatoire",
+    "yes": "Oui",
+    "no": "Non",
+    "notRecorded": "Non renseigné",
+    "errorGeneric": "Une erreur s’est produite. Veuillez réessayer.",
+    "errorNetwork": "Pas de connexion. Vérifiez le réseau et réessayez.",
+    "errorForbidden": "Vous n’avez pas l’autorisation d’effectuer cette action.",
+    "errorNotFound": "Introuvable."
   },
   "roles": {
     "admin": "Administrateur",
@@ -25,84 +32,731 @@
     "pharmacist": "Pharmacien(ne)",
     "cashier": "Caissier(ère)"
   },
+  "nav": {
+    "mainMenu": "Menu principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "dashboard": "Tableau de bord",
+    "patients": "Patients",
+    "registerPatient": "Enregistrer un patient",
+    "queue": "File d’attente",
+    "lab": "Liste du laboratoire",
+    "pharmacy": "Pharmacie",
+    "drugLibrary": "Catalogue des médicaments",
+    "alerts": "Alertes de stock",
+    "downtime": "Saisie des fiches papier",
+    "staffAccounts": "Comptes du personnel",
+    "accessLog": "Journal d’accès",
+    "billing": "Facturation",
+    "profile": "Mon profil",
+    "more": "Plus",
+    "tabBar": "Pages principales",
+    "tabs": {
+      "dashboard": "Accueil",
+      "patients": "Patients",
+      "registerPatient": "Inscrire",
+      "queue": "File",
+      "lab": "Labo",
+      "pharmacy": "Pharmacie",
+      "billing": "Caisse",
+      "profile": "Profil"
+    }
+  },
+  "shell": {
+    "skipToContent": "Aller au contenu principal",
+    "language": "Langue",
+    "english": "English",
+    "french": "Français",
+    "switchLanguage": "Changer de langue",
+    "loggedInAs": "Connecté(e) en tant que {name}",
+    "logout": "Se déconnecter",
+    "loggingOut": "Déconnexion…",
+    "languageSaveFailed": "Votre choix de langue n’a pas pu être enregistré dans votre profil. Il s’applique uniquement sur cet appareil.",
+    "account": "Mon compte",
+    "openProfile": "Ouvrir mon profil"
+  },
+  "idle": {
+    "title": "Êtes-vous toujours là ?",
+    "message": "Pour protéger la confidentialité des patients, vous serez déconnecté(e) dans {minutes, plural, one {# minute} other {# minutes}} pour cause d’inactivité.",
+    "countdown": "Déconnexion dans {time}",
+    "stayLoggedIn": "Rester connecté(e)",
+    "logoutNow": "Se déconnecter maintenant",
+    "loggedOut": "Vous avez été déconnecté(e) après 30 minutes d’inactivité. Veuillez vous reconnecter."
+  },
   "login": {
-    "title": "Connexion",
-    "email": "E-mail",
+    "title": "Connexion à Muna",
+    "subtitle": "Gestion des patients de la Polyclinique Santé Plus",
+    "email": "Adresse e-mail",
     "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "submit": "Se connecter",
     "submitting": "Connexion…",
-    "invalid": "E-mail ou mot de passe incorrect.",
-    "unavailable": "La connexion est momentanément indisponible.",
-    "timeout": "Votre session a expiré après 30 minutes d'inactivité."
-  },
-  "errors": {
-    "UNAUTHENTICATED": "Votre session est terminée. Veuillez vous reconnecter.",
-    "FORBIDDEN": "Votre rôle ne permet pas cette action.",
-    "VALIDATION": "Veuillez vérifier les champs signalés.",
-    "NOT_FOUND": "Introuvable.",
-    "CONFLICT": "Enregistrement impossible à cause d'un conflit. Veuillez réessayer.",
-    "INTERNAL": "Une erreur est survenue. Veuillez réessayer.",
-    "field": "Veuillez vérifier ce champ."
+    "invalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+    "accountDeactivated": "Ce compte a été désactivé. Veuillez contacter l’administrateur.",
+    "emailRequired": "Saisissez votre adresse e-mail.",
+    "emailInvalid": "Saisissez une adresse e-mail valide.",
+    "passwordRequired": "Saisissez votre mot de passe.",
+    "noAccount": "Pas de compte ? Demandez à l’administrateur de la clinique d’en créer un.",
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "hero": {
+      "headline": "Chaque patient. Chaque dossier. Jamais perdu.",
+      "stickerBilingual": "Bilingue EN/FR",
+      "stickerPowerCuts": "Fonctionne malgré les coupures",
+      "stickerMadeFor": "Conçu pour Santé Plus",
+      "backHome": "Site de Santé Plus"
+    },
+    "unavailable": "La connexion n’est pas encore disponible. Réessayez plus tard ou contactez l’administrateur.",
+    "signedOut": "Vous avez été déconnecté(e).",
+    "mock": {
+      "title": "Développement uniquement : se connecter avec un rôle de test",
+      "hint": "Connexion simulée avec des comptes fictifs. Elle est désactivée dans les versions de production.",
+      "signInAs": "Se connecter en tant que {role}"
+    }
   },
   "dashboard": {
     "title": "Tableau de bord",
-    "welcome": "Bienvenue, {name}."
+    "welcome": "Bonjour, {name}",
+    "role": "Vous êtes connecté(e) en tant que {role}.",
+    "shortcuts": "Raccourcis",
+    "noShortcuts": "D’autres pages pour votre rôle apparaîtront ici dès leur mise en service.",
+    "descriptions": {
+      "patients": "Recherche par nom, téléphone ou identifiant Muna.",
+      "registerPatient": "Nouveau patient avec un identifiant Muna et une carte QR."
+    },
+    "greeting": {
+      "morning": "Bonjour, {name}",
+      "afternoon": "Bon après-midi, {name}",
+      "evening": "Bonsoir, {name}"
+    },
+    "intro": {
+      "receptionist": "Trouvez ou enregistrez les patients, imprimez leurs cartes et faites avancer la salle d'attente.",
+      "nurse": "Voyez qui attend, prenez les signes vitaux et faites passer les urgences en premier.",
+      "doctor": "L'historique, les résultats et les ordonnances de vos patients, au même endroit.",
+      "lab_tech": "Votre liste de travail, vos prélèvements et résultats, liés à chaque visite.",
+      "pharmacist": "Délivrez à l'unité, réceptionnez le stock et agissez sur les alertes avant la rupture.",
+      "admin": "Les comptes du personnel, le journal des accès et les catalogues de la clinique.",
+      "cashier": "Factures, paiements et total du jour."
+    },
+    "completeProfile": "Complétez votre profil",
+    "profileComplete": "Votre profil est complet",
+    "profileProgress": "{done}/{total}",
+    "profileProgressLabel": "Profil complété",
+    "quick": {
+      "title": "Actions rapides"
+    },
+    "stats": {
+      "title": "Les patients en un coup d'œil",
+      "total": "Patients enregistrés",
+      "today": "Enregistrés aujourd'hui"
+    },
+    "recent": {
+      "title": "Derniers enregistrements",
+      "viewAll": "Trouver un patient"
+    },
+    "work": {
+      "title": "Votre travail : {role}",
+      "intro": "Tout ce que votre rôle fait dans Muna. Les éléments « Bientôt disponible » s'ouvrent à la sortie de chaque module.",
+      "ready": "Disponible",
+      "soon": "Bientôt disponible"
+    },
+    "practice": {
+      "title": "Bonnes pratiques",
+      "logged": "Chaque dossier patient que vous ouvrez est inscrit dans le journal des accès.",
+      "idle": "Sur les tablettes partagées, vous êtes déconnecté après {minutes} minutes d'inactivité."
+    },
+    "tasks": {
+      "findPatient": {
+        "title": "Trouver un patient",
+        "text": "Par nom, téléphone ou identifiant Muna."
+      },
+      "registerPatient": {
+        "title": "Enregistrer un patient",
+        "text": "Nouvel identifiant Muna et carte QR, avec contrôle des doublons."
+      },
+      "printCard": {
+        "title": "Imprimer une carte QR",
+        "text": "Ouvrez le dossier du patient et imprimez la carte."
+      },
+      "addToQueue": {
+        "title": "Ajouter à la file du jour",
+        "text": "Attribuer un numéro et une priorité."
+      },
+      "paperCatchUp": {
+        "title": "Saisie des fiches papier",
+        "text": "Saisir les fiches d'une coupure avec leur heure réelle."
+      },
+      "seeQueue": {
+        "title": "File du jour",
+        "text": "Patients en attente, priorités en tête."
+      },
+      "recordVitals": {
+        "title": "Saisir les signes vitaux",
+        "text": "Température, tension, pouls, respiration, poids, SpO2."
+      },
+      "markPriority": {
+        "title": "Indiquer une priorité",
+        "text": "Urgence, grossesse, 65 ans et plus ou enfant de moins de 5 ans."
+      },
+      "callNext": {
+        "title": "Appeler le patient suivant",
+        "text": "Le bon patient, selon la priorité et l'attente."
+      },
+      "patientHistory": {
+        "title": "Historique du patient",
+        "text": "Ouvrir un dossier : identité et visites précédentes."
+      },
+      "consultation": {
+        "title": "Consultation",
+        "text": "Symptômes, diagnostic (CIM-10) et notes."
+      },
+      "labRequests": {
+        "title": "Demander des examens",
+        "text": "Normal ou urgent, directement au laboratoire."
+      },
+      "prescribe": {
+        "title": "Rédiger une ordonnance",
+        "text": "Depuis la liste des médicaments, en unités de base."
+      },
+      "labWorklist": {
+        "title": "Liste de travail du labo",
+        "text": "Examens demandés et prélevés, urgences en tête."
+      },
+      "sampleTaken": {
+        "title": "Marquer le prélèvement",
+        "text": "Garder la liste de travail à jour."
+      },
+      "enterResults": {
+        "title": "Saisir les résultats",
+        "text": "Valeurs signalées hors des normes."
+      },
+      "attachFiles": {
+        "title": "Joindre un fichier",
+        "text": "Photo ou PDF du résultat, jusqu'à 5 Mo."
+      },
+      "pendingPrescriptions": {
+        "title": "Ordonnances en attente",
+        "text": "Délivrer à l'unité, lot le plus ancien d'abord (FEFO)."
+      },
+      "drugLibrary": {
+        "title": "Liste des médicaments",
+        "text": "Stock, lots et dates de péremption en un coup d'œil."
+      },
+      "receiveStock": {
+        "title": "Réceptionner du stock",
+        "text": "Saisir les boîtes ; Muna convertit en unités."
+      },
+      "stockAlerts": {
+        "title": "Alertes de stock",
+        "text": "Stock bas, péremption proche, périmé, rupture."
+      },
+      "staffAccounts": {
+        "title": "Comptes du personnel",
+        "text": "Créer des comptes, attribuer les rôles, désactiver les départs."
+      },
+      "accessLog": {
+        "title": "Journal des accès",
+        "text": "Qui a ouvert quel dossier, et quand."
+      },
+      "catalogues": {
+        "title": "Catalogues",
+        "text": "Listes des médicaments, examens et CIM-10."
+      },
+      "invoices": {
+        "title": "Factures et paiements",
+        "text": "Espèces, MTN MoMo ou Orange Money."
+      },
+      "dailyTotal": {
+        "title": "Total du jour",
+        "text": "Les encaissements du jour par mode de paiement."
+      },
+      "myProfile": {
+        "title": "Mon profil",
+        "text": "Photo, coordonnées et informations professionnelles."
+      }
+    }
+  },
+  "forbidden": {
+    "title": "Cette page n’est pas destinée à votre rôle.",
+    "message": "Si vous en avez besoin pour votre travail, demandez à l’administrateur. Cette tentative a été enregistrée.",
+    "backToDashboard": "Retour au tableau de bord"
   },
   "patients": {
-    "title": "Patients",
-    "register": "Enregistrer un patient",
-    "searchPlaceholder": "Nom, téléphone ou ID Muna",
-    "search": "Rechercher",
-    "searching": "Recherche…",
-    "searchHint": "Saisissez au moins 2 caractères.",
-    "noResults": "Aucun patient trouvé.",
-    "scanQr": "Scanner la carte QR",
-    "scanStop": "Arrêter le scan",
-    "scanUnsupported": "Le scan QR n'est pas pris en charge sur cet appareil. Saisissez l'ID Muna.",
-    "scanDenied": "L'accès à la caméra a été refusé.",
-    "munaId": "ID Muna",
-    "fullName": "Nom complet",
-    "sex": "Sexe",
-    "dateOfBirth": "Date de naissance",
-    "phone": "Téléphone",
-    "address": "Adresse / quartier",
-    "nextOfKin": "Personne à contacter",
-    "nextOfKinName": "Nom de la personne à contacter",
-    "nextOfKinPhone": "Téléphone de la personne à contacter",
-    "registerSubmit": "Enregistrer le patient",
-    "saveChanges": "Enregistrer les modifications",
-    "saving": "Enregistrement…",
-    "duplicatesTitle": "Patients existants possibles (même nom et date de naissance, ou même téléphone) :",
-    "confirmNew": "Confirmer le nouveau patient",
-    "edit": "Modifier",
-    "editTitle": "Modifier le patient · {munaId}",
-    "printCard": "Imprimer la carte",
-    "preparing": "Préparation…",
-    "printFailed": "Impossible de préparer la carte.",
-    "visitHistory": "Historique des visites",
-    "noVisits": "Aucune visite pour l'instant.",
-    "sourceLive": "en direct",
-    "sourcePaper": "papier",
-    "clinicName": "Santé Plus Polyclinic, Bamenda"
+    "fields": {
+      "munaId": "Identifiant Muna",
+      "fullName": "Nom complet",
+      "sex": "Sexe",
+      "male": "Masculin",
+      "female": "Féminin",
+      "dateOfBirth": "Date de naissance",
+      "dobMode": "La date de naissance est-elle connue ?",
+      "dobKnown": "Date de naissance connue",
+      "dobUnknown": "Seul l’âge est connu",
+      "estimatedAge": "Âge estimé (ans)",
+      "age": "Âge",
+      "phone": "Téléphone",
+      "address": "Adresse / quartier",
+      "nextOfKinName": "Nom du proche à prévenir",
+      "nextOfKinPhone": "Téléphone du proche à prévenir",
+      "registeredOn": "Enregistré le"
+    },
+    "hints": {
+      "fullName": "Tel qu’écrit sur la carte d’identité, s’il y en a une.",
+      "phone": "9 chiffres, par ex. 677 000 111. Le +237 est facultatif.",
+      "estimatedAge": "La date de naissance sera enregistrée au 1er janvier de l’année estimée et marquée comme estimée.",
+      "address": "par ex. Nkwen, Mile 4, Up Station"
+    },
+    "search": {
+      "title": "Rechercher un patient",
+      "label": "Nom, téléphone ou identifiant Muna",
+      "placeholder": "par ex. Ngwa, 677 000 111 ou SP-2026-00001",
+      "hint": "Saisissez au moins 2 caractères.",
+      "submit": "Rechercher",
+      "tooShort": "Saisissez au moins 2 caractères pour lancer la recherche.",
+      "results": "{count, plural, =0 {Aucun patient trouvé} one {# patient trouvé} other {# patients trouvés}}",
+      "resultsCaption": "Résultats de la recherche",
+      "noResultsTitle": "Aucun patient trouvé",
+      "noResults": "Aucun patient ne correspond à « {query} ».",
+      "noResultsHelp": "Vérifiez l’orthographe ou essayez le numéro de téléphone. Si le patient est nouveau, enregistrez-le.",
+      "registerNew": "Enregistrer un nouveau patient",
+      "open": "Ouvrir",
+      "openPatient": "Ouvrir le dossier de {name}"
+    },
+    "form": {
+      "titleNew": "Enregistrer un nouveau patient",
+      "titleEdit": "Modifier les informations du patient",
+      "sectionIdentity": "Identité",
+      "sectionContact": "Coordonnées",
+      "sectionNextOfKin": "Proche à prévenir",
+      "selectSex": "Sélectionnez le sexe",
+      "requiredNote": "Les champs marqués d’un * sont obligatoires.",
+      "fixErrors": "{count, plural, one {Veuillez corriger # champ.} other {Veuillez corriger # champs.}}",
+      "submitNew": "Enregistrer le patient",
+      "submitEdit": "Enregistrer les modifications",
+      "createdTitle": "Patient enregistré !",
+      "created": "Patient enregistré avec l’identifiant Muna {munaId}.",
+      "updated": "Informations du patient enregistrées.",
+      "errorValidation": "Certaines informations n’ont pas été acceptées. Vérifiez le formulaire et réessayez.",
+      "openRecord": "Ouvrir le dossier du patient",
+      "registerAnother": "Enregistrer un autre patient",
+      "cancelEdit": "Annuler et revenir"
+    },
+    "validation": {
+      "fullNameRequired": "Saisissez le nom complet.",
+      "fullNameTooShort": "Le nom doit contenir au moins 3 caractères.",
+      "fullNameTooLong": "Le nom doit contenir 100 caractères au maximum.",
+      "fullNameInvalid": "Utilisez uniquement des lettres, des espaces, des traits d’union (-) et des apostrophes (').",
+      "sexRequired": "Sélectionnez le sexe.",
+      "dobRequired": "Saisissez la date de naissance ou choisissez « Seul l’âge est connu ».",
+      "dobInvalid": "Saisissez une date valide.",
+      "dobFuture": "La date de naissance ne peut pas être dans le futur.",
+      "dobTooOld": "L’âge ne peut pas dépasser 120 ans.",
+      "estimatedAgeRequired": "Saisissez l’âge estimé.",
+      "estimatedAgeInvalid": "Saisissez un nombre entier entre 0 et 120.",
+      "phoneRequired": "Saisissez le numéro de téléphone.",
+      "phoneInvalid": "Saisissez un numéro camerounais : 9 chiffres commençant par 6 ou 2.",
+      "addressRequired": "Saisissez l’adresse ou le quartier.",
+      "addressTooShort": "L’adresse doit contenir au moins 2 caractères.",
+      "addressTooLong": "L’adresse doit contenir 150 caractères au maximum."
+    },
+    "duplicates": {
+      "title": "Doublon possible",
+      "message": "{count, plural, one {Un patient avec le même nom et la même date de naissance, ou le même numéro de téléphone, existe déjà.} other {# patients avec le même nom et la même date de naissance, ou le même numéro de téléphone, existent déjà.}}",
+      "check": "Vérifiez s’il s’agit de la même personne avant de continuer.",
+      "tableCaption": "Correspondances possibles",
+      "matchReasonPhone": "Même téléphone",
+      "matchReasonNameDob": "Même nom et même date de naissance",
+      "openExisting": "Ouvrir le dossier existant",
+      "confirmNew": "Confirmer le nouveau patient",
+      "confirmNewHelp": "Choisissez cette option uniquement s’il s’agit d’une autre personne, par exemple un bébé qui utilise le téléphone de sa mère.",
+      "confirmChanges": "Enregistrer quand même",
+      "confirmChangesHelp": "Choisissez cette option uniquement si ce patient n’est pas la même personne que les correspondances ci-dessus.",
+      "goBack": "Revenir et modifier"
+    },
+    "record": {
+      "title": "Dossier du patient",
+      "details": "Informations du patient",
+      "editDetails": "Modifier les informations",
+      "readOnly": "Lecture seule : seuls l’accueil et les administrateurs peuvent modifier les informations du patient.",
+      "estimated": "Estimée",
+      "visitHistory": "Historique des visites",
+      "visitHistoryPlaceholder": "L’historique des visites apparaîtra ici dès que la file d’attente sera utilisée.",
+      "noVisits": "Aucune visite pour le moment.",
+      "notFound": "Ce dossier patient est introuvable.",
+      "backToSearch": "Retour à la recherche",
+      "printCard": "Imprimer la carte",
+      "reprintCard": "Réimprimer la carte",
+      "notFoundTitle": "Patient introuvable"
+    },
+    "card": {
+      "title": "Carte patient",
+      "qrAlt": "Code QR de l’identifiant Muna {munaId}",
+      "instructions": "Présentez cette carte à chaque visite.",
+      "print": "Imprimer la carte",
+      "printing": "Préparation de la carte…",
+      "printLogFailed": "La carte n’a pas été imprimée car l’impression n’a pas pu être enregistrée. Veuillez réessayer."
+    },
+    "scan": {
+      "start": "Scanner la carte QR",
+      "stop": "Arrêter le scan",
+      "hint": "Présentez le code QR de la carte patient devant la caméra.",
+      "unsupported": "Ce navigateur ne peut pas scanner les codes QR. Saisissez plutôt l’identifiant Muna.",
+      "denied": "La caméra n’a pas pu être ouverte. Autorisez l’accès à la caméra ou saisissez l’identifiant Muna."
+    }
+  },
+  "queue": {
+    "emptyTitle": "Personne n’attend",
+    "emptyText": "Les patients apparaissent ici dès que l’accueil les ajoute à la file du jour."
+  },
+  "pharmacy": {
+    "alertsEmptyTitle": "Aucune alerte de stock",
+    "alertsEmptyText": "Tous les médicaments sont au-dessus du seuil de commande et rien n’expire bientôt."
+  },
+  "format": {
+    "ageYears": "{count, plural, one {# an} other {# ans}}",
+    "ageYearsEstimated": "~{count, plural, one {# an} other {# ans}} (est.)",
+    "ageMonths": "{count, plural, other {# mois}}"
+  },
+  "landing": {
+    "meta": {
+      "title": "Polyclinique Santé Plus, Bamenda · Muna",
+      "description": "Consultations, soins infirmiers, laboratoire et pharmacie à la Polyclinique Santé Plus de Bamenda, avec chaque dossier patient protégé par Muna."
+    },
+    "nav": {
+      "label": "Sections",
+      "home": "Polyclinique Santé Plus, accueil",
+      "skip": "Aller au contenu principal",
+      "menu": "Menu",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu",
+      "services": "Services",
+      "visit": "Votre visite",
+      "card": "Carte patient",
+      "care": "Soins sûrs",
+      "team": "Équipe",
+      "faq": "Questions"
+    },
+    "cta": {
+      "staffLogin": "Connexion du personnel",
+      "goToDashboard": "Aller au tableau de bord",
+      "services": "Nos services",
+      "visit": "Votre visite, étape par étape"
+    },
+    "hero": {
+      "eyebrow": "Polyclinique Santé Plus · Bamenda",
+      "headline": "Chaque patient. Chaque dossier. Jamais perdu.",
+      "subline": "Consultations, soins infirmiers, laboratoire et pharmacie dans une seule polyclinique, désormais reliés par Muna, notre dossier patient bilingue.",
+      "stickerLanguages": "English & Français",
+      "stickerPriority": "Urgences en premier",
+      "stickerCard": "Votre carte patient",
+      "cardTitle": "Carte patient Muna",
+      "cardId": "Identifiant Muna",
+      "cardHint": "À présenter à l'accueil",
+      "cardQr": "Exemple de code QR d'un identifiant Muna"
+    },
+    "services": {
+      "eyebrow": "Nos services",
+      "title": "Tous les soins sous un même toit.",
+      "intro": "Toute la consultation externe se déroule au même endroit, et chaque étape est ajoutée à votre dossier.",
+      "consult": {
+        "title": "Consultation générale",
+        "text": "Le médecin vous reçoit avec vos visites, résultats et ordonnances précédents sous les yeux."
+      },
+      "nursing": {
+        "title": "Soins infirmiers",
+        "text": "Avant de voir le médecin, un infirmier prend vos signes vitaux.",
+        "vitals": {
+          "temp": "Température",
+          "bp": "Tension",
+          "pulse": "Pouls",
+          "resp": "Respiration",
+          "weight": "Poids",
+          "spo2": "Oxygène"
+        }
+      },
+      "lab": {
+        "title": "Laboratoire",
+        "text": "Les examens demandés par votre médecin, chaque résultat étant ajouté directement à votre dossier.",
+        "listLabel": "Nos examens comprennent",
+        "tests": {
+          "malariaRdt": "Test rapide du paludisme",
+          "malariaFilm": "Goutte épaisse",
+          "fbc": "Numération formule sanguine",
+          "hb": "Hémoglobine",
+          "glucose": "Glycémie",
+          "urine": "Analyse d'urine",
+          "pregnancy": "Test de grossesse",
+          "hiv": "Test rapide VIH",
+          "hepb": "Hépatite B",
+          "syphilis": "Syphilis",
+          "typhoid": "Typhoïde (Widal)",
+          "stool": "Examen des selles",
+          "bloodGroup": "Groupe sanguin et Rhésus",
+          "creatinine": "Créatinine sérique"
+        }
+      },
+      "pharmacy": {
+        "title": "Pharmacie",
+        "text": "Votre ordonnance arrive directement à la pharmacie. Vous recevez le nombre exact de comprimés prescrits, jamais d'un lot périmé."
+      },
+      "priority": {
+        "title": "Soins prioritaires",
+        "text": "Les patients urgents n'attendent jamais en fin de file.",
+        "emergency": "Urgence",
+        "pregnant": "Femmes enceintes",
+        "elderly": "65 ans et plus",
+        "child": "Enfants de moins de 5 ans"
+      },
+      "records": {
+        "title": "Votre dossier, trouvé en quelques secondes",
+        "text": "Par nom, numéro de téléphone ou carte Muna. Fini l'attente pendant qu'on cherche un dossier papier.",
+        "searchLabel": "Rechercher par nom, téléphone ou identifiant Muna"
+      }
+    },
+    "visit": {
+      "eyebrow": "Votre visite",
+      "title": "Ce qui se passe quand vous venez.",
+      "arrive": {
+        "title": "Passez à l'accueil",
+        "text": "Donnez votre nom ou montrez votre carte Muna."
+      },
+      "register": {
+        "title": "Recevez votre carte",
+        "text": "Première visite ? Vous êtes enregistré et recevez une carte Muna avec un code QR."
+      },
+      "queue": {
+        "title": "Attendez votre tour",
+        "text": "Vous recevez un numéro. Les urgences passent en premier."
+      },
+      "vitals": {
+        "title": "Contrôle infirmier",
+        "text": "Un infirmier prend vos signes vitaux."
+      },
+      "consult": {
+        "title": "Voyez le médecin",
+        "text": "Votre médecin voit votre historique et les contrôles du jour."
+      },
+      "lab": {
+        "title": "Examens si besoin",
+        "text": "Les prélèvements se font ici ; les résultats vont dans votre dossier."
+      },
+      "pharmacy": {
+        "title": "Récupérez vos médicaments",
+        "text": "La pharmacie donne exactement ce qui a été prescrit."
+      },
+      "close": {
+        "title": "Rentrez l'esprit tranquille",
+        "text": "La visite du jour reste dans votre dossier pour la prochaine fois."
+      }
+    },
+    "card": {
+      "eyebrow": "Votre carte Muna",
+      "title": "Une carte. Tout votre historique.",
+      "text": "Chaque patient reçoit un identifiant Muna, comme SP-2026-00001, imprimé sur une carte avec un code QR. Apportez-la à chaque visite.",
+      "fast": {
+        "title": "Trouvé en quelques secondes",
+        "text": "L'accueil vous retrouve par nom, numéro de téléphone ou carte."
+      },
+      "lost": {
+        "title": "Carte perdue ?",
+        "text": "Aucun problème. Nous vous retrouvons par nom ou téléphone et imprimons une nouvelle carte."
+      },
+      "dob": {
+        "title": "Date de naissance incertaine ?",
+        "text": "Nous enregistrons votre âge estimé."
+      },
+      "family": {
+        "title": "Un téléphone pour toute la famille ?",
+        "text": "Une mère et son bébé peuvent partager un numéro. Chacun garde son propre dossier."
+      },
+      "tilt": "Survolez la carte"
+    },
+    "care": {
+      "eyebrow": "Soins sûrs",
+      "title": "Conçu pour la réalité de Bamenda.",
+      "power": {
+        "title": "Malgré les coupures",
+        "text": "Les soins continuent sur papier. Ensuite, chaque fiche est saisie avec l'heure réelle des faits."
+      },
+      "results": {
+        "title": "Aucun résultat perdu",
+        "text": "Chaque résultat de laboratoire est lié à votre visite et ne peut jamais être supprimé."
+      },
+      "medicine": {
+        "title": "Aucun médicament périmé",
+        "text": "Les lots périmés sont bloqués et ne peuvent pas être délivrés."
+      },
+      "language": {
+        "title": "Anglais ou français",
+        "text": "Chaque écran existe dans les deux langues, pour tout le personnel."
+      }
+    },
+    "team": {
+      "eyebrow": "Notre équipe soignante",
+      "title": "Les personnes qui prennent soin de vous.",
+      "swipe": "Faites glisser pour rencontrer l'équipe",
+      "receptionist": "Vous accueille, retrouve votre dossier et vous donne votre numéro de passage.",
+      "nurse": "Prend vos signes vitaux et veille à ce que les urgences passent en premier.",
+      "doctor": "Vous examine, pose le diagnostic et prescrit, avec tout votre historique sous la main.",
+      "lab_tech": "Fait vos prélèvements et ajoute chaque résultat à votre dossier.",
+      "pharmacist": "Prépare exactement les médicaments prescrits, jamais d'un lot périmé."
+    },
+    "privacy": {
+      "eyebrow": "Votre confidentialité",
+      "title": "Votre dossier est privé.",
+      "intro": "Les informations médicales sont confidentielles. Muna est conçu pour que seules les bonnes personnes y aient accès.",
+      "access": {
+        "title": "Uniquement ce que chaque poste exige",
+        "text": "L'accueil ne voit jamais vos notes de consultation. Seuls le laboratoire et les médecins voient vos résultats."
+      },
+      "log": {
+        "title": "Chaque consultation est enregistrée",
+        "text": "Chaque fois que votre dossier est ouvert, le système note qui l'a ouvert et quand."
+      },
+      "transit": {
+        "title": "Connexion protégée",
+        "text": "Les informations circulent chiffrées entre les appareils de la clinique et le système."
+      },
+      "law": {
+        "title": "Conçu dans le respect de la loi",
+        "text": "Muna a été conçu en tenant compte de la loi camerounaise n° 2024/017 sur la protection des données personnelles."
+      }
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Les questions des patients.",
+      "card": {
+        "q": "Dois-je apporter ma carte à chaque fois ?",
+        "a": "C'est le moyen le plus rapide de retrouver votre dossier, mais l'accueil peut aussi vous retrouver par nom ou numéro de téléphone."
+      },
+      "emergency": {
+        "q": "Et en cas d'urgence ?",
+        "a": "Prévenez l'accueil immédiatement. Les urgences passent en tête de file, avant tout le monde."
+      },
+      "results": {
+        "q": "Qui peut voir mes résultats d'analyse ?",
+        "a": "Uniquement le laboratoire et les médecins. L'accueil, la pharmacie et la caisse ne peuvent pas les voir."
+      },
+      "power": {
+        "q": "Que se passe-t-il pendant une coupure de courant ?",
+        "a": "La clinique continue sur papier. Au retour du courant, chaque fiche est saisie avec l'heure réelle, pour que votre historique reste complet."
+      },
+      "language": {
+        "q": "Muna est-il en anglais et en français ?",
+        "a": "Oui. Chaque écran existe dans les deux langues, et chaque membre du personnel choisit celle qu'il préfère."
+      },
+      "dob": {
+        "q": "Je ne connais pas ma date de naissance. Puis-je m'inscrire ?",
+        "a": "Oui. L'accueil enregistre votre âge estimé et l'indique comme une estimation."
+      }
+    },
+    "finalCta": {
+      "title": "Vous venez à Santé Plus ?",
+      "text": "Passez à l'accueil de la Polyclinique Santé Plus à Bamenda et demandez votre carte Muna.",
+      "staffTitle": "Personnel de la clinique",
+      "staffText": "Connectez-vous avec le compte créé par votre administrateur."
+    },
+    "footer": {
+      "clinic": "Polyclinique Santé Plus",
+      "city": "Bamenda, Cameroun",
+      "tagline": "Des dossiers patients protégés par Muna.",
+      "staff": "Espace du personnel"
+    }
+  },
+  "profile": {
+    "eyebrow": "Mon profil",
+    "updatedAt": "Dernière mise à jour {date}",
+    "photo": {
+      "title": "Photo de profil",
+      "add": "Ajouter une photo",
+      "change": "Changer la photo",
+      "remove": "Supprimer la photo",
+      "hint": "JPG, PNG ou WebP, jusqu'à 5 Mo. Elle est recadrée en carré.",
+      "saved": "Photo enregistrée.",
+      "removed": "Photo supprimée.",
+      "errors": {
+        "wrong_type": "Choisissez une image JPG, PNG ou WebP.",
+        "file_too_big": "Cette image dépasse 5 Mo.",
+        "invalid_image": "Cette image est illisible. Essayez-en une autre.",
+        "too_large": "Cette image est trop lourde. Essayez-en une autre.",
+        "forbidden": "Vous n'avez pas l'autorisation de faire cela.",
+        "unknown": "Une erreur s'est produite. Veuillez réessayer.",
+        "network": "Pas de connexion. Vérifiez le réseau et réessayez."
+      }
+    },
+    "form": {
+      "title": "Mes informations",
+      "sectionContact": "Coordonnées",
+      "sectionProfessional": "Informations professionnelles",
+      "sectionEmergency": "Personne à prévenir",
+      "submit": "Enregistrer mes informations",
+      "saved": "Vos informations sont enregistrées.",
+      "errorValidation": "Certaines informations ne sont pas valides. Vérifiez les champs signalés."
+    },
+    "fields": {
+      "phone": "Numéro de téléphone",
+      "title": "Titre ou spécialité",
+      "registrationNumber": "Numéro d'inscription à l'ordre",
+      "emergencyContactName": "Nom de la personne",
+      "emergencyContactPhone": "Téléphone de la personne"
+    },
+    "hints": {
+      "title": "Par exemple : Médecin généraliste, Infirmier major.",
+      "registrationNumber": "Votre numéro auprès de l'ordre ou du conseil professionnel.",
+      "emergency": "La personne que la clinique doit appeler s'il vous arrive quelque chose au travail."
+    },
+    "validation": {
+      "phoneInvalid": "Saisissez un numéro camerounais : 9 chiffres commençant par 6 ou 2.",
+      "titleLength": "Utilisez de 2 à 60 caractères.",
+      "titleInvalid": "Utilisez uniquement des lettres, des chiffres et une ponctuation simple.",
+      "registrationLength": "Utilisez de 3 à 30 caractères.",
+      "registrationInvalid": "Utilisez uniquement des lettres, chiffres, espaces, / . et -.",
+      "contactNameLength": "Utilisez de 3 à 100 caractères.",
+      "contactNameInvalid": "Utilisez uniquement des lettres, espaces, traits d'union et apostrophes.",
+      "contactPhoneInvalid": "Saisissez un numéro camerounais : 9 chiffres commençant par 6 ou 2.",
+      "contactIncomplete": "Indiquez le nom et le téléphone de la personne, ou aucun des deux."
+    },
+    "account": {
+      "title": "Compte",
+      "email": "E-mail",
+      "role": "Rôle",
+      "status": "Statut",
+      "active": "Actif",
+      "session": "Déconnexion automatique",
+      "sessionValue": "Après {minutes} minutes d'inactivité",
+      "managedByAdmin": "Votre nom, votre e-mail et votre rôle sont gérés par l'administrateur de la clinique. Contactez-le en cas d'erreur."
+    },
+    "language": {
+      "title": "Langue",
+      "text": "Muna s'ouvre dans cette langue à chaque connexion."
+    },
+    "signOut": {
+      "title": "Se déconnecter",
+      "text": "Déconnectez-vous toujours avant de passer une tablette partagée à un collègue."
+    }
   },
   "audit": {
-    "title": "Journal d'accès",
+    "title": "Journal des accès",
     "userId": "ID utilisateur",
     "patientId": "ID patient",
     "from": "Du",
     "to": "Au",
     "filter": "Filtrer",
-    "when": "Date",
+    "empty": "Aucune entrée pour ces filtres.",
+    "error": "Le journal des accès n’a pas pu être chargé. Vérifiez les filtres et réessayez.",
+    "when": "Quand",
     "who": "Qui",
     "action": "Action",
-    "entity": "Élément",
+    "entity": "Type de dossier",
     "patient": "Patient",
     "details": "Détails",
-    "bootstrap": "(création du premier administrateur)",
-    "empty": "Aucune entrée."
-  },
-  "access": {
-    "deniedTitle": "Accès refusé",
-    "deniedBody": "Votre rôle n'a pas accès à cette page."
+    "bootstrap": "Système (création du premier Admin)",
+    "actions": {
+      "view": "Consulté",
+      "create": "Créé",
+      "update": "Modifié",
+      "print": "Carte imprimée",
+      "access_denied": "Accès refusé"
+    }
   }
 }

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build",
+    "check": "npm run lint && npm run typecheck && npm run check:translations && npm run build",
+    "check:translations": "node --experimental-strip-types scripts/check-translations.mts",
     "dev:test": "node scripts/dev-test.mjs",
     "db:test": "node scripts/db-test.mjs",
     "sql": "node scripts/sql.mjs",
@@ -18,11 +19,15 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.87.0",
+    "motion": "^14.14.0",
     "next": "16.5.0",
+    "next-intl": "^4.16.3",
     "qrcode": "^1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -34,14 +34,14 @@ isOneToOne: false
                   ]
                 },"patients": {
                   Row: {
-                    "address": string,"created_at": string,"created_by": string,"date_of_birth": string,"full_name": string,"full_name_norm": string,"id": string,"muna_id": string,"next_of_kin_name": string | null,"next_of_kin_phone": string | null,"phone": string,"phone_digits": string,"sex": string,"updated_at": string
+                    "address": string,"created_at": string,"created_by": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"full_name_norm": string,"id": string,"muna_id": string,"next_of_kin_name": string | null,"next_of_kin_phone": string | null,"phone": string,"phone_digits": string,"sex": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address": string,"created_at"?: string,"created_by": string,"date_of_birth": string,"full_name": string,"full_name_norm": string,"id"?: string,"muna_id": string,"next_of_kin_name"?: string | null,"next_of_kin_phone"?: string | null,"phone": string,"phone_digits": string,"sex": string,"updated_at"?: string
+                    "address": string,"created_at"?: string,"created_by": string,"date_of_birth": string,"dob_is_estimated"?: boolean,"full_name": string,"full_name_norm": string,"id"?: string,"muna_id": string,"next_of_kin_name"?: string | null,"next_of_kin_phone"?: string | null,"phone": string,"phone_digits": string,"sex": string,"updated_at"?: string
                   }
                   Update: {
-                    "address"?: string,"created_at"?: string,"created_by"?: string,"date_of_birth"?: string,"full_name"?: string,"full_name_norm"?: string,"id"?: string,"muna_id"?: string,"next_of_kin_name"?: string | null,"next_of_kin_phone"?: string | null,"phone"?: string,"phone_digits"?: string,"sex"?: string,"updated_at"?: string
+                    "address"?: string,"created_at"?: string,"created_by"?: string,"date_of_birth"?: string,"dob_is_estimated"?: boolean,"full_name"?: string,"full_name_norm"?: string,"id"?: string,"muna_id"?: string,"next_of_kin_name"?: string | null,"next_of_kin_phone"?: string | null,"phone"?: string,"phone_digits"?: string,"sex"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -130,11 +130,11 @@ isOneToOne: false
             }[]
                            },
 "create_patient":
-{ Args: { "p_address": string,"p_confirm_match_ids"?: (string)[],"p_date_of_birth": string,"p_full_name": string,"p_next_of_kin_name"?: string,"p_next_of_kin_phone"?: string,"p_phone": string,"p_sex": string }; Returns: Json
+{ Args: { "p_address": string,"p_confirm_match_ids"?: (string)[],"p_date_of_birth": string,"p_dob_is_estimated": boolean,"p_full_name": string,"p_next_of_kin_name"?: string,"p_next_of_kin_phone"?: string,"p_phone": string,"p_sex": string }; Returns: Json
                            },
 "get_patient":
 { Args: { "p_patient_id": string }; Returns: {
-              "address": string,"created_at": string,"date_of_birth": string,"full_name": string,"id": string,"muna_id": string,"next_of_kin_name": string,"next_of_kin_phone": string,"phone": string,"sex": string,"updated_at": string
+              "address": string,"created_at": string,"created_by": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"id": string,"muna_id": string,"next_of_kin_name": string,"next_of_kin_phone": string,"phone": string,"sex": string,"updated_at": string
             }[]
                            },
 "list_patient_visits":
@@ -147,9 +147,19 @@ isOneToOne: false
               "called_at": string,"created_at": string,"full_name": string,"id": string,"muna_id": string,"number": number,"patient_id": string,"queue_date": string,"queue_label": string,"visit_id": string
             }[]
                            },
+"list_recent_patients":
+{ Args: { "p_limit"?: number }; Returns: {
+              "address": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"id": string,"muna_id": string,"phone": string,"sex": string
+            }[]
+                           },
+"patient_stats":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "registered_today": number,"total": number
+            }[]
+                           },
 "search_patients":
 { Args: { "p_query": string }; Returns: {
-              "date_of_birth": string,"full_name": string,"id": string,"muna_id": string,"phone": string,"sex": string
+              "address": string,"date_of_birth": string,"dob_is_estimated": boolean,"full_name": string,"id": string,"muna_id": string,"phone": string,"sex": string
             }[]
                            },
 "server_record_access_denied":
@@ -164,7 +174,7 @@ isOneToOne: false
 { Args: { "p_language": string }; Returns: undefined
                            },
 "update_patient":
-{ Args: { "p_address": string,"p_date_of_birth": string,"p_full_name": string,"p_next_of_kin_name"?: string,"p_next_of_kin_phone"?: string,"p_patient_id": string,"p_phone": string,"p_sex": string }; Returns: Json
+{ Args: { "p_address": string,"p_date_of_birth": string,"p_dob_is_estimated": boolean,"p_full_name": string,"p_next_of_kin_name"?: string,"p_next_of_kin_phone"?: string,"p_patient_id": string,"p_phone": string,"p_sex": string }; Returns: Json
                            }
           }
           Enums: {
